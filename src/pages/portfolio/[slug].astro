@@ -99,12 +99,15 @@ function cleanCaption(raw: string): string {
  // so gallery thumbnails can display them, then remove the markers from the body
  // so images only appear in the right-side gallery.
 const markdownBody = project.body ?? "";
-const SCENE_MARKER_RE = /\[scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
+// Scene markers accept both spellings: `[scene[N]]` and `[gallery:scene[N]]`, so
+   // a gallery can opt in to the explicit `gallery:` prefix (the same one
+   // `[gallery:video[N]]` uses) and still join the strip with the videos.
+const SCENE_MARKER_RE = /\[(?:gallery:)?scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
 const GALLERY_VIDEO_MARKER_RE = /\[gallery:video\[(\d+)\](?:,\s*([^\]]*))?\]/g;
 
 const bodySceneCaptions = {};
 const bodyGalleryVideoCaptions = {};
-const bodyCaptionRe = /\[scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
+const bodyCaptionRe = /\[(?:gallery:)?scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
 let captionMatch;
 let sceneMarkerCount = 0;
 while ((captionMatch = bodyCaptionRe.exec(markdownBody)) !== null) {
@@ -225,7 +228,7 @@ const mediaGroups: MediaItem[][] = [];
     if (current.length) mediaGroups.push(current);
     current = [];
   };
-  const SCENE_LINE_RE = /^\[scene\[([0-9,\s]+)(?:,\s*(?:wide|large|full))?\](?:,\s*(.*?))?\]$/;
+  const SCENE_LINE_RE = /^\[(?:gallery:)?scene\[([0-9,\s]+)(?:,\s*(?:wide|large|full))?\](?:,\s*(.*?))?\]$/;
   const VIDEO_LINE_RE = /^\[gallery:video\[(\d+)\](?:,\s*(.*?))?\]$/;
 
   for (const rawLine of markdownBody.split(/\r?\n/)) {

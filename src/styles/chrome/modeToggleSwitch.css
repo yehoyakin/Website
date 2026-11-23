@@ -52,6 +52,8 @@
    /* down. The site lays out for the device by default, so this is the explicit */
    /* opt-in to the old fixed-width layout (scripts/viewMode.js). */
 .view-toggle {
+  /* Hidden: the mobile / desktop view switch is retired from the chrome rail. */
+  display: none;
   top: calc(
     var(--chrome-gutter) + var(--chrome-control) + var(--chrome-stack-gap)
   );

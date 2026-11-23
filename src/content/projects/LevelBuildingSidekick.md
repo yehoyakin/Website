@@ -29,6 +29,8 @@ cards:
         href: "https://assetstore.unity.com/packages/tools/level-design/level-building-sidekick-308621"
         text: "Unity Asset Store"
 
+videos:
+  - src: "https://www.youtube.com/watch?v=HFBisXCqPvo"
 scenes:
   - image: "images/projects/LevelBuildingSidekick/zoneEditor.webp"
     align: "center"
@@ -52,10 +54,11 @@ It combines *procedural generation algorithms* with reusable templates, allowing
 
 The goal of the tool is to *reduce repetitive work while preserving designer control* over the final result.
 
-[scene[0], "The Interior Zones, mostly used for dungeon levels."]
-[scene[1], "The quest graphs is based on nodes, the nodes can hold information such as enemies to kill, keys or triggers."]
-[scene[2], "The exterior layer uses a wave function collapse algorithm to recommend interesting areas."]
-[scene[3], "The starting view of the Plugin window"]
+[gallery:video[0], "App trailer"]
+[gallery:scene[0], "The Interior Zones, mostly used for dungeon levels."]
+[gallery:scene[1], "The quest graphs is based on nodes, the nodes can hold information such as enemies to kill, keys or triggers."]
+[gallery:scene[2], "The exterior layer uses a wave function collapse algorithm to recommend interesting areas."]
+[gallery:scene[3], "The starting view of the Plugin window"]
 
 ##### Contribution
 
