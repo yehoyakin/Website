@@ -5,8 +5,6 @@ description: "Procedural assistance for rapid level creation."
 tag: "UNITY ENGINE - PLUGIN TOOL"
 cardBackground: "images/projects/LevelBuildingSidekick/levelBuildingSidekickCover.webp"
 background: "images/projects/LevelBuildingSidekick/levelBuildingSidekickCover.webp"
-backgrounds:
-  - image: "images/projects/LevelBuildingSidekick/levelBuildingSidekickCover.webp"
 
 backgroundBlur: 0.33
 backgroundOpacity: 0.9
@@ -33,13 +31,9 @@ videos:
   - src: "https://www.youtube.com/watch?v=HFBisXCqPvo"
 scenes:
   - image: "images/projects/LevelBuildingSidekick/zoneEditor.webp"
-    align: "center"
   - image: "images/projects/LevelBuildingSidekick/behaviorGraph.webp"
-    align: "center"
   - image: "images/projects/LevelBuildingSidekick/wavePainter.webp"
-    align: "center"
   - image: "images/projects/LevelBuildingSidekick/inspectorPanel.webp"
-    align: "center"
 
 order: 1
 
@@ -54,11 +48,12 @@ It combines *procedural generation algorithms* with reusable templates, allowing
 
 The goal of the tool is to *reduce repetitive work while preserving designer control* over the final result.
 
-[gallery:video[0], "App trailer"]
-[gallery:scene[0], "The Interior Zones, mostly used for dungeon levels."]
-[gallery:scene[1], "The quest graphs is based on nodes, the nodes can hold information such as enemies to kill, keys or triggers."]
-[gallery:scene[2], "The exterior layer uses a wave function collapse algorithm to recommend interesting areas."]
-[gallery:scene[3], "The starting view of the Plugin window"]
+[gallery
+{video[0], "App trailer"},
+{image[0], "The Interior Zones, mostly used for dungeon levels."},
+{image[1], "The quest graphs is based on nodes, the nodes can hold information such as enemies to kill, keys or triggers."},
+{image[2], "The exterior layer uses a wave function collapse algorithm to recommend interesting areas."},
+{image[3], "The starting view of the Plugin window"}]
 
 ##### Contribution
 

@@ -51,72 +51,39 @@ cards:
 
 scenes:
   - image: "images/blog/MyFavoriteVideogame/potcrockGate.webp"
-    align: "left"
   - image: "images/blog/MyFavoriteVideogame/marketCrowd.webp"
-    align: "right"
   - image: "images/blog/MyFavoriteVideogame/prizeMachine.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/battleTutorial.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/diggingMinigame.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/diggingMenu.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/stationPlatform.webp"
-    align: "left"
   - image: "images/blog/MyFavoriteVideogame/cookingMenu.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/slotMachine.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/nightBus.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/nightCombat.webp"
-    align: "left"
   - image: "images/blog/MyFavoriteVideogame/shadowCave.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/mapScreen.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/cryptTemple.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/eastbornMenu.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/castPortrait.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/keyArtYellow.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/paintedEnding.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/statueHall.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/redHallway.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/icyFactory.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/eveningCity.webp"
-    align: "right"
   - image: "images/blog/MyFavoriteVideogame/darkManor.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/stageBoss.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/townSquare.webp"
-    align: "left"
   - image: "images/blog/MyFavoriteVideogame/grottoPool.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/neonSkyline.webp"
-    align: "right"
   - image: "images/blog/MyFavoriteVideogame/authorWithBook.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/artBookPages.webp"
-    align: "center"
   - image: "images/blog/MyFavoriteVideogame/earlyMorning.webp"
-    align: "center"
 
 videos:
   - src: "https://www.youtube.com/watch?v=ZwU4uAUV18c"
-    align: "center"
-    size: "16:9"
     title: "Eastward - intro cinematic"
-    caption: "Intro cinematic animated by Souviens Ten-Zan Studio."
 
 ---
 
@@ -124,13 +91,15 @@ Once in a while you get to play a game that just "clicks" with you, it is just w
 
 [background[0]]
 
-[scene[16]]
+[gallery
+{image[16]}]
 
 Developed by **Pixpil** and published by **Chucklefish**, the first trailer of this adventure game looked like it was ready to entertain me, feast my eyes, ears and pull at my heartstrings. 
 
 When booting the game we are presented with a hand-drawn cinematic. In it, characters are introduced in a quick succession of clips, the tone is set from the very beginning of the experience, this is a *game about adventure, friendship, loss, love and trains!*
 
-[gallery:video[0]]
+[gallery
+{video[0]}]
 
 ## Gameplay
 
@@ -148,9 +117,10 @@ The game's *main mechanic is the control of our two protagonists*, the ever happ
 
 The game's structure is that of chapters, which is required, given the storyline, this may upset completionists but to me, it was a breath of fresh air given the boom of open world games at that time.
 
-[scene[6],"John and Sam will have plenty of city life and roaming."]
-[scene[21],"Incredible detail on scenery, such as signs, billboards, every building is unique."]
-[scene[10],"The flamethrowers is always handy against miasma enemies."]
+[gallery
+{image[6], "John and Sam will have plenty of city life and roaming."},
+{image[21], "Incredible detail on scenery, such as signs, billboards, every building is unique."},
+{image[10], "The flamethrowers is always handy against miasma enemies."}]
 
 ### Cooking
 There is a cooking mechanic in which 3 ingredients of different types are combined to create a food, which will restore health or even have special benefits. This mechanic shows just how much care went into every detail, as all recipes have a quirky funny description.
@@ -158,8 +128,9 @@ There is a cooking mechanic in which 3 ingredients of different types are combin
 Cooking is a big part of the narrative, as it is an activity that brings people together, it is a way to show love and fill the belly of course!
 
 
-[scene[7], "Plethora of ingredients all over, get them in stores, during exploration or form enemy drops!"]
-[scene[8], "Quick mini-game, get a match and the food effects are increased."]
+[gallery
+{image[7], "Plethora of ingredients all over, get them in stores, during exploration or form enemy drops!"},
+{image[8], "Quick mini-game, get a match and the food effects are increased."}]
 
 ### Earthborn
 
@@ -169,7 +140,11 @@ A pachinko-like mechanic allows to buy objects that yield unique advantages whil
 
 An incredible detail to me is that this "mini-game" its completely recontextualized once the game finishes, its our story, but with a happier ending.
 
-[scene[14,3,5,2], "Earthborn comes with its own hand-drawn manual."]
+[gallery
+{image[14], "Earthborn comes with its own hand-drawn manual."},
+{image[3]},
+{image[5]},
+{image[2]}]
 
 # The juice
 
@@ -181,26 +156,33 @@ Other aspects that are many times disregarded by some videogames such as the use
 
 The game even has an optional diegetic manual save system where a refrigerator holds our save-state while delivering a philosophical question.
 
-[scene[13,12], "From optional levels and upgrades, to stylish UI, there is care in every detail."]
+[gallery
+{image[13], "From optional levels and upgrades, to stylish UI, there is care in every detail."},
+{image[12]}]
 
 Eastward has incredible sound design and a heartwarming soundtrack. **Joel Corelitz** *is composition delivers a somehow retro and modern sound*, in a way that I can't put to technical explanation, but only feel. The music fits every moment perfectly, from the exploration of ruins, an industrial complex, a busy town, a cold morning, or action sequences, there is no track missplaced in this game, especially during the story's most poigniant moments.
 
 Lastly I must mention the incredible use of lightning, time of day and weather, which accompany every scene and level perfectly.
 
-[scene[18,20], "Lightning is used to its full extent, to bring memorable scenes to life all thanks to Pixpil's engine."]
+[gallery
+{image[18], "Lightning is used to its full extent, to bring memorable scenes to life all thanks to Pixpil's engine."},
+{image[20]}]
 
 # Their story
 
 The game's narrative begins with one of my favorite story-telling devices, *the story within the story*, in this case represented by a video-game (Earthborn) that our protagonist Sam is playing. Later on we realize that Earthborn's story mirrors our protagonist's journey. Afterwards we are dropped right in the middle of their lives, their past will unfold as we progress through the game. 
 
-[scene[22,23], "Plethora of cool and unique bosses all over this game."]
+[gallery
+{image[22], "Plethora of cool and unique bosses all over this game."},
+{image[23]}]
 
 The plot is very lossesly held together; There is an overarching story but most of the game has TV episode logic to it, lots of self contained stories and some inflection points every now that connect the dots, such as in Samurai Champloo or Space Dandy.
 
 Most of these episodes within the game's chapters are there to give and breathe life into the world and the characters, if you are looking for a heavy plot and straight narrative you'll bounce off this game HARD. If you enjoy piecing together the story and world by paying attention to dialogues, character animations and level design this game is for you.
 
-[scene[0], "One of many train stations, love the Ghibli-esque look of this one."]
-[scene[1], "The in-game sunset give me a nostalgic mood that's hard to achieve in most games."]
+[gallery
+{image[0], "One of many train stations, love the Ghibli-esque look of this one."},
+{image[1], "The in-game sunset give me a nostalgic mood that's hard to achieve in most games."}]
 
 
 ## My story
@@ -211,17 +193,20 @@ I got to play this while lockdowns were still active, but I missed family relati
 
 3 years before the game's release, in 2018 I went abroad to study **film-making** in Argentina, *coincidentally travelling eastward* (from Chile). The day before travelling I accidentally bumped into many important people in my life, and got plenty of encouraging texts as well. That very night, the landlord of the place I would rent in Buenos Aires realized he had sold my spot, and so, I would have to find a new place. For a secluded guy like me it was a bit scary but I had to get my wits about me and manage it, I would be on my own. 
 
-[scene[19], "No joke, one of the landords I spoke to while looking for a place was smoking pot in his room, and it was this thick with smoke."]
+[gallery
+{image[19], "No joke, one of the landords I spoke to while looking for a place was smoking pot in his room, and it was this thick with smoke."}]
 
 For a whole month I walked through Buenos Aires looking for a place to stay while also attending classes. Searching for a place to stay was a fight against time as I had very limited cash. 
 
 *I was fortunate enough to meet many incredible people that accepted me into their home, that offered me food, medicine, a warm bed, asking for nothing in return*, with some we were passengers of each other's lives, with others I still keep touch, and yes, there were mean and xenophobic people but I can't remember their faces or recall their actions.
 
-[scene[29], "This game displays early mornings extremely well."]
+[gallery
+{image[29], "This game displays early mornings extremely well."}]
 
 And so I finished this game when I missed those I loved the most, and seeing myself in John and Sam, looking for a home in the world hit hard, specially when seeing myself in so many moments of their journey such as arriving at a cold **train stations** in the early hours of the morning, **cooking** with new friends to **bond** and many **heartfelt goodbyes**. 
 
-[scene[24], "City, friends, sunlight, clouds and heartfelt goodbyes."]
+[gallery
+{image[24], "City, friends, sunlight, clouds and heartfelt goodbyes."}]
 
 
 # Closing up
@@ -230,7 +215,9 @@ Pixpil released an expansion called **Octopia** which is farming sim, I haven't 
 
 Last year I bought the behind the scenes book of the game, it is a great read, full of inspiration, specially for game devs, highly recommended. 
 
-[scene[27,28], "Me with my super happy expression (no expression)"]
+[gallery
+{image[27], "Me with my super happy expression (no expression)"},
+{image[28]}]
 
 Check the link's panel for different Eastward related info, but beware, sadly the game **runs bad and stutters in high resolution devices**, my OLED monitor with 240hz and a 4090 get stuttered like crazy, but a reduction of resolution will help a bit, I *just wish it had proper 4k support*.
 

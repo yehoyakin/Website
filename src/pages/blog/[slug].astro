@@ -20,6 +20,7 @@ import { getCollection } from "astro:content";
 
 import { asset, isRemoteUrl } from "../../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
 import { videoEmbedUrl } from "../../utils/video";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/video.ts
+import { GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/galleryMarkers.ts
 
 import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
 
@@ -45,22 +46,12 @@ if (!post) {
 
 const markdownSource = post.body ?? "";
 
-const IMAGE_RE = /!\[([^\]]*)\]\(((?:[^()]+|\([^)]*\))*)\)/g;
-
-const parseMarkdownImage = (src: string, alt = "") => ({
-  src: isRemoteUrl(src.trim()) ? src.trim() : asset(src.trim()),
-  alt: alt.trim(),
-});
-
+// A post body is prose plus lists, [background[n]] anchors and gallery blocks
+// (utils/galleryMarkers.ts). The gallery block is the only way to place media.
 const parseMarkdownBlocks = (text: string) => {
   const blocks = [];
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   let paragraphBuffer: string[] = [];
-  type GalleryBufferItem =
-    | { kind: "image"; src: string; alt: string }
-    | { kind: "video"; src: string; poster?: string; title?: string }
-    | { kind: "embed"; src: string; title?: string };
-  let galleryBuffer: GalleryBufferItem[] = [];
   let listBuffer: { ordered: boolean; items: string[] } | null = null;
 
   const parseInlineDescription = (raw: string | undefined) => {
@@ -79,19 +70,6 @@ const parseMarkdownBlocks = (text: string) => {
       blocks.push({ type: "paragraph", text: value });
     }
     paragraphBuffer = [];
-  };
-
-  const flushGallery = () => {
-    if (!galleryBuffer.length) return;
-    const items = galleryBuffer;
-    // If the gallery has a single image, emit it as an image block.
-    // If it has a single video or multiple items, emit as a gallery.
-    if (items.length === 1 && items[0].kind === "image") {
-      blocks.push({ type: "image", src: items[0].src, alt: items[0].alt });
-    } else {
-      blocks.push({ type: "gallery", items });
-    }
-    galleryBuffer = [];
   };
 
   const flushList = () => {
@@ -113,7 +91,6 @@ const parseMarkdownBlocks = (text: string) => {
 
     if (!line) {
       flushParagraph();
-      flushGallery();
       flushList();
       continue;
     }
@@ -121,7 +98,6 @@ const parseMarkdownBlocks = (text: string) => {
     const markdownBulletMatch = line.match(/^[-*+]\s+(.+)$/);
     if (markdownBulletMatch) {
       flushParagraph();
-      flushGallery();
       if (!listBuffer || listBuffer.ordered) {
         flushList();
         listBuffer = { ordered: false, items: [] };
@@ -133,7 +109,6 @@ const parseMarkdownBlocks = (text: string) => {
     const markdownOrderedMatch = line.match(/^(\d+)[.)]\s+(.+)$/);
     if (markdownOrderedMatch) {
       flushParagraph();
-      flushGallery();
       if (!listBuffer || !listBuffer.ordered) {
         flushList();
         listBuffer = { ordered: true, items: [] };
@@ -145,7 +120,6 @@ const parseMarkdownBlocks = (text: string) => {
     const htmlListMatch = line.match(/^<(ol|ul)>$/i);
     if (htmlListMatch) {
       flushParagraph();
-      flushGallery();
       flushList();
 
       const ordered = htmlListMatch[1].toLowerCase() === "ol";
@@ -241,7 +215,6 @@ const parseMarkdownBlocks = (text: string) => {
     const backgroundMatch = line.match(/^\[background\[(\d+)\]\]$/);
     if (backgroundMatch) {
       flushParagraph();
-      flushGallery();
       blocks.push({
         type: "background",
         index: Number.parseInt(backgroundMatch[1], 10),
@@ -252,7 +225,6 @@ const parseMarkdownBlocks = (text: string) => {
     const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
       flushParagraph();
-      flushGallery();
       blocks.push({
         type: "heading",
         level: headingMatch[1].length,
@@ -261,57 +233,48 @@ const parseMarkdownBlocks = (text: string) => {
       continue;
     }
 
-    const sceneMatch = line.match(/^\[scene\[((?:\d+\s*,\s*)*\d+)(?:,\s*(wide|large|full))?\](?:,\s*(.*?))?\]$/);
-    if (sceneMatch) {
+    // A gallery block. This is the only gallery syntax a post may use, and it
+       // is the same block a project write-up uses:
+       //
+       //   [gallery
+       //   {video[0], "caption"},
+       //   {image[1], "caption"}]
+       //
+       // `image[n]` indexes `scenes`, `video[n]` indexes `videos` (see
+       // utils/galleryMarkers.ts). The whole block is one gallery.
+    if (GALLERY_OPEN_RE.test(line)) {
       flushParagraph();
-      const rawIndexes = sceneMatch[1]
-        .split(",")
-        .map((value) => Number.parseInt(value.trim(), 10))
-        .filter((value) => Number.isInteger(value) && value >= 0);
-      const inlineCaption = parseInlineDescription(sceneMatch[3]);
 
-      if (rawIndexes.length > 0) {
-        const images = rawIndexes
-          .map((index) => {
-            const scene = scenes[index];
-            if (!scene) return null;
-            return {
-              src: scene.image,
-              alt: inlineCaption || scene.caption || "",
-            };
-          })
-          .filter(Boolean) as Array<{ src: string; alt: string }>;
+      const { markers, end } = readGalleryBlock(lines, i);
+      i = end;
 
-        if (images.length > 0) {
-          galleryBuffer.push(...images.map((img) => ({ kind: "image" as const, src: img.src, alt: img.alt })));
+      const items = [];
+
+      for (const marker of markers) {
+        if (marker.kind === "image") {
+          const scene = scenes[marker.index];
+          if (!scene) continue;
+
+          items.push({
+            kind: "image",
+            src: scene.image,
+            alt: parseInlineDescription(marker.caption) || scene.caption || "",
+          });
           continue;
         }
-      }
-      continue;
-    }
 
-    // Gallery video marker: [gallery:video[0]] or [gallery:video[0], "caption"] —
-       // adds a video from the frontmatter videos array to the gallery buffer so it
-       // appears as a gallery card alongside images. Uses the same embed detection as
-       // the project slug so YouTube / Vimeo links become iframe embeds. The optional
-       // inline caption (second argument) overrides the frontmatter title.
-    const galleryVideoMatch = line.match(/^\[gallery:video\[(\d+)\](?:,\s*(.*?))?\]$/);
-    if (galleryVideoMatch) {
-      flushParagraph();
-      const index = Number.parseInt(galleryVideoMatch[1], 10);
-      const inlineCaption = parseInlineDescription(galleryVideoMatch[2]);
-      const video = videos[index];
-      if (video) {
+        const video = videos[marker.index];
+        if (!video) continue;
+
+        // The same embed detection the project gallery uses, so a YouTube or
+        // Vimeo link becomes an iframe and a file plays in a <video>.
         const embed = videoEmbedUrl(video.src, video.type);
-        const caption = inlineCaption || video.title;
+        const caption = parseInlineDescription(marker.caption) || video.title;
+
         if (embed) {
-          galleryBuffer.push({
-            kind: "embed",
-            src: embed,
-            title: caption,
-          });
+          items.push({ kind: "embed", src: embed, title: caption });
         } else {
-          galleryBuffer.push({
+          items.push({
             kind: "video",
             src: video.src,
             poster: video.poster,
@@ -319,40 +282,15 @@ const parseMarkdownBlocks = (text: string) => {
           });
         }
       }
+
+      if (items.length) blocks.push({ type: "gallery", items });
       continue;
     }
 
-    // Uploaded clips and embeds. The parser used to skip these markers, so
-       // `[video[0]]` fell through to the paragraph buffer and a post rendered the
-       // marker as text instead of the figure — no <video> or <iframe> at all.
-    const videoMatch = line.match(
-      /^\[video\[(\d+)(?:,\s*(wide|large|full))?\](?:,\s*(.*?))?\]$/,
-    );
-    if (videoMatch) {
-      flushParagraph();
-      flushGallery();
-      blocks.push({
-        type: "video",
-        index: Number.parseInt(videoMatch[1], 10),
-        size: videoMatch[2] || undefined,
-        caption: parseInlineDescription(videoMatch[3]) || undefined,
-      });
-      continue;
-    }
-
-    const imageMatches = [...line.matchAll(IMAGE_RE)];
-    if (imageMatches.length > 0 && line.replace(IMAGE_RE, "").trim() === "") {
-      flushParagraph();
-      galleryBuffer.push(...imageMatches.map((match) => ({ kind: "image" as const, ...parseMarkdownImage(match[2], match[1]) })));
-      continue;
-    }
-
-    flushGallery();
     paragraphBuffer.push(line);
   }
 
   flushParagraph();
-  flushGallery();
   flushList();
   return blocks;
 };
@@ -364,10 +302,7 @@ const cards = post.data.cards ?? [];
  // ---------------------------------------------------------
 
 const scenes = Array.isArray(post.data.scenes)
-  ? post.data.scenes.map((s) => ({
-      image: asset(s.image),
-      align: s.align ?? "center",
-    }))
+  ? post.data.scenes.map((s) => ({ image: asset(s.image) }))
   : [];
 
 // ---------------------------------------------------------
@@ -382,9 +317,6 @@ const videos = Array.isArray(post.data.videos)
   ? post.data.videos.map((v) => ({
       src: resolveMedia(v.src),
       poster: v.poster ? resolveMedia(v.poster) : undefined,
-      align: v.align ?? "center",
-      size: v.size ?? "auto",
-      caption: v.caption,
       title: v.title,
       type: v.type ?? "auto",
     }))
@@ -403,8 +335,7 @@ const backgrounds = Array.isArray(rawBackgrounds)
   : [];
 
 // ---------------------------------------------------------
- // Replace [background[x]] markers in rendered body HTML
- // with invisible runtime anchors.
+ // Parse the body into blocks
  // ---------------------------------------------------------
 
 const bodyBlocks = parseMarkdownBlocks(markdownSource);
@@ -491,7 +422,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
           theme={themeName}
         />
 
-        <BlogContent blocks={bodyBlocks} scenes={scenes} videos={videos} theme={themeName} />
+        <BlogContent blocks={bodyBlocks} theme={themeName} />
       </div>
     </div>
 

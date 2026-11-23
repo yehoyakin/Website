@@ -5,8 +5,6 @@ description: "3D platformer about exploring islands and making deliveries."
 tag: "UNREAL ENGINE - GAME"
 cardBackground: "images/projects/BorrowedWings/borrowedWingsCover.webp"
 background: "images/projects/BorrowedWings/borrowedWingsCover.webp"
-backgrounds:
-  - image: "images/projects/BorrowedWings/borrowedWingsCover.webp"
 
 backgroundBlur: 0.33
 backgroundOpacity: 0.9
@@ -43,7 +41,8 @@ links:
 Borrowed Wings draws inspiration from the freeform exploration of *Super Mario 64* and the adventurous spirit of *Porco Rosso*.
 Estimated playtime: **approximately 2 hours**.
 
-[gallery:video[0], "Gameplay video"]
+[gallery
+{video[0], "Gameplay video"}]
 
 ##### Contribution
 

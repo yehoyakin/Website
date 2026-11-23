@@ -1,11 +1,9 @@
-/* Blog article: masthead, surface, prose, figures. */
+/* Blog article: masthead, surface, prose. */
 /* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Masthead.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro */
 
 @import "masthead.css";
 @import "articleReadingSurface.css";
 @import "articleProse.css";
-@import "articleFigures.css";
-@import "sceneReveal.css";
 
 /* ARTICLE COLOUR PASS — nothing inside a post reads grey. */
    /* Muted ink is tinted globally now (see foundation/dayNightPalette.css); what is */

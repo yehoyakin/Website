@@ -207,9 +207,10 @@ Most of my attention was drawn by the cinematic flair of the game; In just a few
 
 Hopefully this **active time action JRPG** comes out next year!
 
-[scene[0], "Great use of colors and composition, background - foreground. The character shares reflective color while not taking all the attention from the image."]
-[scene[1], "Tactical combat. A sphere is activated around the player to target enemies and make use of actions."]
-[scene[2], "Once again great use of colors and blocking."]
+[gallery
+{image[0], "Great use of colors and composition, background - foreground. The character shares reflective color while not taking all the attention from the image."},
+{image[1], "Tactical combat. A sphere is activated around the player to target enemies and make use of actions."},
+{image[2], "Once again great use of colors and blocking."}]
 
 # The Big Catch
 
@@ -219,9 +220,10 @@ This game reminds me of *Rayman 2 and Banjo Kazooie*, which I played on an N64 e
 
 it’s been a while since I played a **3D exploration platformer / collectathon**, and I can’t wait to step into this unique world.
 
-[scene[3], "Lens flare with PSX graphics; it's a feast for the eyes. Great texture work and vertex painting for shading."]
-[scene[4], "Beautiful sunsets and a far away structures in the distance to set the mood. Our skinny character really pops."]
-[scene[5], "Kind of character design me loves, strong use of colors, unique silhouette, lots of presence and therefore charm."]
+[gallery
+{image[3], "Lens flare with PSX graphics; it's a feast for the eyes. Great texture work and vertex painting for shading."},
+{image[4], "Beautiful sunsets and a far away structures in the distance to set the mood. Our skinny character really pops."},
+{image[5], "Kind of character design me loves, strong use of colors, unique silhouette, lots of presence and therefore charm."}]
 
 # Sword Hero
 
@@ -247,12 +249,13 @@ And *somehow, even though Sword Hero screams of Dark Fantasy, I can’t help but
 
 This will surely be a monumental love letter to **old-school role-playing games** that I hope gets released eventually. The developer uploads blogs on development, plans, and details. I say let him cook!
 
-[scene[6], "Minimal, stylized HUD."]
-[scene[8], "Big fan of the game's lightning and kind of greasy camera lens shader."]
-[scene[30], "Fishing mini-game."]
-[scene[31], "Limb-damage system ala **Metal Gear Solid 3: Snake Eater**."]
-[scene[32], "Crazy merchants rocking out some cool outfits."]
-[scene[33], "Inventory with quickslots and tabs (as every rpg should have, tabs!!!)."]
+[gallery
+{image[6], "Minimal, stylized HUD."},
+{image[8], "Big fan of the game's lightning and kind of greasy camera lens shader."},
+{image[30], "Fishing mini-game."},
+{image[31], "Limb-damage system ala **Metal Gear Solid 3: Snake Eater**."},
+{image[32], "Crazy merchants rocking out some cool outfits."},
+{image[33], "Inventory with quickslots and tabs (as every rpg should have, tabs!!!)."}]
 
 # ROGUE FLIGHT
 
@@ -262,9 +265,10 @@ Did you miss Starfox 64, do you need a dose of space **flight shooter**? Say no 
 
 Just look at the trailer or screenshots from the game, it gets straight to the point: fun gameplay with lots of old-school dopamine-hitting effects, gorgeous vistas, levels filled with enemy ships, a diegetic user interface, and a hypnotizing soundtrack. Give it a try!
 
-[scene[9], "Chaos on a flying shooter as it should be."]
-[scene[10], "The colors… so good…"]
-[scene[11], "This kind of scenery is what was in my mind on that asteroid level in StarFox 64."]
+[gallery
+{image[9], "Chaos on a flying shooter as it should be."},
+{image[10], "The colors… so good…"},
+{image[11], "This kind of scenery is what was in my mind on that asteroid level in StarFox 64."}]
 
 # Grindset T.V.
 
@@ -272,9 +276,10 @@ Just look at the trailer or screenshots from the game, it gets straight to the p
 
 While I haven’t tried LSD yet, this game might be a close or similar experience. **Fast-paced parkour**, a feast for the eyes, with low-poly stylized level design and cool post-processing effects all over the screen; It looks as if hell on earth its made of metal, sulfuric acid, green and red LEDs and dithering. I can’t wait to play this too!
 
-[scene[12], "Low-poly allows for better and clearer game design when it comes to directing paths."]
-[scene[13], "Creepy imagery, yes please."]
-[scene[14], "More creepiness."]
+[gallery
+{image[12], "Low-poly allows for better and clearer game design when it comes to directing paths."},
+{image[13], "Creepy imagery, yes please."},
+{image[14], "More creepiness."}]
 
 # Carcass Clad
 
@@ -286,9 +291,10 @@ From *the developers of Mouthwashing*, I wouldn’t be surprised if the game com
 
 A unique experience that I need injected directly into my front cortex a.s.a.p.
 
-[scene[15], "The oppressiveness and tightness of the tank's inside is transmitted just by screenshot, must be very stressful while playing... stress, that's what I like."]
-[scene[16], "War torn city ruins, grey skies, depression, right up my alley."]
-[scene[17], "Just a cool shot from the Steam page!"]
+[gallery
+{image[15], "The oppressiveness and tightness of the tank's inside is transmitted just by screenshot, must be very stressful while playing... stress, that's what I like."},
+{image[16], "War torn city ruins, grey skies, depression, right up my alley."},
+{image[17], "Just a cool shot from the Steam page!"}]
 
 # Deep Dish Dungeon
 
@@ -296,9 +302,10 @@ A unique experience that I need injected directly into my front cortex a.s.a.p.
 
 As I mentioned previously, *I don’t like most popular games(uhhh I'm so different), and yes, that includes Minecraft*. I know, I know, that could be considered a sin coming from a game developer, but I just can’t click with them, and yet here this **co-op survival dungeon crawler** caught my attention. From the trailer, I get the impression there is a good level of polish I often find lacking in most online co-op games, I've played or seen. The setting looks interesting, food/cooking is a main mechanic, and it scratches a fantasy I always had: that of going through the mines of Moria, surrounded by dangers, darkness, and hunger, with only your fellow companions as support. It’s coming out soon, just as I’m unemployed (yay, I guess?).
 
-[scene[18], "Firepits to cook and have warmth."]
-[scene[19], "Spooky skeletons are a must in a dungeon."]
-[scene[20], "Light sources have always been a reliable beacon to guide players."]
+[gallery
+{image[18], "Firepits to cook and have warmth."},
+{image[19], "Spooky skeletons are a must in a dungeon."},
+{image[20], "Light sources have always been a reliable beacon to guide players."}]
 
 # Airframe Ultra
 
@@ -310,9 +317,10 @@ I must also recommend this game's soundtrack (which is how I found Airframe Ultr
 
 It’s a **retro racing game**, with no story (sadly), but gameplay looks great, and it’s full of style; it knows what it wants to be and it achieves it.
 
-[scene[21], "Akira’s red motorcycle on top and at the bottom a cool teal bike."]
-[scene[22], "Customization is always appreciated in multiplayer games."]
-[scene[23], "Towering buildings, industry factories and pollution on a sunset backdrop, fits the game's aesthetic perfectly. Also lets give some appreciation to that charming old-school user interface."]
+[gallery
+{image[21], "Akira’s red motorcycle on top and at the bottom a cool teal bike."},
+{image[22], "Customization is always appreciated in multiplayer games."},
+{image[23], "Towering buildings, industry factories and pollution on a sunset backdrop, fits the game's aesthetic perfectly. Also lets give some appreciation to that charming old-school user interface."}]
 
 # G String
 
@@ -322,9 +330,10 @@ Not referring to the sexy G-string to wear but instead to another **cyberpunk FP
 
 By the time this blog is being written, the game has come out, to some recent mixed reviews… but I’ll play it anyways, it’s a feat that few game devs manage to do, and just because of that I’ll give it the benefit of the doubt. This is someone’s vision; in the screenshots and trailer I see a lot of style, a world I want to explore, and gameplay to get proficient at.
 
-[scene[24], "Overcast sky, a blooming sun, evil robots, red lights of evilness, and a desolate city, this screenshot channels the tone of the story to a tee."]
-[scene[25], "Cool narrative sequences, looks like a dream sequence which is a storytelling device I love and wish more games used."]
-[scene[26], "Once again a massive sci-fi city, pollution, and neon nights. It's so pretty!"]
+[gallery
+{image[24], "Overcast sky, a blooming sun, evil robots, red lights of evilness, and a desolate city, this screenshot channels the tone of the story to a tee."},
+{image[25], "Cool narrative sequences, looks like a dream sequence which is a storytelling device I love and wish more games used."},
+{image[26], "Once again a massive sci-fi city, pollution, and neon nights. It's so pretty!"}]
 
 # V.A Proxy
 
@@ -345,13 +354,14 @@ A fast-paced **third person action** game set in a desolated land, filled with r
 I got to know this thanks to *Youtube Shorts* of all things, the color palette and shading caught my eye, and then the combat did the rest of the work to lure me in.
 It’s been quite some time in development, but good things take time.
 
-[scene[27], "Flashy responsive combat."]
-[scene[28], "Melee and ranged combat."]
-[scene[29], "A massive world to explore."]
-[scene[34], "Even robots need faith."]
-[scene[35], "Seems there'll be a cinematic dialogue system."]
-[scene[36], "Chained giants with cities built around them, or was the city there first?."]
-[scene[37], "The protagonist aura farming."]
+[gallery
+{image[27], "Flashy responsive combat."},
+{image[28], "Melee and ranged combat."},
+{image[29], "A massive world to explore."},
+{image[34], "Even robots need faith."},
+{image[35], "Seems there'll be a cinematic dialogue system."},
+{image[36], "Chained giants with cities built around them, or was the city there first?."},
+{image[37], "The protagonist aura farming."}]
 
 ## And so…
 

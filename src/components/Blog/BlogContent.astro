@@ -1,40 +1,21 @@
 ---
-// Purpose: Component - src/components/Blog/BlogContent.astro (Render post body and scene images)
+// Purpose: Component - src/components/Blog/BlogContent.astro (Render a post body: prose, lists, gallery blocks)
 // See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryThumbnailSlide.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryPanelShell.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carouselLayout.css
 
 import CompactBody from "../UI/CompactBody.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/CompactBody.astro
-import {
-  defaultIconColor,
-  defaultIconColorNight,
-  iconColorForTheme,
-} from "../../config/icons";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/icons.ts
+import { iconColorForTheme } from "../../config/icons";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/icons.ts
 import { patternForTheme } from "../../config/patterns";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/patterns.ts
 import { resolveThemeToken } from "../../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
 import { asset } from "../../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
-import { videoEmbedUrl } from "../../utils/video";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/video.ts
 import "../../styles/portfolio/galleryThumbnailSlide.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryThumbnailSlide.css
 // The whole carousel sheet, not just its layout: this component's galleries opt
    // in to the built navigator (arrows + numbered index), and that artwork is
    // carouselArrows.css / carouselDots.css — both pulled in by carousel.css.
 import "../../styles/carousel/carousel.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carousel.css
 
-interface SceneItem {
-  image: string;
-  align?: "left" | "right" | "center";
-  size?: "auto" | "16:9" | "4:3";
-  caption?: string;
-}
-
-interface VideoItem {
-  src: string;
-  poster?: string;
-  align?: "left" | "right" | "center";
-  size?: "auto" | "16:9" | "4:3" | "9:16";
-  caption?: string;
-  title?: string;
-  type?: "auto" | "file" | "embed";
-}
-
+// A post's gallery is the same block a project write-up uses; the page parses
+   // it through utils/galleryMarkers.ts and hands the resolved media down here.
+   // Nothing else in a body can produce media.
 type GalleryMediaItem =
   | { kind: "image"; src: string; alt: string }
   | { kind: "video"; src: string; poster?: string; title?: string }
@@ -43,21 +24,16 @@ type GalleryMediaItem =
 type MarkdownBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; level: number; text: string }
-  | { type: "image"; src: string; alt: string }
   | { type: "gallery"; items: GalleryMediaItem[] }
   | { type: "list"; ordered: boolean; items: string[] }
-  | { type: "video"; index: number; size?: string; caption?: string }
   | { type: "background"; index: number };
 
 interface Props {
-  bodyHtml?: string;
   blocks?: MarkdownBlock[];
-  scenes?: SceneItem[];
-  videos?: VideoItem[];
   theme?: string;
 }
 
-const { bodyHtml = "", blocks = [], scenes = [], videos = [], theme = "orange" } = Astro.props as Props;
+const { blocks = [], theme = "orange" } = Astro.props as Props;
 const themeToken = resolveThemeToken(theme);
 const listIconColor = iconColorForTheme(theme);
 const galleryThemeIconColor = iconColorForTheme(theme);
@@ -67,360 +43,13 @@ const siteBaseUrl = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 
 // The lede: the post's opening paragraph, i.e. the first paragraph block that
-   // actually has words in it — a [background[x]] marker wraps in its own empty
-   // paragraph and must not take the treat. `blog-lede` is what gives it the
-   // drop cap; see styles/article/articleProse.css.
+   // actually has words in it. A [background[x]] marker wraps in its own empty
+   // span and must not take the treat. `blog-lede` is what gives it the drop cap;
+   // see styles/article/articleProse.css.
 const ledeIndex = blocks.findIndex(
   (block) => block.type === "paragraph" && block.text.trim().length > 0,
 );
 
- // Replace [scene[x]] and [scene[x,y,z]] markers with image blocks.
- // SAFE for BOTH raw paths and asset() resolved paths.
-const getAspectClass = (size?: SceneItem["size"]) => {
-  switch (size) {
-    case "16:9":
-      return "aspect-video";
-    case "4:3":
-      return "aspect-[4/3]";
-    default:
-      return "";
-  }
-};
-
-const getCaptionAlignmentClass = (align?: string) => {
-  switch (align) {
-    case "left":
-      return "text-left";
-    case "right":
-      return "text-right";
-    default:
-      return "text-center";
-  }
-};
-
-const getSceneSizeClass = (size?: string) => {
-  switch (size) {
-    case "wide":
-      return "max-w-[80vw]";
-    case "large":
-      return "max-w-[90vw]";
-    case "full":
-      return "max-w-[95vw]";
-    // Default is the READING COLUMN, not a viewport fraction: 60vw made a
-       // picture 768px wide beside 976px of text on a desktop, and only 234px
-       // wide beside 278px of text on a phone — an image narrower than the
-       // paragraph it belongs to, at every size. The column is the measure the
-       // figure is part of, so that is the width it takes.
-    default:
-      return "max-w-full";
-  }
-};
-
- // Clean up a caption string: strip quotes (straight or curly), HTML entities, trim.
-const cleanCaption = (raw: string): string => {
-  return raw
-    .replace(/^[\s,]*/, "")
-    .replace(/&quot;/g, '"')
-    .replace(/&ldquo;/g, '"')
-    .replace(/&rdquo;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lsquo;/g, "'")
-    .replace(/&rsquo;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/^["""\u201c\u201d]/, "")
-    .replace(/["""\u201c\u201d]$/, "")
-    .replace(/^['''\u2018\u2019]/, "")
-    .replace(/['''\u2018\u2019]$/, "")
-    .trim();
-};
-
-const renderScene = (
-  sceneIndex: number,
-  alignOverride?: string,
-  captionOverride?: string,
-  sizeOverride?: string,
-) => {
-  const scene = scenes[sceneIndex];
-  if (!scene?.image) return "";
-
-  const align = (alignOverride ?? scene.align ?? "center").toLowerCase();
-  const aspectClass = getAspectClass(scene.size ?? "auto");
-  const captionText = captionOverride ?? scene.caption ?? "";
-  const sizeClass = getSceneSizeClass(sizeOverride || "default");
-
-  let figureClass = `scene-reveal my-6 overflow-hidden rounded-none border border-[color:var(--time-border-soft)] bg-[var(--time-page)] w-full ${sizeClass} mx-auto`;
-
-  let imgClass = "block w-full h-auto";
-
-  if (aspectClass) {
-    figureClass += ` ${aspectClass}`;
-    imgClass = "block h-full w-full object-cover object-center";
-  }
-
-  switch (align) {
-    case "left":
-      figureClass += " float-left max-w-[45%] mr-6 mb-4";
-      break;
-
-    case "right":
-      figureClass += " float-right max-w-[45%] ml-6 mb-4";
-      break;
-
-    default:
-      figureClass += " mb-5";
-      break;
-  }
-
-  const caption = captionText
-    ? `
-      <figcaption
-        class="blog-figcaption"
-      >
-        ${captionText}
-      </figcaption>
-    `
-    : "";
-
-  return `
-    <figure class="${figureClass}">
-      <img
-        src="${scene.image}"
-        alt="Scene ${sceneIndex}"
-        class="${imgClass}"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-    ${caption}
-  `;
-};
-
- // Match scene markers in rendered HTML.
- // Handles: [scene[0]], [scene[0,1,2]], [scene[0, wide]], [scene[0], "caption"]
- // Works regardless of quote type (straight, curly, HTML entities).
- // Pattern: [scene[indexes, optional_size], optional_caption_text]
- // We capture everything after the inner ] as the raw caption text.
-const SCENE_MARKER_RE =
-  /\[scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
-
-const parseSceneMarker = (match: string) => {
-  const result = SCENE_MARKER_RE.exec(match);
-  if (!result) return null;
-
-  const [, rawIndexes = "", sizeToken = "", rawCaption = ""] = result;
-
-  const indexes = rawIndexes
-    .split(",")
-    .map((v) => Number.parseInt(v.trim(), 10))
-    .filter((v): v is number => Number.isInteger(v) && v >= 0);
-
-  const caption = cleanCaption(rawCaption);
-
-  return { indexes, caption, size: sizeToken || undefined };
-};
-
- // Replace [video[x]] and [video[x, "caption"]] markers with video blocks.
-const getVideoAspectClass = (size: VideoItem["size"]) => {
-  switch (size) {
-    case "4:3":
-      return "aspect-[4/3]";
-    case "9:16":
-      return "aspect-[9/16]";
-    case "16:9":
-      return "aspect-video";
-    default:
-      return "aspect-video";
-  }
-};
-
-
-
-const renderVideo = (
-  videoIndex: number,
-  sizeOverride?: string,
-  captionOverride?: string,
-) => {
-  const video = videos[videoIndex];
-  if (!video?.src) return "";
-
-  const align = (video.align ?? "center").toLowerCase();
-  // `||` (not `??`): an empty marker caption falls back to `caption:`.
-  const captionText = cleanCaption(captionOverride || video.caption || "");
-  const embedUrl = videoEmbedUrl(video.src, video.type);
-  const aspectClass = getVideoAspectClass(video.size);
-  const title = video.title || `Video ${videoIndex}`;
-
-  let figureClass =
-    "scene-reveal my-6 overflow-hidden rounded-none border border-[color:var(--time-border-soft)] bg-[var(--time-page)] w-full";
-
-  switch (align) {
-    case "left":
-      figureClass += " float-left max-w-[45%] mr-6 mb-4";
-      break;
-
-    case "right":
-      figureClass += " float-right max-w-[45%] ml-6 mb-4";
-      break;
-
-    default:
-      figureClass += ` ${getSceneSizeClass(sizeOverride || "default")} mx-auto mb-5`;
-      break;
-  }
-
-   // The aspect ratio lives on an inner box so the caption stays
-   // outside of it. Embeds always need a ratio; files keep their
-   // natural one unless `size` asks otherwise.
-  const hasFixedAspect =
-    Boolean(embedUrl) || Boolean(video.size && video.size !== "auto");
-  const frameClass = hasFixedAspect
-    ? `relative w-full ${aspectClass}`
-    : "w-full";
-
-  const media = embedUrl
-    ? `<iframe
-        src="${embedUrl}"
-        title="${title}"
-        class="absolute inset-0 block h-full w-full border-0"
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>`
-    : `<video
-        src="${video.src}"
-        ${video.poster ? `poster="${video.poster}"` : ""}
-        class="block w-full ${hasFixedAspect ?"h-full object-cover object-center" : "h-auto"}"
-        controls
-        playsinline
-        preload="metadata"
-      ></video>`;
-
-  const caption = captionText
-    ? `
-      <figcaption class="blog-figcaption blog-figcaption--video retro-card-bar retro-card-info-bar pattern-plate pattern-plate--small ${getCaptionAlignmentClass(align)}">
-        ${captionText}
-      </figcaption>
-    `
-    : "";
-
-  return `
-    <figure class="${figureClass}">
-      <div class="${frameClass}">
-        ${media}
-      </div>
-      ${caption}
-    </figure>
-  `;
-};
-
- // Match video markers in rendered HTML.
- // Handles: [video[0]], [video[0, wide]], [video[0], "caption"]
-const VIDEO_MARKER_RE =
-  /\[video\[(\d+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
-
-const parseVideoMarker = (match: string) => {
-  const result = VIDEO_MARKER_RE.exec(match);
-  if (!result) return null;
-
-  const [, rawIndex = "", sizeToken = "", rawCaption = ""] = result;
-  const index = Number.parseInt(rawIndex, 10);
-  if (!Number.isInteger(index) || index < 0) return null;
-
-  return {
-    index,
-    caption: cleanCaption(rawCaption),
-    size: sizeToken || undefined,
-  };
-};
-
-const videoHtml =
-  Array.isArray(videos) && videos.length > 0
-    ? bodyHtml.replace(VIDEO_MARKER_RE, (match: string) => {
-        VIDEO_MARKER_RE.lastIndex = 0;
-        const parsed = parseVideoMarker(match);
-        if (!parsed) return match;
-
-        return renderVideo(parsed.index, parsed.size, parsed.caption) || match;
-      })
-    : bodyHtml;
-
-const sceneHtml =
-  Array.isArray(scenes) && scenes.length > 0
-    ? videoHtml.replace(SCENE_MARKER_RE, (match: string) => {
-        // Reset lastIndex since we're using a global regex
-        SCENE_MARKER_RE.lastIndex = 0;
-        const parsed = parseSceneMarker(match);
-        if (!parsed) return match;
-
-        const { indexes, caption, size } = parsed;
-        if (indexes.length === 0) return match;
-
-        if (indexes.length === 1) {
-          return renderScene(indexes[0], undefined, caption, size) || match;
-        }
-
-        const groupSizeClass =
-          size === "wide"
-            ? "max-w-[80vw] mx-auto"
-            : size === "large"
-              ? "max-w-[90vw] mx-auto"
-              : size === "full"
-                ? "max-w-[95vw] mx-auto"
-                : "max-w-[85vw] mx-auto";
-        const groupClass =
-          `scene-reveal my-8 grid gap-4 sm:grid-cols-2 ${groupSizeClass}`.trim();
-        const groupCaptionText = cleanCaption(
-          caption || scenes[indexes[0]]?.caption || "",
-        );
-
-        const groupedScenes = indexes
-          .map((sceneIndex: number) => {
-            const scene = scenes[sceneIndex];
-            if (!scene?.image) return "";
-
-            const aspectClass = getAspectClass(scene.size ?? "auto");
-            const figureClass =
-              `my-0 overflow-hidden rounded-none border border-[color:var(--time-border-soft)] bg-[var(--time-page)] w-full ${aspectClass ? aspectClass : ""}`.trim();
-            const imgClass = aspectClass
-              ? "block h-full w-full object-cover object-center"
-              : "block w-full h-auto";
-
-            return `
-              <figure class="${figureClass}">
-                <img
-                  src="${scene.image}"
-                  alt="Scene ${sceneIndex}"
-                  class="${imgClass}"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            `;
-          })
-          .filter(Boolean)
-          .join("\n");
-
-        const groupCaptionMarkup = groupCaptionText
-          ? `
-            <figcaption
-              class="blog-figcaption"
-            >
-              ${groupCaptionText}
-            </figcaption>
-          `
-          : "";
-
-        return `<div class="${groupClass}">${groupedScenes}</div>${groupCaptionMarkup}`;
-      })
-    : videoHtml;
- // Every post opens with a [background[x]] marker on its own line, which markdown
- // wraps in a <p>. Two reasons to unwrap those:
- // - the wrapper added a full paragraph gap for an invisible anchor;
- // - it made the marker the article's first <p>, so the lede treatment
- // (and the drop cap on it) landed on an empty paragraph instead of the
- // opening sentence.
- // The span itself stays: scripts in pages/blog/[slug].astro measure its
- // position to drive the background crossfade.
 const renderInlineMarkdown = (text: string) => {
   const inlinePattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|`[^`]+`)/g;
   const parts: Array<{ type: "text" | "strong" | "em" | "code"; value: string }> = [];
@@ -453,8 +82,6 @@ const renderInlineMarkdown = (text: string) => {
 
   return parts;
 };
-
-
 ---
 
 {/* Reading surface. The frame, plate and padding live in styles/article/blogArticle.css (`#blog-content`), which is also where the prose typography is: one file owns how an article reads. `pattern-plate--huge` carries the post's texture across the column: the biggest tile on the site, scrolling at about half the card speed and at a seventh of their opacity, so it registers as a surface and never as movement behind the words. The tile URL comes from the page, which owns the post's theme. */}
@@ -520,7 +147,7 @@ const renderInlineMarkdown = (text: string) => {
 
                   if (block.ordered) {
                     return (
-                      <li class="markdown-list-item" key={`${block.ordered ? "ol" : "ul"}-${index}`}>
+                      <li class="markdown-list-item" key={`ol-${index}`}>
                         <span class="list-number-icon" aria-hidden="true">
                           <img
                             src={asset(`images/Icons/${listIconColor}/Number ${index + 1}_${listIconColor}.webp`)}
@@ -536,7 +163,7 @@ const renderInlineMarkdown = (text: string) => {
                   }
 
                   return (
-                    <li class="markdown-list-item" key={`${block.ordered ? "ol" : "ul"}-${index}`}>
+                    <li class="markdown-list-item" key={`ul-${index}`}>
                       <span class="list-bullet-icon" aria-hidden="true">
                         <img
                           src={asset(`images/Icons/${listIconColor}/Circle Base_${listIconColor}.webp`)}
@@ -555,93 +182,18 @@ const renderInlineMarkdown = (text: string) => {
           );
         }
 
-        if (block.type === "video") {
-          /* Same markup the marker replacement has always produced — the frame, the aspect box and the caption come from renderVideo. */
-          return (
-            <Fragment
-              set:html={renderVideo(block.index, block.size, block.caption)}
-            />
-          );
-        }
-
-        if (block.type === "image") {
-          const images = [{ src: block.src, alt: block.alt || "" }];
-
-          return (
-            <div class="project-gallery markdown-gallery markdown-gallery--single" data-gallery-ready="false" data-icon-color={galleryThemeIconColor} data-site-base-url={siteBaseUrl}>
-              {/* `data-carousel-nav="on"` is this gallery's own switch — see scripts/cardCarousel.js. Set it to "off" to hand the strip back to the browser's scrollbar. A one-slide strip builds nothing either way: the script stops before it. */}
-              <div class="card-carousel" data-carousel data-carousel-nav="on" data-carousel-item=".card-carousel-item" data-carousel-label="Gallery" data-icon-color={galleryThemeIconColor}>
-                <div class="card-carousel-track" data-carousel-track>
-                  {images.map((image, index) => {
-                    const titleText = image.alt?.trim();
-                    const hasTitleText = Boolean(titleText && titleText.length > 0);
-
-                    return (
-                      <div class="card-carousel-item">
-                        <button
-                          class="retro-card pixel-frame retro-card--media"
-                          aria-label={hasTitleText ? `View ${titleText}` : `View image ${index + 1}`}
-                          title={titleText || undefined}
-                          data-thumb-index={0}
-                          data-lightbox-index={index}
-                          data-lightbox-src={image.src}
-                          data-lightbox-alt={titleText || image.alt || `Image ${index + 1}`}
-                          style={galleryStyle}
-                        >
-                              <div
-                                class="retro-card-media relative flex min-h-0 flex-col"
-                              >
-                                <div class="thumb-carousel">
-                                  <img
-                                    src={image.src}
-                                    alt={titleText || ""}
-                                    class="thumb-carousel-media thumb-carousel-img active"
-                                    decoding="async"
-                                  />
-                                </div>
-                                <div class="thumb-overlay" />
-                              </div>
-                              {hasTitleText && (
-                                <div class="retro-card-bar retro-card-info-bar pattern-plate pattern-plate--small">
-                                  <span class="retro-card-caption">{titleText}</span>
-                                </div>
-                              )}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div class="gallery-panels-container">
-                <div class="blog-gallery-lightbox" aria-hidden="true" data-gallery-lightbox style={galleryStyle}>
-                  <div class="blog-gallery-lightbox__backdrop"></div>
-                  <div class="blog-gallery-lightbox__panel" role="dialog" aria-modal="true" aria-label="Image preview" style={galleryStyle}>
-                    <div class="blog-gallery-lightbox__media">
-                      <img class="blog-gallery-lightbox__image" src={images[0].src} alt={images[0].alt || "Image preview"} loading="eager" decoding="async" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        }
-
         if (block.type === "gallery") {
           const items = block.items;
           const isSingleGallery = items.length === 1;
-          const firstItem = items[0];
 
           return (
             <div class={`project-gallery markdown-gallery${isSingleGallery ? " markdown-gallery--single" : ""}`} data-gallery-ready="false" data-icon-color={galleryThemeIconColor} data-site-base-url={siteBaseUrl}>
-              {/* `data-carousel-nav="on"` is this gallery's own switch — see scripts/cardCarousel.js. Set it to "off" to hand the strip back to the browser's scrollbar. */}
-              <div class="card-carousel" data-carousel data-carousel-nav="on" data-carousel-item=".card-carousel-item" data-carousel-label="Gallery" data-icon-color={galleryThemeIconColor}>
+              <div class="card-carousel" data-carousel data-carousel-item=".card-carousel-item" data-carousel-label="Gallery" data-icon-color={galleryThemeIconColor}>
                 <div class="card-carousel-track" data-carousel-track>
                   {items.map((item, index) => {
                     const titleText = item.kind === "image" ? item.alt?.trim() : (item.title?.trim() || `Media ${index + 1}`);
                     const hasTitleText = Boolean(titleText && titleText.length > 0);
 
-                    const lightboxSrc = item.kind === "image" ? item.src : item.src;
                     const lightboxAlt = item.kind === "image" ? item.alt : (item.title || `Media ${index + 1}`);
 
                     return (
@@ -652,7 +204,7 @@ const renderInlineMarkdown = (text: string) => {
                           title={titleText || undefined}
                           data-thumb-index={0}
                           data-lightbox-index={index}
-                          data-lightbox-src={lightboxSrc}
+                          data-lightbox-src={item.src}
                           data-lightbox-kind={item.kind}
                           data-lightbox-alt={lightboxAlt}
                           data-lightbox-poster={item.kind === "video" ? (item.poster || "") : ""}
@@ -747,7 +299,7 @@ const renderInlineMarkdown = (text: string) => {
         };
 
         // Render one media item into the lightbox stage. Mirrors the project
-           // slug's render() so videos and embeds work identically.
+           // gallery's render() so videos and embeds work identically.
         const render = (index) => {
           const item = items[index];
           if (!item || !stage) return;
@@ -859,40 +411,18 @@ const renderInlineMarkdown = (text: string) => {
       });
     };
 
-    const initReveal = () => {
-      const figures = document.querySelectorAll(".scene-reveal");
-      if (!figures.length) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("revealed");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -50px 0px" },
-      );
-
-      figures.forEach((fig) => observer.observe(fig));
-    };
-
     document.addEventListener("astro:page-load", () => {
       initMarkdownGalleries();
       initCardCarousels();
-      initReveal();
       initGalleryEqualHeight();
     });
     document.addEventListener("DOMContentLoaded", () => {
       initMarkdownGalleries();
       initCardCarousels();
-      initReveal();
       initGalleryEqualHeight();
     });
     initMarkdownGalleries();
     initCardCarousels();
-    initReveal();
     initGalleryEqualHeight();
   }
 </script>

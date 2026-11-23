@@ -1,18 +1,11 @@
 /**
- * ONE SWITCH FOR EVERY CAROUSEL NAVIGATOR.
+ * HOW LONG A GALLERY WAITS BEFORE IT MOVES ON ITS OWN.
  *
- * Galleries and listing strips appear on the blog and portfolio pages. They can
- * be moved in two ways, and this flag picks which one the whole site uses:
+ * Every carousel starts advancing this many milliseconds after the page loads,
+ * so a gallery is never a still frame nobody knows how to move. The first
+ * interaction with a strip — hover, click, focus, wheel or swipe — stops its
+ * slideshow for good, and `prefers-reduced-motion` turns it off entirely.
  *
- *   true  — the custom navigator: pixel-art prev/next arrows plus the dot
- *           index under the strip. The browser's scrollbar is hidden.
- *   false — no custom navigation and no index anywhere (strips and the enlarged
- *           view alike). The browser's own scrollbar is the only way to move a
- *           strip, so nothing on the page is a dead control.
- *
- * Every reader of this flag treats it as the single source of truth:
- * `scripts/cardCarousel.js` (whether to build the controls) and the root
- * `data-carousel-controls` attribute rendered by `layouts/MyLayout.astro`
- * (whether the stylesheet hides the native scrollbar or shows it).
+ * Set to 0 to disable auto-advance site-wide.
  */
-export const CUSTOM_CAROUSEL_CONTROLS = false;
+export const CAROUSEL_AUTOPLAY_MS = 8000;

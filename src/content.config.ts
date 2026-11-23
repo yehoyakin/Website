@@ -23,28 +23,26 @@ const blog = defineCollection({
     backgroundOpacity: z.number().optional().default(1),
     backgroundParallax: z.number().optional().default(0.2),
 
+    // `caption` is only the fallback line under a gallery card; placement is
+    // decided by the gallery block in the body.
     scenes: z
       .array(
         z.object({
           image: z.string(),
-          align: z.enum(["left", "right", "center"]).optional(),
-          size: z.enum(["auto", "16:9", "4:3"]).optional(),
           caption: z.string().optional(),
         }),
       )
       .optional(),
 
-    // Placement comes from [video[x]] markers inside the body.
+    // Placement comes from a gallery block inside the body.
     // `src` accepts a YouTube/Vimeo link, a direct video file URL, or a
-    // path inside public/ (same asset() handling as scenes).
+    // path inside public/ (same asset() handling as scenes). `title` is the
+    // gallery card's fallback caption.
     videos: z
       .array(
         z.object({
           src: z.string(),
           poster: z.string().optional(),
-          align: z.enum(["left", "right", "center"]).optional(),
-          size: z.enum(["auto", "16:9", "4:3", "9:16"]).optional(),
-          caption: z.string().optional(),
           title: z.string().optional(),
           type: z.enum(["auto", "file", "embed"]).optional(),
         }),

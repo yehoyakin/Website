@@ -30,11 +30,9 @@ const isPost = Boolean(posts);
 const entries = (posts ?? projects ?? []) as (BlogPost | ProjectEntry)[];
 ---
 
-{/* `data-carousel-nav="on"` is this strip's own switch — see scripts/cardCarousel.js. It builds the arrow + numbered navigator and hides the browser's scrollbar for this strip (styles/carousel/carouselLayout.css). Set it to "off" to hand the strip back to the native scrollbar. */}
 <div
   class="card-carousel card-carousel--listing"
   data-carousel
-  data-carousel-nav="on"
   data-carousel-item=".card-carousel-item"
   data-carousel-label={label}
 >

@@ -20,7 +20,13 @@
  *       <div class="slide">...</div>
  *     </div>
  *   </div>
+ *
+ * A strip with more than one slide also advances itself until the visitor
+ * first touches it (hover, click, focus, wheel or swipe). The interval is
+ * `CAROUSEL_AUTOPLAY_MS` in config/carousel.ts.
  */
+
+import { CAROUSEL_AUTOPLAY_MS } from "../config/carousel";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/carousel.ts
 
 /* Motion settings. `SCROLL_DURATION` is deliberately in the same range as the
    site's other transitions — native `behavior: "smooth"` picks its own,
@@ -56,24 +62,6 @@ function initStrip(scroller) {
      /* would say anything, so the builder stops here and the strip keeps its */
      /* native scroll / snap behaviour. */
   if (items.length === 1) return;
-
-  /* PER-GALLERY NAVIGATOR SWITCH. */
-     /* Whether a strip gets an on-page navigator is no longer decided by the */
-     /* site-wide `CUSTOM_CAROUSEL_CONTROLS` flag: each gallery opts in with */
-     /* `data-carousel-nav="on"` on its own `[data-carousel]` strip. Every */
-     /* gallery on the site sets it — both listings go through the one */
-     /* ListingGallery.astro strip and the slug galleries */
-     /* (BlogContent.astro, portfolio/[slug].astro) alike. Strips that never ask */
-     /* (the landing) build nothing and keep the browser's own scrollbar exactly */
-     /* as before. To drop the arrows and the numbered index from a gallery */
-     /* later, change its attribute to `"off"` (or remove it). */
-  if (scroller.dataset.carouselNav !== "on") return;
-
-  /* Once a strip has the on-page navigator its own scrollbar is redundant; */
-     /* `has-carousel-nav` hides just this strip's bar */
-     /* (styles/carousel/carouselLayout.css), leaving every opt-out strip on the */
-     /* site-wide native scrollbar. */
-  scroller.classList.add("has-carousel-nav");
 
   /* ------------------------------------------------------------------ */
   /* Controls — prev / next and the numbered index. Each one is the site's */
@@ -327,6 +315,40 @@ function initStrip(scroller) {
   // active dot.
   measure();
   sync();
+
+  /* ---------------------------------------------------------
+   * Auto-advance until the visitor takes over
+   * --------------------------------------------------------- */
+
+  let autoplay = 0;
+
+  const stopAutoplay = () => {
+    if (!autoplay) return;
+    window.clearInterval(autoplay);
+    autoplay = 0;
+  };
+
+  // Any first contact with the strip — hover, press, swipe, wheel or keyboard
+  // focus — means the visitor is driving, so the slideshow ends for good.
+  ["pointerenter", "pointerdown", "touchstart", "wheel", "focusin"].forEach(
+    (type) => {
+      scroller.addEventListener(type, stopAutoplay, { passive: true });
+      controls.addEventListener(type, stopAutoplay, { passive: true });
+    },
+  );
+
+  if (CAROUSEL_AUTOPLAY_MS > 0 && !prefersReducedMotion()) {
+    autoplay = window.setInterval(() => {
+      // Astro swaps the page out from under a strip; a detached strip must not
+      // keep scrolling a document that no longer shows it.
+      if (!scroller.isConnected) {
+        stopAutoplay();
+        return;
+      }
+
+      goTo(current + 1);
+    }, CAROUSEL_AUTOPLAY_MS);
+  }
 
   return { sync, goTo };
 }

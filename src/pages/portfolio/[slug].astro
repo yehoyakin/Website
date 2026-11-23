@@ -11,9 +11,10 @@ import PageBackdrop from "../../components/shared/PageBackdrop.astro";  // file:
 import { getCollection } from "astro:content";
 import { asset } from "../../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
 import { isExternalUrl, videoEmbedUrl } from "../../utils/video";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/video.ts
+import { GALLERY_BLOCK_RE, GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/galleryMarkers.ts
 import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
 import { patternForTheme } from "../../config/patterns";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/patterns.ts
-import { defaultIconColor, defaultIconColorNight, iconColorForTheme } from "../../config/icons";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/icons.ts
+import { iconColorForTheme } from "../../config/icons";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/icons.ts
 import "../../styles/portfolio/galleryThumbnailSlide.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryThumbnailSlide.css
 import "../../styles/portfolio/galleryPanelShell.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryPanelShell.css
 // The whole carousel sheet, not just its layout: this page's galleries opt in to
@@ -95,53 +96,22 @@ function cleanCaption(raw: string): string {
     .trim();
 }
 
- // Extract captions from [scene[N], "caption"] markers in the raw Markdown body
- // so gallery thumbnails can display them, then remove the markers from the body
- // so images only appear in the right-side gallery.
+ // Gallery blocks are the only gallery syntax in a project write-up, and the
+ // same block a blog post uses:
+ //
+ //   [gallery
+ //   {video[0], "caption"},
+ //   {image[1], "caption"}]
+ //
+ // `image[n]` indexes `scenes`, `video[n]` indexes `videos` (see
+ // utils/galleryMarkers.ts). Remove the blocks from the body HTML so the media
+ // only appears in the right-side gallery.
 const markdownBody = project.body ?? "";
-// Scene markers accept both spellings: `[scene[N]]` and `[gallery:scene[N]]`, so
-   // a gallery can opt in to the explicit `gallery:` prefix (the same one
-   // `[gallery:video[N]]` uses) and still join the strip with the videos.
-const SCENE_MARKER_RE = /\[(?:gallery:)?scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
-const GALLERY_VIDEO_MARKER_RE = /\[gallery:video\[(\d+)\](?:,\s*([^\]]*))?\]/g;
-
-const bodySceneCaptions = {};
-const bodyGalleryVideoCaptions = {};
-const bodyCaptionRe = /\[(?:gallery:)?scene\[([0-9,\s]+)(?:,\s*(wide|large|full))?\](?:,\s*([^\]]*))?\]/g;
-let captionMatch;
-let sceneMarkerCount = 0;
-while ((captionMatch = bodyCaptionRe.exec(markdownBody)) !== null) {
-  sceneMarkerCount++;
-  const [, rawIndexes = "", , rawCaption = ""] = captionMatch;
-  const caption = cleanCaption(rawCaption);
-  if (caption) {
-    rawIndexes.split(",")
-      .map((v) => Number.parseInt(v.trim(), 10))
-      .filter((v) => Number.isInteger(v) && v >= 0)
-      .forEach((idx) => { bodySceneCaptions[idx] = caption; });
-  }
-}
-
-// Parse [gallery:video[N]] and [gallery:video[N], "caption"] markers so we can
-   // strip them from the body HTML and use their inline captions for gallery items.
-const galleryVideoRe = /\[gallery:video\[(\d+)\](?:,\s*([^\]]*))?\]/g;
-let galleryVideoMatch;
-let galleryVideoMarkerCount = 0;
-while ((galleryVideoMatch = galleryVideoRe.exec(markdownBody)) !== null) {
-  galleryVideoMarkerCount++;
-  const index = Number.parseInt(galleryVideoMatch[1], 10);
-  const rawCaption = galleryVideoMatch[2];
-  const caption = cleanCaption(rawCaption);
-  if (caption) {
-    bodyGalleryVideoCaptions[index] = caption;
-  }
-}
-
-// Only show gallery if there are scene markers, gallery video markers, or videos in frontmatter
-const hasGalleryContent = sceneMarkerCount > 0 || galleryVideoMarkerCount > 0 || videos.length > 0;
-
-// Remove scene and gallery:video markers from the body HTML so they only appear in the gallery
-let processedHtml = (project.rendered?.html ?? "").replace(SCENE_MARKER_RE, "").replace(GALLERY_VIDEO_MARKER_RE, "");
+let processedHtml = (project.rendered?.html ?? "")
+  .replace(GALLERY_BLOCK_RE, "")
+  // The block sat alone in its own paragraph; removing it leaves the empty
+  // wrapper behind, so the prose keeps no gap where the gallery now lives.
+  .replace(/<p>\s*<\/p>/g, "");
 
 // Wrap ##### (h5) heading sections in <div class="retro-contribution">
 // This allows markdown files to use "##### Contribution" instead of explicit div wrappers
@@ -228,30 +198,23 @@ const mediaGroups: MediaItem[][] = [];
     if (current.length) mediaGroups.push(current);
     current = [];
   };
-  const SCENE_LINE_RE = /^\[(?:gallery:)?scene\[([0-9,\s]+)(?:,\s*(?:wide|large|full))?\](?:,\s*(.*?))?\]$/;
-  const VIDEO_LINE_RE = /^\[gallery:video\[(\d+)\](?:,\s*(.*?))?\]$/;
+  const lines = markdownBody.split(/\r?\n/);
 
-  for (const rawLine of markdownBody.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    const sceneMatch = line.match(SCENE_LINE_RE);
-    const videoMatch = !sceneMatch && line.match(VIDEO_LINE_RE);
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i].trim();
 
-    if (sceneMatch) {
-      const rawIndexes = sceneMatch[1];
-      const caption = cleanCaption(sceneMatch[2] ?? "") || undefined;
-      rawIndexes
-        .split(",")
-        .map((v) => Number.parseInt(v.trim(), 10))
-        .filter((v) => Number.isInteger(v) && v >= 0)
-        .forEach((idx) => {
-          const item = sceneItem(idx, caption);
-          if (item) current.push(item);
-        });
-    } else if (videoMatch) {
-      const item = videoItem(Number.parseInt(videoMatch[1], 10), cleanCaption(videoMatch[2] ?? "") || undefined);
-      if (item) current.push(item);
-    } else {
+    if (!GALLERY_OPEN_RE.test(line)) {
       flush();
+      continue;
+    }
+
+    const { markers, end } = readGalleryBlock(lines, i);
+    i = end;
+
+    for (const marker of markers) {
+      const caption = cleanCaption(marker.caption) || undefined;
+      const item = marker.kind === "image" ? sceneItem(marker.index, caption) : videoItem(marker.index, caption);
+      if (item) current.push(item);
     }
   }
   flush();
@@ -352,8 +315,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
               <div class="project-gallery-group">
                 <section class="markdown-gallery--full" aria-label="Project media">
                   <div class={`project-gallery markdown-gallery${mediaItems.length === 1 ? " markdown-gallery--single" : ""}`} data-gallery-ready="false" data-icon-color={galleryThemeIconColor} data-site-base-url={baseUrl}>
-                    {/* `data-carousel-nav="on"` is this gallery's own switch — see scripts/cardCarousel.js. Set it to "off" to hand the strip back to the browser's scrollbar. */}
-                    <div class="card-carousel" data-carousel data-carousel-nav="on" data-carousel-item=".card-carousel-item" data-carousel-label="Gallery" data-icon-color={galleryThemeIconColor}>
+                    <div class="card-carousel" data-carousel data-carousel-item=".card-carousel-item" data-carousel-label="Gallery" data-icon-color={galleryThemeIconColor}>
                       <div class="card-carousel-track" data-carousel-track>
                         {mediaItems.map((item, index) => {
                           const titleText = item.kind === "image" ? (item.alt ?? `${project.data.title} screenshot ${index + 1}`) : (item.title ?? `Media ${index + 1}`);

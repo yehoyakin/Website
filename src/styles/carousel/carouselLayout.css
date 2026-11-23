@@ -26,61 +26,6 @@
   height: 0;
 }
 
-/* THE NATIVE-SCROLLER FALLBACK — driven by one switch. */
-   /* `src/config/carousel.ts` renders `data-carousel-controls` on <html>: */
-   /* "custom" builds the arrows and dot index and hides the browser scrollbar; */
-   /* "native" builds nothing and makes the scrollbar the navigation. These */
-   /* selectors are keyed to the root attribute so they outrank every per-strip */
-   /* rule elsewhere — including the markdown-gallery block that used to force its */
-   /* scrollbar visible even while the custom controls were showing. */
-html[data-carousel-controls="native"] .card-carousel {
-  scrollbar-width: auto;
-  scrollbar-color: color-mix(in srgb, var(--time-ink, #fff) 30%, transparent) transparent;
-}
-
-html[data-carousel-controls="native"] .card-carousel::-webkit-scrollbar {
-  display: block;
-  height: 0.625rem;
-}
-
-html[data-carousel-controls="native"] .card-carousel::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-html[data-carousel-controls="native"] .card-carousel::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--time-ink, #fff) 30%, transparent);
-}
-
-/* A STRIP WITH ITS OWN NAVIGATOR. `scripts/cardCarousel.js` adds */
-   /* `has-carousel-nav` to the strips that opted in with `data-carousel-nav="on"` */
-   /* and built their arrows and numbered index — every gallery on the site (the */
-   /* blog and portfolio listings and the slug galleries alike): once the row */
-   /* under the strip says where the content is, the browser's bar is the same */
-   /* information twice, so it goes — for those strips only. The selector repeats */
-   /* the root attribute above and adds the class, which is why it outranks the */
-   /* native-scroller fallback without touching any strip that never asked for a */
-   /* navigator. */
-html[data-carousel-controls="native"] .card-carousel.has-carousel-nav {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-html[data-carousel-controls="native"] .card-carousel.has-carousel-nav::-webkit-scrollbar {
-  display: none;
-  height: 0;
-}
-
-/* Custom mode, the default: no native scrollbar anywhere. */
-html:not([data-carousel-controls="native"]) .card-carousel {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-html:not([data-carousel-controls="native"]) .card-carousel::-webkit-scrollbar {
-  display: none;
-  height: 0;
-}
-
 /* Set by scripts/cardCarousel.js while an arrow-driven scroll is running. */
 .is-carousel-animating {
   scroll-snap-type: none;
