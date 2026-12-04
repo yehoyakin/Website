@@ -1,14 +1,12 @@
 ---
-// Purpose: Layout - src/layouts/MyLayout.astro (Shell around every page: head, theme stamps, styles entry)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/modeToggleSwitch.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/pixelChrome/controlHover.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/pixelChrome/iconButtons.css
-import "../styles/site.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/site.css
+import "../styles/site.css";
 import { ClientRouter } from "astro:transitions";
-import { toThemeName, toThemeToken } from "../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
-import { asset } from "../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
-import { isRemoteUrl } from "../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
-import ModeToggle from "../components/shared/ModeToggle.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/ModeToggle.astro
-import Icon from "../components/shared/Icon.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Icon.astro
-import { defaultIconColor, defaultIconColorNight } from "../config/icons";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/icons.ts
+import { toThemeName, toThemeToken } from "../config/uiDictionary";
+import { asset } from "../utils/asset";
+import { isRemoteUrl } from "../utils/asset";
+import ModeToggle from "../components/shared/ModeToggle.astro";
+import Icon from "../components/shared/Icon.astro";
+import { defaultIconColor, defaultIconColorNight } from "../config/icons";
 
 const { title = "JoacoDev", theme, page, preloadImages = [] } = Astro.props;
 
@@ -17,10 +15,6 @@ const { title = "JoacoDev", theme, page, preloadImages = [] } = Astro.props;
    // their fetch during HTML parse, before the CSS/JS/font queue eats the
    // connection — the gap that made a first visit take seconds per gallery picture
    // while a refresh (HTTP cache) showed them instantly. See
-   // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio.astro
-   // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/blog.astro
-   // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro
-   // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/blog/[slug].astro
 const preloadList = [...new Set(preloadImages.filter(Boolean))];
 // A caller may hand the raw path (blog.astro) or one already through `asset()`
    // (portfolio.astro, the slugs) — a leading `/` is already root-absolute, so it
@@ -147,10 +141,10 @@ const themeAttribute =
       /* Imported inside a script tag so Astro bundles it — a `src="/src/..."` reference is left untouched and 404s in a static build. */
     }
     <script>
-      import "../scripts/railPanel.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/railPanel.js
-      import "../scripts/modeToggle.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/modeToggle.js
-      import "../scripts/viewMode.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/viewMode.js
-      import "../scripts/patternTransition.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/patternTransition.js
+      import "../scripts/railPanel.js";
+      import "../scripts/modeToggle.js";
+      import "../scripts/viewMode.js";
+      import "../scripts/patternTransition.js";
     </script>
   </body>
 </html>

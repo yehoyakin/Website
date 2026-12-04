@@ -2,7 +2,6 @@
    /* pages/portfolio/[slug].astro's page <style> block so no styling lives in */
    /* the .astro files; the selectors are page-unique classes, so the sheet is */
    /* imported by that page alone (its frontmatter), like the gallery sheets. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro */
 
 .project-page-shell {
   max-width: var(--slug-page-measure);
@@ -27,16 +26,6 @@
   display: grid;
   gap: 0.65rem;
   align-items: start;
-}
-
-.project-page-panel-label,
-.project-page-aside-label {
-  margin: 0;
-  font-size: clamp(0.66rem, 0.9vw, 0.8rem);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--project-tag-color, var(--theme-orange));
-  text-shadow: 1px 2px 0 var(--time-shadow);
 }
 
 .project-page-content-panel {
@@ -112,10 +101,6 @@
 .project-page-content-panel #blog-content p {
   font-size: inherit;
   line-height: inherit;
-}
-
-.project-page-panel-label {
-  margin-bottom: 0.65rem;
 }
 
 .project-page-content-panel #blog-content h2 {

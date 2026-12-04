@@ -1,5 +1,4 @@
 /* Carousel arrows: the control row and its prev / next buttons. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carousel.css */
    /* THE ARROWS ARE BUTTONS NOW. They used to be bare glyph targets — no frame, */
    /* no fill, no bevel — holding pixel-art arrow artwork, and the old CSS said so */
    /* out loud ("the arrow artwork IS the control"). The navigator is built from */

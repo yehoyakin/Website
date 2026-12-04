@@ -1,30 +1,27 @@
 ---
-// Purpose: Page - src/pages/blog/[slug].astro (Blog post template)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/pixelChrome/patternPlates.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/pixelChrome/linkPanels.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/article/masthead.css
+import MyLayout from "../../layouts/MyLayout.astro";
 
-import MyLayout from "../../layouts/MyLayout.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/layouts/MyLayout.astro
+import BackLink from "../../components/shared/BackLink.astro";
 
-import BackLink from "../../components/shared/BackLink.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/BackLink.astro
+import BlogBackgrounds from "../../components/Blog/BlogBackgrounds.astro";
 
-import BlogBackgrounds from "../../components/Blog/BlogBackgrounds.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogBackgrounds.astro
+import Masthead from "../../components/shared/Masthead.astro";
 
-import Masthead from "../../components/shared/Masthead.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Masthead.astro
+import BlogContent from "../../components/Blog/BlogContent.astro";
 
-import BlogContent from "../../components/Blog/BlogContent.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro
+import BlogSidebar from "../../components/Blog/BlogSidebar.astro";
 
-import BlogSidebar from "../../components/Blog/BlogSidebar.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogSidebar.astro
-
-import RailPanel from "../../components/shared/RailPanel.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/RailPanel.astro
+import RailPanel from "../../components/shared/RailPanel.astro";
 
 import { getCollection } from "astro:content";
 
-import { asset, isRemoteUrl } from "../../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
-import { videoEmbedUrl } from "../../utils/video";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/video.ts
-import { GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/galleryMarkers.ts
+import { asset, isRemoteUrl } from "../../utils/asset";
+import { videoEmbedUrl } from "../../utils/video";
+import { GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
 
-import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
+import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";
 
-import { patternForTheme } from "../../config/patterns";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/patterns.ts
+import { patternForTheme } from "../../config/patterns";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -235,11 +232,11 @@ const parseMarkdownBlocks = (text: string) => {
 
     // A gallery block. This is the only gallery syntax a post may use, and it
        // is the same block a project write-up uses:
-       //
+
        //   [gallery
        //   {video[0], "caption"},
        //   {image[1], "caption"}]
-       //
+
        // `image[n]` indexes `scenes`, `video[n]` indexes `videos` (see
        // utils/galleryMarkers.ts). The whole block is one gallery.
     if (GALLERY_OPEN_RE.test(line)) {

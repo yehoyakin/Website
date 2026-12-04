@@ -12,7 +12,7 @@
  * page transition is the same everywhere — see styles/foundation/pageDissolveTransition.css.
  */
 
-export type ThemeConfig = {
+type ThemeConfig = {
   text: {
     base: string;
     hover: string;
@@ -77,15 +77,6 @@ export function resolveThemeToken(themeName: string): string {
   return `var(${toThemeToken(themeName)})`;
 }
 
-export function toThemeDarkToken(themeName: string): string {
-  return `--theme-${themeName}-dark`;
-}
-
-export function resolveThemeDarkToken(themeName: string): string {
-  if (!themeName) return "var(--theme-main-night)";
-  return `var(${toThemeDarkToken(themeName)})`;
-}
-
 /**
  * Normalize an arbitrary value into a valid theme name string.
  * Returns an empty string when no explicit theme is supplied so the page can
@@ -95,17 +86,3 @@ export function toThemeName(value: unknown): string {
   if (typeof value === "string" && value.trim()) return value.trim();
   return "";
 }
-
-// ── Project roles ───────────────────────────────────────────────────────
-// Kept in sync with the `roles` enum in content.config.ts.
-
-export type ProjectRole =
-  | "lead_programmer"
-  | "developer"
-  | "ui"
-  | "game_design"
-  | "art"
-  | "audio"
-  | "tech_art"
-  | "systems"
-  | "tools";

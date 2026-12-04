@@ -1,5 +1,4 @@
 /* Shared keyframes: the drifting plate pattern and the reduced-motion opt-out. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogBackgrounds.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/Body.astro */
 
 /* Scrolling pixel pattern. Each loop travels exactly one tile so the seam is */
    /* invisible, and the tile steps have their OWN literal-pixel keyframes: */

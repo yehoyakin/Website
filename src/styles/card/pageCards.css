@@ -1,5 +1,4 @@
 /* Landing page cards: the blog card, one step wider. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/PageCards.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/BlogCard.astro */
    /* These wore the old split-landing tile (`.split-card`), a half-screen panel */
    /* with its copy laid over its artwork. They are normal cards now — the same */
    /* anatomy as the blog and portfolio listings (meta bar, artwork, copy bar) — */
@@ -88,7 +87,7 @@
 
 /* Landing cards read the same card-height token as the blog and portfolio */
    /* listing strips — see --listing-card-height in */
-   /* file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/foundation/designTokens.css */
+
    /* — so a card is the same height on every page, on phones too (the token */
    /* steps down to a fixed card size for portrait screens). */
 .retro-card--landing {

@@ -38,7 +38,8 @@ scenes:
 order: 1
 
 links:
-  - text: "Unity Asset Store"
+  - icon: "Handbag"
+    text: "Unity Asset Store"
     href: "https://assetstore.unity.com/packages/tools/level-design/level-building-sidekick-308621"
 ---
 

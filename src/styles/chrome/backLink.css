@@ -1,7 +1,6 @@
 /* Back arrow: the site's one themed button tile, fixed to the top-left */
    /* corner — the left twin of the day / night switch */
    /* (chrome/modeToggleSwitch.css). */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/BackLink.astro */
 
 /* The class chain repeats the button family's own selectors: the tile recipe */
    /* in pixelChrome/buttons.css declares `position: relative` at two classes, */

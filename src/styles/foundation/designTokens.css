@@ -1,8 +1,6 @@
 /* Contribution font sizing — one :root rule of its own, next to the tokens. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/ContactPanel.astro */
 :root {
   --contribution-font-size: 1em;
-  --contribution-heading-size: 1em;
   --contribution-badge-font-size: 0.9rem;
 }
 
@@ -51,7 +49,6 @@
 /* Mode base colours: the neutrals every theme starts from. */
 :root {
   --ui-base: rgb(228 228 231);
-  --ui-muted: rgb(161 161 170);
   --ui-invert: rgb(255 255 255);
 
   /* Project tag / accent colour system. A themed host (card, article, panel) */
@@ -97,19 +94,13 @@
 /* Gallery card & media sizing. */
 :root {
   --gallery-card-height: clamp(11.3rem, 37.8vw, 30.4rem);
-  --gallery-media-max-height: clamp(7rem, 31.5vw, 24.5rem);
+  /* A gallery picture or clip never grows past a quarter of the screen's
+     height, on every viewport. This is the gallery's default measure. */
+  --gallery-media-max-height: 25vh;
   --gallery-media-min-height: clamp(4.9rem, 22.05vw, 17.15rem);
   --gallery-slide-width-md: max(542px, 77vw);
   --gallery-strip-card-width: clamp(310px, 44vw, 500px);
   --gallery-phone-max-width: min(100%, 35rem);
-}
-
-/* Lightbox geometry. */
-:root {
-  --lightbox-width: min(92vw, 1375px);
-  --lightbox-width-single: min(92vw, 1650px);
-  --lightbox-height: min(88vh, 900px);
-  --lightbox-width-phone: min(94vw, 100%);
 }
 
 /* Card height — half the viewport, shared by every gallery card. Read by the */
@@ -124,7 +115,7 @@
    /* letterboxes ~100px of empty plate above and below it. The shared card height */
    /* steps down to a fixed card size instead, and EVERY gallery still reads this */
    /* one token, so the cards stay equal across pages on a phone too. See */
-   /* file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carouselLayout.css */
+
 @media (max-width: 767px) {
   :root {
     --listing-card-height: 20rem;

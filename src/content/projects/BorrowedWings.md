@@ -33,7 +33,8 @@ videos:
 order: 2
 
 links:
-  - text: "Itch.io"
+  - icon: "Handbag"
+    text: "Itch.io"
     href: "https://yehoyakin-98.itch.io/borrowed-wings"
 ---
 

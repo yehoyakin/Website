@@ -1,13 +1,10 @@
 ---
-// Purpose: Section - src/components/sections/ContactPanel.astro (Top-right contact quicklinks)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/pixelChrome/linkPanels.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/chrome/sideRails.css
-//
 // A rail panel (shared/RailPanel.astro) filled with the site's contact links.
 // It is the same control a blog post uses for its links: one component, one
 // behaviour (scripts/railPanel.js), one stylesheet (chrome/sideRails.css).
-import SocialLink from "../shared/Link.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Link.astro
-import RailPanel from "../shared/RailPanel.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/RailPanel.astro
-import { patternForTheme } from "../../config/patterns";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/patterns.ts
+import SocialLink from "../shared/Link.astro";
+import RailPanel from "../shared/RailPanel.astro";
+import { patternForTheme } from "../../config/patterns";
 
 // This panel is site chrome, not content, so it wears the MODE base colour
    // rather than a theme: `--icon-accent` is the day base colour by day and the

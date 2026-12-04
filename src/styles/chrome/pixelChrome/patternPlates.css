@@ -1,5 +1,4 @@
 /* Pattern plates and their size steps. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Masthead.astro */
    /* THE MOTIF DRIFTS, ON THE COMPOSITOR. Every plate's texture travels one */
    /* tile along a very slow loop — roughly one pixel a second on every size */
    /* step, slow enough that long copy is never read THROUGH a moving texture. */
@@ -18,11 +17,6 @@
 .pattern-plate {
   /* Deliberately NO `position` here: the host owns that. */
   isolation: isolate;
-  --project-tag-color-light: color-mix(
-    in srgb,
-    var(--project-tag-color, var(--plate-tint)) 82%,
-    white 18%
-  );
   --project-tag-color-dark: color-mix(
     in srgb,
     var(--project-tag-color, var(--plate-tint)) 72%,

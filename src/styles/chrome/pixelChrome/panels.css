@@ -1,5 +1,4 @@
 /* Pixel panels: the tile plate. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/BlogCard.astro */
 
 .pixel-frame {
   --outline-color: var(--project-tag-color, var(--time-border));

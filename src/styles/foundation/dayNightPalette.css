@@ -1,5 +1,4 @@
 /* Day / night colours. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Masthead.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/PageBackdrop.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro */
 
 :root {
   /* The two time colours. */
@@ -7,7 +6,6 @@
   --time-black: rgb(0, 0, 0);
   /* Day — the original look: bright whites, translucent darks. */
   --time-page: var(--time-black);
-  --time-surface: rgb(9 9 11 / 0.75);
   --time-panel: rgba(0, 0, 243, 0);
   --time-ink: rgb(255, 255, 255);
   /* Keep mode switching simple: derive the host colour from its active theme, */
@@ -18,15 +16,10 @@
     var(--project-tag-color, var(--plate-tint))
   );
   --time-border: rgb(255 255 255 / 0.7);
-  --time-highlight: var(--time-white);
-  --time-scrim: rgb(9 9 11 / 0.85);
   /* The general tint: the default accent for anything without a theme, and the */
      /* fallback tint for pattern plates. A themed host overrides it through its */
      /* own --project-tag-color. */
   --plate-tint: var(--project-tag-color, var(--theme-main-day));
-  /* Opaque button plate: use the host accent directly instead of mixing in white or black. */
-  --time-button-fill: var(--project-tag-color, var(--theme-main-day));
-  --time-button-ink: var(--project-tag-color-dark, var(--theme-main-day));
   /* Accent for mode-driven chrome (the gallery index dots): keep it on the theme color. */
   --icon-accent: var(--project-tag-color, var(--theme-main-day));
   color-scheme: dark;
@@ -45,19 +38,14 @@
 /* Night — blacks down, panels denser, type to greyish white. */
 :root[data-mode="night"] {
   --time-page: rgb(5 10 18 / 0.9);
-  --time-surface: rgb(10 16 24 / 0.74);
   --time-panel: rgb(11 17 25 / 0.96);
   --time-ink: rgb(226, 234, 242);
   /* Muted ink is NOT redefined here on purpose: the host rule below owns it, */
      /* and a night value declared on :root would win over that rule and freeze the */
      /* tint back to the root accent. */
   --time-border: rgb(154 184 219 / 0.55);
-  --time-highlight: rgb(233 242 255 / 0.94);
-  --time-scrim: rgb(3 7 12 / 0.88);
   /* Night uses the dark accent variant instead of mixing extra white/black tints. */
   --plate-tint: var(--project-tag-color-dark, var(--theme-main-night));
-  --time-button-fill: var(--project-tag-color-dark, var(--theme-main-night));
-  --time-button-ink: var(--project-tag-color, var(--theme-main-night));
   --icon-accent: var(--project-tag-color-dark, var(--theme-main-night));
 }
 
@@ -94,7 +82,6 @@
 /* UI text aliases. */
 :root {
   --ui-base: var(--time-ink);
-  --ui-muted: var(--time-ink-muted);
   --ui-invert: var(--time-ink);
 }
 

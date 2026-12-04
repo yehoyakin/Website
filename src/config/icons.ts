@@ -1,9 +1,7 @@
-// Purpose: Config - src/config/icons.ts (Shared pixel icon registry + colours)
-//
 // The artwork is the ReffPixels "Pixelart Generic Icons" set, shipped once per
 // colour in public/images/Icons/<Colour>/<Name>_<Colour>.webp (120x120 pixel
 // art, lossless WebP — see scripts/optimize-icons.mjs).
-//
+
 // Content refers to an icon by name ("Handbag", "Calendar", ...) and a THEME
 // picks the colour: a blog post or project with `theme: "green"` gets the
 // Green icons everywhere on its page, so the artwork matches the accent colour
@@ -16,7 +14,7 @@ import path from "node:path";
 const ICON_DIRECTORY = "images/Icons";
 
 /** Every colour the icon set ships in — one sub-folder each. */
-export const iconColors = [
+const iconColors = [
   "Black",
   "Blue",
   "Gray",
@@ -41,7 +39,7 @@ export type IconColor = (typeof iconColors)[number];
  * the same colour. A name that is missing here simply falls back to
  * `defaultIconColor`.
  */
-export const themeIconColors: Record<string, IconColor> = {
+const themeIconColors: Record<string, IconColor> = {
   orange: "Orange",
   purple: "Purple",
   yellow: "Yellow",
@@ -90,10 +88,10 @@ const mainThemeName = (token: string, fallback: string): string => {
 };
 
 /** Day base colour name, e.g. "lightblue". */
-export const dayMainTheme = mainThemeName("theme-main-day", "lightblue");
+const dayMainTheme = mainThemeName("theme-main-day", "lightblue");
 
 /** Night base colour name, e.g. "blue". */
-export const nightMainTheme = mainThemeName("theme-main-night", "blue");
+const nightMainTheme = mainThemeName("theme-main-night", "blue");
 
 /** Used for unthemed site chrome while the site is in DAY mode. */
 export const defaultIconColor: IconColor =
@@ -131,7 +129,7 @@ export const iconRegistry = {
 
   // Site chrome — the day / night switch, social links and carousel arrows,
   // so components ask for these by meaning instead of by artwork file.
-  //
+
   // The switch borrows the set's two SKY icons: the artwork has no sun or moon,
   // and the generated one-off glyphs that used to fill that gap were deleted.
   // `weather` is the brighter of the two, so it marks day; `cloud` marks night.
@@ -155,16 +153,13 @@ export const iconRegistry = {
   x: "Letter X",
 } as const;
 
-export type IconName = keyof typeof iconRegistry;
-
-/** All valid icon names, for schema validation and error messages. */
-export const iconNames = Object.keys(iconRegistry) as IconName[];
+type IconName = keyof typeof iconRegistry;
 
 /**
  * Normalizes "Controller Retro", "controller retro" and "controller_retro"
  * to the same registry key: "controller-retro".
  */
-export const normalizeIconName = (name: string) =>
+const normalizeIconName = (name: string) =>
   name
     .trim()
     .toLowerCase()
@@ -246,15 +241,15 @@ export const iconPath = (
 // shipped folder is "round square", so the glyph carries its own framed tile
 // exactly where the context calls for it: outbound brand links such as itch.io,
 // YouTube or Steam read as one of the pixel buttons rather than a bare glyph.
-//
+
 // Content keeps asking for a link the usual way: a URL is enough. The brand
 // is detected from the host, so `href: "https://github.com/..."` picks up the
 // GitHub glyph without any frontmatter change.
 
-export const NET_ICON_DIRECTORY = "images/PixelNetIcons/round square";
+const NET_ICON_DIRECTORY = "images/PixelNetIcons/round square";
 
 /** Brand key → file name (without .png) inside NET_ICON_DIRECTORY. */
-export const netIconRegistry: Record<string, string> = {
+const netIconRegistry: Record<string, string> = {
   artstation: "artstation112",
   aseprite: "aseprite-112",
   behance: "behance112",
@@ -285,10 +280,8 @@ export const netIconRegistry: Record<string, string> = {
   youtube: "youtube112",
 };
 
-export type NetIconBrand = keyof typeof netIconRegistry;
-
 /** Path inside public/ for a brand glyph, e.g. "github" → …/github112.webp. */
-export const netIconPath = (brand?: string): string | undefined => {
+const netIconPath = (brand?: string): string | undefined => {
   if (!brand?.trim()) return undefined;
 
   const file = netIconRegistry[brand.trim().toLowerCase()];

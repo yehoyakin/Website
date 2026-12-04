@@ -1,74 +1,4 @@
-/* Pixel Operator — the canonical pixel font. */
-/* Used by: file:///C:\Users\UsuarioCompuElite\Documents\ForkRepositories\Website/src/styles/foundation/foundation.css, file:///C:\Users\UsuarioCompuElite\Documents\ForkRepositories\Website/src/styles/foundation/fontFamilyTokens.css */
-@font-face {
-  font-family: "Pixel Operator";
-  src: url("../../fonts/PixelOperator.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Pixel Operator";
-  src: url("../../fonts/PixelOperator-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* Pixel Operator Mono. */
-@font-face {
-  font-family: "Pixel Operator Mono";
-  src: url("../../fonts/PixelOperatorMono.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Pixel Operator Mono";
-  src: url("../../fonts/PixelOperatorMono-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* Pixel Operator HB (half-bold) small caps. */
-@font-face {
-  font-family: "Pixel Operator HB";
-  src: url("../../fonts/PixelOperatorHB.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Pixel Operator HB SC";
-  src: url("../../fonts/PixelOperatorHBSC.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-/* Pixeloid Sans. */
-@font-face {
-  font-family: "Pixeloid Sans";
-  src: url("../../fonts/PixeloidSans.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Pixeloid Sans";
-  src: url("../../fonts/PixeloidSans-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-/* Bold Pixels — the page's default typeface. */
-
+/* Bold Pixels — the site's only typeface (see foundation/fontFamilyTokens.css). */
 @font-face {
   font-family: "Bold Pixels";
   src:
@@ -80,6 +10,8 @@
   font-display: swap;
 }
 
+/* The kit ships one cut; this second face keeps `font-weight: 700` on the same
+   outline instead of letting the browser smear the 400 one. */
 @font-face {
   font-family: "Bold Pixels";
   src:

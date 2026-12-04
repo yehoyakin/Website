@@ -1,5 +1,4 @@
 /* Thumbnail slide: the gallery's retro-card tile and its screenshot carousel. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/ListingGallery.astro */
 
 .card-carousel-item {
   display: flex;
@@ -921,5 +920,85 @@ html body .project-gallery .thumb-carousel-media {
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
+  }
+}
+
+/* GALLERY MEDIA HEIGHT CAP — part of the default gallery style, at every */
+   /* screen size: a picture or a clip never grows past a quarter of the */
+   /* viewport's height (`--gallery-media-max-height`, designTokens.css). The */
+   /* media box, its carousel and the media itself all take the cap, so no */
+   /* later rule that lifts a max-height to make cards match each other can */
+   /* let a gallery take over the page. Declared last so it outranks the */
+   /* per-gallery overrides above. */
+html body .project-gallery.markdown-gallery .retro-card-media,
+html body .project-gallery.markdown-gallery .thumb-carousel,
+html body .project-gallery.markdown-gallery .thumb-carousel-media,
+html body .project-gallery.markdown-gallery.markdown-gallery--single .thumb-carousel-img,
+html body .project-gallery.markdown-gallery.markdown-gallery--single .thumb-carousel-video {
+  max-height: var(--gallery-media-max-height) !important;
+}
+
+/* Multi-item strips pin their media box to the min-height token; under the */
+   /* quarter-screen cap the box is the cap itself, so every slide keeps the */
+   /* same window and the caption bar stays under it. */
+html body .project-gallery.markdown-gallery:not(.markdown-gallery--single) .retro-card-media {
+  height: var(--gallery-media-max-height) !important;
+  min-height: 0 !important;
+}
+
+/* A video or an embed has no intrinsic ratio to shrink around, so its 16:9 */
+   /* window is narrowed to match the capped height instead of being squashed. */
+html body .project-gallery.markdown-gallery.markdown-gallery--single .retro-card-media:has(.thumb-carousel-frame, .thumb-carousel-video),
+html body .project-gallery.markdown-gallery.markdown-gallery--single .thumb-carousel:has(.thumb-carousel-frame, .thumb-carousel-video) {
+  max-width: calc(var(--gallery-media-max-height) * 16 / 9) !important;
+  max-height: var(--gallery-media-max-height) !important;
+}
+
+/* GALLERY CONTENT IS ALWAYS CENTRED — whichever direction a picture or a clip */
+   /* is narrower than its window (a height-capped single clip, the letterbox */
+   /* around a contained frame), the media box stays centred in the card and the */
+   /* media stays centred in its box. */
+html body .project-gallery .retro-card-media,
+html body .project-gallery .thumb-carousel {
+  margin-inline: auto !important;
+}
+
+html body .project-gallery .thumb-carousel-media {
+  margin: auto !important;
+  object-position: center !important;
+}
+
+/* A short strip (the cards now hug their media) centres under the reading */
+   /* column instead of hugging its left edge. `safe` keeps a long strip */
+   /* scrollable from its first card. */
+html body .markdown-gallery .card-carousel-track {
+  justify-content: safe center !important;
+}
+
+/* THE CAPTION PANEL FILLS THE CARD — cards in one strip share the tallest */
+   /* caption's card height, and a shorter description used to leave a strip of */
+   /* dead space under its panel. The panel now grows to the card's bottom edge. */
+html body .markdown-gallery:not(.markdown-gallery--single) .retro-card-info-bar {
+  flex: 1 1 auto !important;
+}
+
+/* A SINGLE GALLERY HUGS ITS PICTURE — the caption bar contributes no width of */
+   /* its own (while still filling the card), so the card and gallery shrink to */
+   /* the height-capped media instead of to the caption's unwrapped line. A */
+   /* phone keeps its full-bleed single picture (the rule at the top of this */
+   /* file), where the column is the measure. */
+@media (min-width: 768px) {
+  html body .markdown-gallery.markdown-gallery--single .retro-card-info-bar {
+    width: 0 !important;
+    min-width: 100% !important;
+  }
+
+  /* A single clip or embed hugs its capped 16:9 window too: the card takes the */
+     /* width that the capped height implies, instead of a fixed 50vw box with */
+     /* black bands either side of the player. */
+  html body .markdown-gallery.markdown-gallery--single:has(.thumb-carousel-frame, .thumb-carousel-video),
+  html body .markdown-gallery.markdown-gallery--single:has(.thumb-carousel-frame, .thumb-carousel-video) :is(.card-carousel-item, .retro-card) {
+    width: calc(var(--gallery-media-max-height) * 16 / 9) !important;
+    max-width: min(100%, 50vw) !important;
   }
 }

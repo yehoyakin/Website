@@ -1,5 +1,4 @@
 /* Card carousels: one slide per view, snapping, peek, end spacers. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/ListingGallery.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro */
 
 /* THE ONE STRIP. Every carousel on the site — the blog and portfolio listings */
    /* and the slug galleries alike — is `.card-carousel` (the scroller), */
@@ -104,7 +103,7 @@
    /* tall for a contain-fit cover (~100px of empty plate above and below the art), */
    /* which is why the token drops to a fixed card size there. The artwork wrap */
    /* still grows to absorb whatever height the copy bars leave over. See */
-   /* file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/foundation/designTokens.css. */
+
 @media (max-width: 767px) {
   .card-carousel--listing .card-carousel-item .retro-card-media {
     /* 16:10 is the preferred shape; grow so the artwork takes the spare height. */

@@ -32,6 +32,12 @@ const EMBED_ASPECT = 16 / 9;
    hanging on a broken/stalled asset. */
 const MEDIA_TIMEOUT_MS = 3500;
 
+/* The gallery's default size cap (styles/foundation/designTokens.css): media
+   never grow past a quarter of the viewport's height. The equal-height pass
+   measures rendered pixels, so it has to apply the same cap itself or its
+   inline height would hand the gallery back all the space the CSS took away. */
+const MAX_MEDIA_VIEWPORT_RATIO = 0.25;
+
 /**
  * Read a media element's width/height aspect ratio, or null if it has no usable
  * intrinsic size yet. Embeds return the assumed (or `data-media-aspect`) ratio.
@@ -179,6 +185,8 @@ function equalizeGallery(gallery) {
   // STEP 3: Now measure each media's ideal height in its card. The width is set
   // by the card; the height follows the media's own aspect ratio (natural for
   // images, decoded for videos, assumed for embeds) since aspect-ratio is unset.
+  const viewportCap = window.innerHeight * MAX_MEDIA_VIEWPORT_RATIO;
+
   let maxHeight = 0;
   allMedia.forEach((el) => {
     const wrap = el.closest(".retro-card-media");
@@ -190,7 +198,8 @@ function equalizeGallery(gallery) {
     // Embeds always yield a ratio; images/videos fall back to the assumed ratio
     // only if they never decoded, so the up-front pass is never blocked.
     const ratio = aspectOf(el) || EMBED_ASPECT;
-    const idealHeight = wrapWidth / ratio;
+    // Never past the quarter-screen cap the stylesheet declares.
+    const idealHeight = Math.min(wrapWidth / ratio, viewportCap);
     if (idealHeight > maxHeight) maxHeight = idealHeight;
   });
 
@@ -201,20 +210,71 @@ function equalizeGallery(gallery) {
     return;
   }
 
-  // STEP 4: Apply the equal height to all image wraps
+  // STEP 4: Apply the equal height to all image wraps, and narrow each card to
+  // the width its media actually occupies at that height. The strip used to
+  // give every card the same full-width slide, so a height-capped picture sat
+  // in a box far wider than the picture — black dead space on both sides. A
+  // card now hugs its media; captions wrap inside that width.
   wraps.forEach((wrap) => {
     wrap.style.setProperty("height", `${maxHeight}px`, "important");
-  });
 
-  // STEP 5: Measure the caption bar height from the first card that has one
-  let captionHeight = 0;
-  items.forEach((item) => {
-    const bar = item.querySelector(".retro-card-bar, .retro-card-info-bar");
-    if (bar) {
-      const barRect = bar.getBoundingClientRect();
-      if (barRect.height > captionHeight) captionHeight = barRect.height;
+    const media = wrap.querySelector(
+      ".thumb-carousel-img, .thumb-carousel-video, .thumb-carousel-frame"
+    );
+
+    const ratio = aspectOf(media) || EMBED_ASPECT;
+    const mediaWidth = Math.round(maxHeight * ratio);
+
+    // A narrow picture gets a card that is at least a quarter of the screen
+    // wide; the leftover width is dead space either side of the picture. A
+    // wide picture sizes the card by its own width. The slide itself always
+    // fills the strip, so only one card is on screen at a time.
+    const minCardWidth = Math.round(window.innerWidth * 0.25);
+    const cardWidth = Math.max(mediaWidth, minCardWidth);
+
+    wrap.style.setProperty("width", `${cardWidth}px`, "important");
+    wrap.style.setProperty("max-width", "100%", "important");
+
+    const card = wrap.closest(".retro-card");
+    if (card) {
+      card.style.setProperty("width", `${cardWidth}px`, "important");
+      card.style.setProperty("max-width", "100%", "important");
+      // One card per slide, centred in it.
+      card.style.setProperty("margin-inline", "auto", "important");
+    }
+
+    const item = wrap.closest(".card-carousel-item");
+    if (item) {
+      item.style.setProperty("width", "100%", "important");
+      item.style.setProperty("flex", "0 0 100%", "important");
+      item.style.setProperty("max-width", "100%", "important");
     }
   });
+
+  // STEP 5: Measure the caption bar height from the first card that has one.
+  // The panel is allowed to grow to the card's bottom (CSS `flex: 1 1 auto`),
+  // so pin it to its content height first; otherwise the stretched box is what
+  // gets measured and each pass makes the card taller.
+  const bars = [];
+  items.forEach((item) => {
+    const bar = item.querySelector(".retro-card-bar, .retro-card-info-bar");
+    if (bar) bars.push(bar);
+  });
+
+  bars.forEach((bar) =>
+    bar.style.setProperty("flex", "0 0 auto", "important"),
+  );
+
+  void gallery.offsetHeight;
+
+  let captionHeight = 0;
+  bars.forEach((bar) => {
+    const barHeight = bar.getBoundingClientRect().height;
+    if (barHeight > captionHeight) captionHeight = barHeight;
+  });
+
+  // Release the pin: the stylesheet grows the panel to the card's bottom again.
+  bars.forEach((bar) => bar.style.removeProperty("flex"));
 
   // STEP 6: Set each card's height to image wrap + caption bar (overrides CSS !important)
   const cardHeight = maxHeight + captionHeight;

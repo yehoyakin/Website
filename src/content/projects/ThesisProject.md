@@ -34,7 +34,8 @@ scenes:
 order: 3
 
 links:
-  - text: "GitLab Repo"
+  - icon: "Code"
+    text: "GitLab Repo"
     href: "https://gitlab.com/joaquinignacio.herrerabriones/srpg-prototype/-/tree/main/UE_Project?ref_type=heads"
 ---
 

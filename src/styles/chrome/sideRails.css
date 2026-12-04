@@ -1,5 +1,4 @@
 /* THE RIGHT-EDGE RAIL — one panel, used by both pages that need one. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/RailPanel.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/ContactPanel.astro */
    /* The landing's contacts tab and a blog post's links tab are the same control */
    /* (components/shared/RailPanel.astro + scripts/railPanel.js). This used to be */
    /* two sets of id rules — #socials-* and #sidebar-* — for markup that differed */

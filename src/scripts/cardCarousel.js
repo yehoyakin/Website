@@ -26,7 +26,7 @@
  * `CAROUSEL_AUTOPLAY_MS` in config/carousel.ts.
  */
 
-import { CAROUSEL_AUTOPLAY_MS } from "../config/carousel";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/carousel.ts
+import { CAROUSEL_AUTOPLAY_MS } from "../config/carousel";
 
 /* Motion settings. `SCROLL_DURATION` is deliberately in the same range as the
    site's other transitions — native `behavior: "smooth"` picks its own,

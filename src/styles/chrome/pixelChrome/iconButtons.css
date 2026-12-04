@@ -1,5 +1,4 @@
 /* Bare icon buttons: one box, one glyph size, one hover lift. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/ModeToggle.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/RailPanel.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/BackLink.astro */
 
 /* The bare box: a centred square, hairless, no filler. Every control that is
 /* nothing but a glyph (the rail's handle, the day / night switch) takes it
@@ -22,8 +21,6 @@
    /* arrows. Set here, never by utility classes on a button. (The back arrow */
    /* is text now, not artwork: see chrome/backLink.css.) */
 .mode-toggle-icon,
-.card-carousel-arrow img,
-.card-carousel-arrow .card-carousel-arrow-icon,
 .card-carousel-arrow .icon-mode,
 .chrome-icon {
   width: var(--icon-button-glyph, 1.75rem);

@@ -1,10 +1,8 @@
 /* Tile chrome tokens: outline weights, the icon-button box, pattern tile sizes. */
-/* Used by: file:///C:\Users\UsuarioCompuElite\Documents\ForkRepositories\Website/src/styles/chrome/pixelChrome.css, file:///C:\Users\UsuarioCompuElite\Documents\ForkRepositories\Website/src/styles/chrome/pixelChrome/patternPlates.css, file:///C:\Users\UsuarioCompuElite\Documents\ForkRepositories\Website/src/styles/chrome/pixelChrome/tintedButtons.css */
 
 :root {
   /* Two weights: panels stay chunky, controls read thin. */
   --outline-width: 2px;
-  --tile-bevel: 2px;
   --control-outline-width: 1px;
   --control-bevel: 1px;
   /* One box for every bare icon control in the site chrome — the switch, the */

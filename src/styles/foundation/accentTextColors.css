@@ -1,5 +1,4 @@
 /* Theme-aware bold / italic (works anywhere .theme-color is applied). */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/Body.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/CompactBody.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/Title.astro */
    /* To make the emphasis pop at a glance we push the two glyphs to their own */
    /* chroma: bold takes the theme's bright tint at full strength, italics take */
    /* the near-white, and both get a hard shadow the DARKER variant of their own */

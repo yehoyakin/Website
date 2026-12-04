@@ -1,7 +1,4 @@
 ---
-// Purpose: Component - src/components/sections/ListingGallery.astro (THE one listing gallery: the card-carousel strip both listing pages share, fed with posts or projects)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carouselLayout.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/BlogCard.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/cardCarousel.js
-//
 // ONE GALLERY, TWO COLLECTIONS.
 // The blog listing used to hand-roll this strip in the page and the portfolio
 // listing had a second gallery component of its own (ProjectGallery.astro)
@@ -13,7 +10,7 @@
 // not to a listing.
 import type { BlogPost } from "../../types/blog";
 import type { ProjectEntry } from "../../types/project";
-import BlogCard from "./BlogCard.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/BlogCard.astro
+import BlogCard from "./BlogCard.astro";
 
 interface Props {
   // Exactly one of these feeds the strip: `posts` on the blog listing,
@@ -50,7 +47,7 @@ const entries = (posts ?? projects ?? []) as (BlogPost | ProjectEntry)[];
 </div>
 
 <script>
-  import { initCardCarousels } from "../../scripts/cardCarousel.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/cardCarousel.js
+  import { initCardCarousels } from "../../scripts/cardCarousel.js";
 
   // The strip is server-rendered above; build its controls on load. The module
      // registers its own `astro:page-load` listener, so client-side navigations

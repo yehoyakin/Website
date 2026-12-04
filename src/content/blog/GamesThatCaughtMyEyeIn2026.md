@@ -105,7 +105,7 @@ cards:
     - icon: "images/PixelNetIcons/round square/steam112.webp"
       href: "https://store.steampowered.com/app/2522120/Airframe_Ultra/"
       text: "Steam"
-    - icon: "Handbag"
+    - icon: "images/PixelNetIcons/round square/gogday.webp"
       href: "https://www.gog.com/es/game/airframe_ultra"
       text: "GOG"
     - icon: "Internet"

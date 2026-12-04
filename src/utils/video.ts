@@ -1,5 +1,3 @@
-// Purpose: Util - src/utils/video.ts (How a video source plays)
-//
 // One place decides the player: a direct video file runs in a <video> element,
 // a YouTube / Vimeo link becomes an embed URL, and any other external page is
 // assumed to be embeddable. Blog bodies and the project gallery both ask here,
@@ -13,10 +11,7 @@ const YOUTUBE_RE =
 
 const VIMEO_RE = /vimeo\.com\/(?:video\/)?(\d+)/i;
 
-export type VideoType = "auto" | "file" | "embed";
-
-/** True for a URL that points at a video file rather than a page. */
-export const isVideoFile = (src: string): boolean => VIDEO_FILE_RE.test(src.trim());
+type VideoType = "auto" | "file" | "embed";
 
 /** True when the source is absolute (http, https, …) instead of site-relative. */
 export const isExternalUrl = (src: string): boolean =>

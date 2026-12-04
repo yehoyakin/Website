@@ -1,5 +1,4 @@
 /* A lit tile: radial bloom under the top edge over a sinking fill. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/PageCards.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Link.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/BackLink.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro */
 .retro-link.pixel-frame {
   --outline-color: var(--project-tag-color, var(--theme-main-day));
   --outline-color-hover: var(--outline-color);
@@ -11,7 +10,6 @@
   /* The accent at full strength; contrast comes from the label. */
   --tile-fill: var(--outline-color);
   /* Lighter than a panel: same tile recipe, control-sized frame and bevel. */
-  --tile-bevel: var(--control-bevel);
   position: relative;
   border: var(--control-outline-width) solid var(--tile-dark);
   background-color: var(--tile-fill);

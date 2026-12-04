@@ -1,17 +1,14 @@
 ---
-// Purpose: Component - src/components/Blog/BlogContent.astro (Render a post body: prose, lists, gallery blocks)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryThumbnailSlide.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryPanelShell.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carouselLayout.css
-
-import CompactBody from "../UI/CompactBody.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/CompactBody.astro
-import { iconColorForTheme } from "../../config/icons";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/icons.ts
-import { patternForTheme } from "../../config/patterns";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/patterns.ts
-import { resolveThemeToken } from "../../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
-import { asset } from "../../utils/asset";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/utils/asset.ts
-import "../../styles/portfolio/galleryThumbnailSlide.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/portfolio/galleryThumbnailSlide.css
+import CompactBody from "../UI/CompactBody.astro";
+import { iconColorForTheme } from "../../config/icons";
+import { patternForTheme } from "../../config/patterns";
+import { resolveThemeToken } from "../../config/uiDictionary";
+import { asset } from "../../utils/asset";
+import "../../styles/portfolio/galleryThumbnailSlide.css";
 // The whole carousel sheet, not just its layout: this component's galleries opt
    // in to the built navigator (arrows + numbered index), and that artwork is
    // carouselArrows.css / carouselDots.css — both pulled in by carousel.css.
-import "../../styles/carousel/carousel.css";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carousel.css
+import "../../styles/carousel/carousel.css";
 
 // A post's gallery is the same block a project write-up uses; the page parses
    // it through utils/galleryMarkers.ts and hands the resolved media down here.
@@ -85,7 +82,7 @@ const renderInlineMarkdown = (text: string) => {
 ---
 
 {/* Reading surface. The frame, plate and padding live in styles/article/blogArticle.css (`#blog-content`), which is also where the prose typography is: one file owns how an article reads. `pattern-plate--huge` carries the post's texture across the column: the biggest tile on the site, scrolling at about half the card speed and at a seventh of their opacity, so it registers as a surface and never as movement behind the words. The tile URL comes from the page, which owns the post's theme. */}
-<div class="screen-grade-ring screen-grade-ring--hairline">
+<div class="screen-grade-ring screen-grade-ring--hairline min-w-0">
 <div
   class="blog-article-body pattern-plate pattern-plate--text-backdrop pattern-plate--huge"
   id="blog-content"
@@ -261,9 +258,9 @@ const renderInlineMarkdown = (text: string) => {
   // A bundled (not is:inline) script, so Astro resolves and ships these
      // imports. Inline scripts are copied verbatim, and their relative imports
      // 404'd in the browser, which stopped every gallery from opening.
-  import { initGalleryEqualHeight } from "../../scripts/galleryEqualHeight.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/galleryEqualHeight.js
-  import { initCardCarousels } from "../../scripts/cardCarousel.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/cardCarousel.js
-  import { buildLightboxControls } from "../../scripts/galleryLightboxControls.js";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/scripts/galleryLightboxControls.js
+  import { initGalleryEqualHeight } from "../../scripts/galleryEqualHeight.js";
+  import { initCardCarousels } from "../../scripts/cardCarousel.js";
+  import { buildLightboxControls } from "../../scripts/galleryLightboxControls.js";
   {
     const initMarkdownGalleries = () => {
       const galleries = document.querySelectorAll(".project-gallery[data-gallery-ready='false']");

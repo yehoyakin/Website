@@ -1,5 +1,4 @@
 /* Background layer stack, day / night artwork pairs and the page backdrop. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/PageBackdrop.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogBackgrounds.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/PageCards.astro */
 
 /* One background image inside the fixed layer stack. */
 .bg-layer {

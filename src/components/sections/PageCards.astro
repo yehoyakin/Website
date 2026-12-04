@@ -1,18 +1,15 @@
 ---
-// Purpose: Component - src/components/sections/PageCards.astro (The site's pages as cards)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/card/pageCards.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/card/retroCard.css, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/carousel/carouselLayout.css
-//
 // The landing used to be a hard-coded split: a left half and a right half, and
 // adding a page meant editing that markup and the component's props. It is a
 // LIST now — the page passes its destinations (types/page.ts) and this renders
 // one card per entry, so a third (or fifth) page is one more object there.
-//
+
 // The cards are ordinary site cards: the blog / portfolio anatomy (meta bar,
 // artwork, copy bar) in the entry's own theme colour, just wider than a listing
 // card because a landing card is a destination rather than a strip item.
-import Link from "../shared/Link.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Link.astro
-import { patternForTheme } from "../../config/patterns";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/patterns.ts
-import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/config/uiDictionary.ts
+import Link from "../shared/Link.astro";
+import { patternForTheme } from "../../config/patterns";
+import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";
 import type { PageCard, PageCredit } from "../../types/page";
 
 interface Props {

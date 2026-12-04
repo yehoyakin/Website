@@ -1,5 +1,4 @@
 /* "Bold Pixels", declared in foundation/fontFaces.css, is the site font. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogBackgrounds.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/Body.astro */
 :root {
   --font-title: "Bold Pixels", sans-serif;
   --font-ui: "Bold Pixels", sans-serif;

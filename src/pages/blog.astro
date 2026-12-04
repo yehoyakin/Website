@@ -1,14 +1,12 @@
 ---
-// Purpose: Page - src/pages/blog.astro (Blog listing)
-// See: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/ListingGallery.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/styles/site/fluidTypeScale.css
-import MyLayout from "../layouts/MyLayout.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/layouts/MyLayout.astro
-import Title from "../components/UI/Title.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/Title.astro
-import Body from "../components/UI/Body.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/Body.astro
+import MyLayout from "../layouts/MyLayout.astro";
+import Title from "../components/UI/Title.astro";
+import Body from "../components/UI/Body.astro";
 import { getCollection } from "astro:content";
 import type { BlogPost } from "../types/blog";
-import ListingGallery from "../components/sections/ListingGallery.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/sections/ListingGallery.astro
-import BackLink from "../components/shared/BackLink.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/BackLink.astro
-import PageBackdrop from "../components/shared/PageBackdrop.astro";  // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/PageBackdrop.astro
+import ListingGallery from "../components/sections/ListingGallery.astro";
+import BackLink from "../components/shared/BackLink.astro";
+import PageBackdrop from "../components/shared/PageBackdrop.astro";
 
 const posts = (await getCollection("blog")) as BlogPost[];
 
@@ -20,7 +18,6 @@ const sortedPosts = posts.sort(
    // wiring MyLayout.astro emits; without it a first visit fetches them only
    // after the render queue, seconds per picture, while a refresh reads the
    // HTTP cache instantly. See
-   // file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/layouts/MyLayout.astro
 const cardCovers = sortedPosts.map((post) => post.data.cardBackground).filter(Boolean);
 ---
 

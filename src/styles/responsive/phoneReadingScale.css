@@ -1,5 +1,4 @@
 /* The article and the portfolio write-up share one prose block (see. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/UI/CompactBody.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro */
 
 @media (max-width: 767px) {
   #blog-content,

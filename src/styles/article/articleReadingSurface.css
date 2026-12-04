@@ -1,9 +1,13 @@
 /* Reading surface: black plate, pattern, accent edge, measure, insets. */
-/* Used by: file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/Blog/BlogContent.astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/pages/portfolio/[slug].astro, file:///C:/Users/UsuarioCompuElite/Documents/ForkRepositories/Website/src/components/shared/Masthead.astro */
 
 .blog-article-body {
   position: relative;
   max-width: 46rem;
+  /* The column is a flex item (the page stacks masthead and body). Without a */
+  /* zero floor its automatic minimum width is the widest thing inside it — a */
+  /* gallery strip — so on a phone the panel grew past the viewport and the */
+  /* copy was clipped. The strip scrolls inside the column instead. */
+  min-width: 0;
   margin-inline: auto;
   padding: 1.25rem 1rem 1.75rem;
   border: var(--outline-width) solid var(--frame-accent);

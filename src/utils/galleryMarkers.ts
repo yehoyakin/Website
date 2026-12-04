@@ -1,19 +1,17 @@
-// Purpose: Util - src/utils/galleryMarkers.ts (The one gallery marker format)
-//
 // Blog bodies and project write-ups store their galleries with the same block:
-//
+
 //   [gallery
 //   {video[0], "App trailer"},
 //   {image[0], "The interior zones."}]
-//
+
 // `image[n]` indexes the frontmatter `scenes`, `video[n]` the frontmatter
 // `videos`; each item may carry its own caption. This module is the only place
 // the syntax is understood, so the blog parser and the project parser can never
 // disagree about what a gallery is.
 
-export type GalleryMarkerKind = "image" | "video";
+type GalleryMarkerKind = "image" | "video";
 
-export interface GalleryMarker {
+interface GalleryMarker {
   kind: GalleryMarkerKind;
   index: number;
   caption: string;
@@ -39,7 +37,7 @@ export const GALLERY_BLOCK_RE =
   /\[gallery(?=[\s\]])[^\S\n]*(?:[^\[\]{}]+|\{[^{}]*\}|\[[^\]]*\])*?\]/gi;
 
 /** Pull every `{image[n]}` / `{video[n]}` item out of a block's text. */
-export function parseGalleryMarkers(text: string): GalleryMarker[] {
+function parseGalleryMarkers(text: string): GalleryMarker[] {
   const markers: GalleryMarker[] = [];
 
   for (const match of text.matchAll(GALLERY_ITEM_RE)) {
