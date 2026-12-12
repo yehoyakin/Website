@@ -1,9 +1,10 @@
-/* One entry point. Keep the imports in dependency order:
-   tokens -> reset -> layout -> reusable UI -> page compositions -> long-form media. */
+/* Site stylesheet entry point. Keep the layers ordered by responsibility. */
 @import "./design/tokens.css";
 @import "./design/base.css";
+@import "./design/backgrounds.css";
 @import "./design/layout.css";
 @import "./design/components.css";
 @import "./design/pages.css";
 @import "./design/articles.css";
 @import "./design/galleries.css";
+@import "./design/page-transition.css";

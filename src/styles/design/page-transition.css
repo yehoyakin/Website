@@ -1,0 +1,44 @@
+/* Pixel-pattern page dissolve, using the original mask tiles. */
+::view-transition {
+  background: #090d14;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root::view-transition-group(root) {
+    animation: none;
+  }
+
+  :root::view-transition-old(root),
+  :root::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  @keyframes pixel-pattern-dissolve {
+    from {
+      opacity: 1;
+      mask-size: 2rem 2rem;
+      mask-position: 0 0;
+    }
+    to {
+      opacity: 0;
+      mask-size: 10rem 10rem;
+      mask-position: 10rem 10rem;
+    }
+  }
+
+  @keyframes pixel-page-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  :root::view-transition-old(root) {
+    mask-image: var(--transition-pattern, none);
+    mask-repeat: repeat;
+    mask-size: 2rem 2rem;
+    animation: pixel-pattern-dissolve 220ms ease-in-out both;
+  }
+
+  :root::view-transition-new(root) {
+    animation: pixel-page-appear 220ms ease-in-out both;
+  }
+}
