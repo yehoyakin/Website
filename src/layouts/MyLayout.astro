@@ -23,6 +23,8 @@ const preloadHref = (src: string) =>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={Astro.url.href} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
     {preloads.map((src) => <link rel="preload" as="image" href={preloadHref(src)} />)}
@@ -63,6 +65,8 @@ const preloadHref = (src: string) =>
       <div class="site-footer__links">
         <a href="https://github.com/yehoyakin" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href="https://gitlab.com/yehoyakin" target="_blank" rel="noreferrer">GitLab ↗</a>
+        <a href="https://www.linkedin.com/in/joaquín-herrera-366b2a175" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://discord.com/users/399731844825874432" target="_blank" rel="noreferrer">Discord ↗</a>
         <a href="mailto:joaquinignacio.herrerabriones@email.com">Email ↗</a>
       </div>
       <small>© {new Date().getFullYear()} Joaquin Herrera</small>
