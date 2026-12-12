@@ -1,329 +1,78 @@
 ---
 import MyLayout from "../layouts/MyLayout.astro";
-import ContactPanel from "../components/sections/ContactPanel.astro";
-import PageBackdrop from "../components/shared/PageBackdrop.astro";
 import { getCollection } from "astro:content";
 import { asset } from "../utils/asset";
 
-const base = import.meta.env.BASE_URL;
-
-const projects = (await getCollection("projects"))
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
-
-const latestPost = (await getCollection("blog"))
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())[0];
-
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const projects = (await getCollection("projects")).sort((a,b)=>a.data.order-b.data.order).slice(0,3);
+const latestPost = (await getCollection("blog")).sort((a,b)=>new Date(b.data.date).getTime()-new Date(a.data.date).getTime())[0];
 const portrait = asset("images/frontPage/mypixelart.webp");
 ---
-
-<MyLayout title="Joaquin Herrera | Game Developer" page="home">
-  <div class="home-page">
-    <PageBackdrop
-      day="images/pageBackgrounds/MainDay.webp"
-      night="images/pageBackgrounds/MainNight.webp"
-    />
-
-    <header class="home-nav">
-      <a class="home-brand" href={base} aria-label="Joaquin Herrera home">
-        <span class="brand-mark" aria-hidden="true">JH</span>
-        <span class="brand-name">JOAQUIN HERRERA<span class="brand-dot">.</span></span>
-      </a>
-
-      <nav class="home-nav-links" aria-label="Main navigation">
-        <a href={`${base}portfolio/`}>Work</a>
-        <a href={`${base}blog/`}>Writing</a>
-        <a href="#about">About</a>
-      </nav>
-
-      <div class="home-nav-contact">
-        <ContactPanel />
+<MyLayout title="Joaquin Herrera | Game Developer" description="Joaquin Herrera — game developer focused on gameplay programming, AI, tools, Unreal Engine and Unity." preloadImages={[portrait, ...projects.map((p)=>asset(p.data.cardBackground))]}>
+  <div class="page-shell">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero__copy">
+        <p class="page-kicker">Game developer · Unreal Engine & Unity</p>
+        <h1 class="home-hero__title" id="home-title">I build worlds.<br /><span>And the systems</span><br />that bring them to life.</h1>
+        <p class="home-hero__summary">I'm Joaquin — a game developer focused on gameplay programming, tools, and AI. I enjoy turning ambitious ideas into thoughtful, playable systems.</p>
+        <div class="home-hero__actions">
+          <a class="action-link" href="#selected-work">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href={`${base}blog/`}>Read my writing ↗</a>
+        </div>
+        <p class="home-hero__note">Currently building with C++ and curiosity.</p>
       </div>
-    </header>
-
-    <main>
-      <section class="home-hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-square"></span> GAME DEVELOPER · UNREAL ENGINE & UNITY</p>
-          <h1 id="hero-title">I build worlds.<br /><span>I build the systems</span><br />that bring them to life<span class="hero-period">.</span></h1>
-          <p class="hero-description">
-            I'm Joaquin — a game developer focused on gameplay programming, tools,
-            and AI. I enjoy turning ambitious ideas into thoughtful, playable systems.
-          </p>
-          <div class="hero-actions">
-            <a class="button-primary" href="#selected-work">Explore my work <span aria-hidden="true">↘</span></a>
-            <a class="button-quiet" href={`${base}blog/`}>Read my writing <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-footnote"><span class="pixel-spark" aria-hidden="true">✳</span> Currently building with C++ and curiosity.</div>
-        </div>
-
-        <div class="hero-art" aria-label="Pixel-art portrait of Joaquin Herrera">
-          <div class="art-grid" aria-hidden="true"></div>
-          <div class="art-frame">
-            <img src={portrait} alt="Pixel-art portrait of Joaquin Herrera" fetchpriority="high" />
-          </div>
-          <div class="art-sticker sticker-top"><span>PLAYER 01</span><b>JH_</b></div>
-          <div class="art-sticker sticker-bottom"><span>CRAFTING</span><b>NEW WORLDS</b></div>
-          <span class="art-cross cross-one" aria-hidden="true">＋</span>
-          <span class="art-cross cross-two" aria-hidden="true">✳</span>
-        </div>
-      </section>
-
-      <div class="skill-strip" aria-label="Areas of focus">
-        <span>UNREAL ENGINE C++</span><i></i><span>UNITY</span><i></i><span>GAMEPLAY SYSTEMS</span><i></i><span>AI & TOOLS</span><i></i><span>TECHNICAL DESIGN</span>
+      <div class="home-hero__portrait">
+        <img src={portrait} alt="Pixel-art portrait of Joaquin Herrera" fetchpriority="high" />
       </div>
-
-      <section class="work-section" id="selected-work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">A FEW THINGS I'VE MADE</p>
-            <h2 id="work-title">Selected work<span class="hero-period">.</span></h2>
-          </div>
-          <a class="text-link" href={`${base}portfolio/`}>All projects <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="project-grid">
-          {projects.map((project, index) => (
-            <a class="project-card" href={`${base}portfolio/${project.id}/`}>
-              <div class="project-image">
-                <img src={asset(project.data.cardBackground)} alt={`${project.data.title} project artwork`} loading="lazy" />
-                <span class="project-number">0{index + 1}</span>
-                <span class="project-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="project-meta">
-                <span>{project.data.tag}</span>
-                <span class="project-theme-dot" aria-hidden="true"></span>
-              </div>
-              <h3>{project.data.title}</h3>
-              <p>{project.data.description}</p>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section class="about-section" id="about" aria-labelledby="about-title">
-        <div class="about-index">01 / ABOUT</div>
-        <div class="about-copy">
-          <p class="eyebrow">BEHIND THE KEYBOARD</p>
-          <h2 id="about-title">Curious by nature.<br /><span>Developer by craft.</span></h2>
-          <p>
-            I like working where creative direction meets engineering: designing
-            gameplay systems, building editor tools, and exploring ways to make
-            game worlds feel more alive. My work spans Unreal Engine and Unity,
-            from AI and procedural tools to moment-to-moment player experiences.
-          </p>
-          <a class="text-link" href={`${base}portfolio/`}>More about my work <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="about-aside">
-          <div class="aside-stamp">JH<span>✳</span></div>
-          <p>MAKE IT<br />PLAYABLE.<br /><b>MAKE IT<br />MATTER.</b></p>
-        </div>
-      </section>
-
-      {latestPost && (
-        <section class="writing-section" aria-labelledby="writing-title">
-          <div class="writing-copy">
-            <p class="eyebrow">NOTES FROM THE DEV DESK</p>
-            <h2 id="writing-title">Things I've been<br />thinking about<span class="hero-period">.</span></h2>
-            <p>Game development, the games that stay with us, and the details worth writing down.</p>
-            <a class="text-link" href={`${base}blog/`}>Visit the blog <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="latest-card" href={`${base}blog/${latestPost.id}/`}>
-            <div class="latest-image">
-              {latestPost.data.cardBackground && <img src={asset(latestPost.data.cardBackground)} alt="" loading="lazy" />}
-              <span class="latest-label">LATEST ARTICLE</span>
-              <span class="latest-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="latest-info">
-              <time datetime={new Date(latestPost.data.date).toISOString()}>{new Date(latestPost.data.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>
-              <h3>{latestPost.data.title}</h3>
-              <p>{latestPost.data.description}</p>
-            </div>
-          </a>
-        </section>
-      )}
-    </main>
-
-    <footer class="home-footer">
-      <a class="footer-brand" href={base}>JH<span>.</span></a>
-      <p>Designed with curiosity. Built with care.</p>
-      <div><a href="https://github.com/yehoyakin" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://gitlab.com/yehoyakin" target="_blank" rel="noreferrer">GitLab ↗</a><a href="mailto:joaquinignacio.herrerabriones@email.com">Email ↗</a></div>
-      <small>© {new Date().getFullYear()} Joaquin Herrera</small>
-    </footer>
+    </section>
   </div>
+
+  <div class="skill-band" aria-label="Areas of focus">
+    <span>Unreal Engine C++</span><span>Unity</span><span>Gameplay systems</span><span>AI & tools</span><span>Technical design</span>
+  </div>
+
+  <section class="page-shell home-section" id="selected-work">
+    <div class="section-topline">
+      <div><p class="page-kicker">A few things I've made</p><h2 class="section-title">Selected work.</h2></div>
+      <a class="text-link" href={`${base}portfolio/`}>All projects ↗</a>
+    </div>
+    <div class="project-grid">
+      {projects.map((project,index)=>(
+        <a class="project-card" href={`${base}portfolio/${project.id}/`}>
+          <div class="project-card__image">
+            <img src={asset(project.data.cardBackground)} alt={`${project.data.title} project artwork`} loading="lazy" />
+            <span class="project-card__index">0{index+1}</span><span class="project-card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-meta">{project.data.tag}</p>
+          <h2>{project.data.title}</h2>
+          <p>{project.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="page-shell about-panel">
+    <p class="about-panel__index">01 / ABOUT</p>
+    <div class="about-panel__copy">
+      <p class="page-kicker">Behind the keyboard</p>
+      <h2>Curious by nature.<br /><span>Developer by craft.</span></h2>
+      <p>I like working where creative direction meets engineering: designing gameplay systems, building editor tools, and exploring ways to make game worlds feel more alive. My work spans Unreal Engine and Unity, from AI and procedural tools to moment-to-moment player experiences.</p>
+      <a class="text-link" href={`${base}portfolio/`}>Explore my work ↗</a>
+    </div>
+  </section>
+
+  {latestPost && <section class="page-shell home-section">
+    <div class="section-topline">
+      <div><p class="page-kicker">Notes from the dev desk</p><h2 class="section-title">Things I've been thinking about.</h2></div>
+      <a class="text-link" href={`${base}blog/`}>Visit the blog ↗</a>
+    </div>
+    <a class="latest-article" href={`${base}blog/${latestPost.id}/`}>
+      <div class="latest-article__image">{latestPost.data.cardBackground && <img src={asset(latestPost.data.cardBackground)} alt="" loading="lazy" />}</div>
+      <div class="latest-article__copy">
+        <time datetime={new Date(latestPost.data.date).toISOString()}>{new Date(latestPost.data.date).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</time>
+        <h3>{latestPost.data.title}</h3><p>{latestPost.data.description}</p>
+        <span class="text-link">Read article ↗</span>
+      </div>
+    </a>
+  </section>}
 </MyLayout>
-
-<style>
-  .home-page {
-    --home-ink: #20232a;
-    --home-muted: #626873;
-    --home-paper: #f5f2e9;
-    --home-line: rgba(32, 35, 42, .17);
-    --home-accent: #e1a52b;
-    --home-blue: #527a9a;
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    min-height: 100vh;
-    color: var(--home-ink);
-    background: var(--home-paper);
-    overflow: hidden;
-  }
-
-  :global(html[data-mode="night"]) .home-page {
-    --home-ink: #f2eee4;
-    --home-muted: #b0b3bb;
-    --home-paper: #171a20;
-    --home-line: rgba(242, 238, 228, .17);
-    --home-accent: #efb94e;
-    --home-blue: #9bbbd4;
-  }
-
-  .home-page :global(.page-backdrop) { opacity: .12; }
-  .home-nav, .home-page main, .home-footer { position: relative; z-index: 2; }
-  .home-nav {
-    width: min(1180px, calc(100% - 64px));
-    min-height: 82px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--home-line);
-  }
-  .home-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--home-ink); text-decoration: none; }
-  .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--home-accent); color: #20232a; font: 800 12px var(--font-ui, sans-serif); clip-path: polygon(0 0, 82% 0, 100% 18%, 100% 100%, 18% 100%, 0 82%); }
-  .brand-name { font: 800 11px var(--font-ui, sans-serif); letter-spacing: .14em; }
-  .brand-dot, .hero-period, .footer-brand span { color: var(--home-accent); }
-  .home-nav-links { display: flex; gap: clamp(20px, 4vw, 48px); margin-left: auto; margin-right: 32px; }
-  .home-nav-links a, .home-footer a { color: var(--home-ink); text-decoration: none; font: 700 11px var(--font-ui, sans-serif); letter-spacing: .1em; text-transform: uppercase; transition: color .18s ease; }
-  .home-nav-links a:hover, .home-footer a:hover { color: var(--home-accent); }
-  .home-nav-contact { display: flex; align-items: center; }
-  .home-nav-contact :global(.rail-panel) { position: relative; }
-  .home-hero { width: min(1180px, calc(100% - 64px)); min-height: 590px; margin: 0 auto; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 48px; padding: 76px 0 72px; }
-  .hero-copy { max-width: 660px; }
-  .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--home-blue); font: 800 10px var(--font-ui, sans-serif); letter-spacing: .18em; text-transform: uppercase; }
-  .eyebrow-square { width: 8px; height: 8px; background: var(--home-accent); box-shadow: 4px 4px 0 rgba(225, 165, 43, .22); }
-  .home-hero h1 { margin: 0; color: var(--home-ink); font: 800 clamp(40px, 5.3vw, 72px)/1.08 var(--font-title, sans-serif); letter-spacing: -.055em; }
-  .home-hero h1 > span:not(.hero-period) { color: var(--home-blue); }
-  .hero-description { max-width: 520px; margin: 25px 0 0; color: var(--home-muted); font: 400 15px/1.85 var(--font-body, sans-serif); }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
-  .button-primary { display: inline-flex; align-items: center; gap: 28px; padding: 15px 18px; color: #20232a; background: var(--home-accent); text-decoration: none; font: 800 10px var(--font-ui, sans-serif); letter-spacing: .12em; text-transform: uppercase; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); transition: transform .18s ease, filter .18s ease; }
-  .button-primary:hover { transform: translateY(-3px); filter: brightness(1.06); }
-  .button-primary span, .button-quiet span, .text-link span { font-size: 16px; }
-  .button-quiet, .text-link { display: inline-flex; align-items: center; gap: 12px; color: var(--home-ink); text-decoration: none; font: 800 10px var(--font-ui, sans-serif); letter-spacing: .12em; text-transform: uppercase; }
-  .button-quiet:hover, .text-link:hover { color: var(--home-blue); }
-  .hero-footnote { display: flex; align-items: center; gap: 10px; margin-top: 50px; color: var(--home-muted); font: 600 10px var(--font-ui, sans-serif); letter-spacing: .08em; text-transform: uppercase; }
-  .pixel-spark { color: var(--home-accent); font-size: 17px; }
-  .hero-art { position: relative; display: grid; place-items: center; min-height: 430px; }
-  .art-grid { position: absolute; width: 82%; height: 84%; right: 2%; top: 6%; opacity: .55; background-image: linear-gradient(var(--home-line) 1px, transparent 1px), linear-gradient(90deg, var(--home-line) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(135deg, transparent, #000 28%, #000 80%, transparent); }
-  .art-frame { position: relative; width: min(340px, 80%); aspect-ratio: 1; padding: 14px; background: var(--home-accent); box-shadow: 16px 16px 0 var(--home-blue); transform: rotate(2deg); }
-  .art-frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(32,35,42,.38); pointer-events: none; }
-  .art-frame img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-  .art-sticker { position: absolute; display: flex; flex-direction: column; gap: 4px; padding: 10px 13px; background: var(--home-paper); border: 1px solid var(--home-line); box-shadow: 5px 5px 0 var(--home-ink); transform: rotate(-4deg); }
-  .art-sticker span { color: var(--home-blue); font: 800 8px var(--font-ui, sans-serif); letter-spacing: .16em; }
-  .art-sticker b { color: var(--home-ink); font: 800 12px var(--font-ui, sans-serif); letter-spacing: .1em; }
-  .sticker-top { top: 8%; left: 0; }
-  .sticker-bottom { right: 0; bottom: 10%; transform: rotate(3deg); }
-  .art-cross { position: absolute; color: var(--home-blue); font: 800 26px var(--font-ui, sans-serif); }
-  .cross-one { top: 8%; right: 6%; }
-  .cross-two { bottom: 5%; left: 7%; color: var(--home-accent); }
-  .skill-strip { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; padding: 20px 24px; border-top: 1px solid var(--home-line); border-bottom: 1px solid var(--home-line); color: var(--home-muted); font: 800 9px var(--font-ui, sans-serif); letter-spacing: .16em; }
-  .skill-strip i { width: 5px; height: 5px; background: var(--home-accent); transform: rotate(45deg); }
-  .work-section, .about-section, .writing-section { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
-  .work-section { padding: 112px 0 118px; }
-  .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
-  .section-heading .eyebrow, .writing-copy .eyebrow, .about-copy .eyebrow { margin-bottom: 12px; }
-  .section-heading h2, .writing-copy h2 { margin: 0; color: var(--home-ink); font: 800 clamp(34px, 4vw, 50px)/1.1 var(--font-title, sans-serif); letter-spacing: -.045em; }
-  .section-heading .text-link { margin-bottom: 7px; }
-  .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-  .project-card { min-width: 0; color: var(--home-ink); text-decoration: none; }
-  .project-image { position: relative; aspect-ratio: 1.42; overflow: hidden; background: var(--home-line); border: 1px solid var(--home-line); }
-  .project-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(12,15,20,.5)); pointer-events: none; }
-  .project-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
-  .project-card:hover .project-image img { transform: scale(1.045); }
-  .project-number, .project-arrow { position: absolute; z-index: 1; bottom: 14px; color: white; font: 800 11px var(--font-ui, sans-serif); }
-  .project-number { left: 15px; letter-spacing: .16em; }
-  .project-arrow { right: 15px; font-size: 19px; }
-  .project-meta { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: var(--home-blue); font: 800 9px var(--font-ui, sans-serif); letter-spacing: .13em; }
-  .project-theme-dot { width: 5px; height: 5px; background: var(--home-accent); }
-  .project-card h3 { margin: 10px 0 6px; font: 800 21px/1.2 var(--font-title, sans-serif); }
-  .project-card p { margin: 0; color: var(--home-muted); font: 400 13px/1.7 var(--font-body, sans-serif); }
-  .about-section { display: grid; grid-template-columns: .55fr 1.5fr .55fr; gap: 38px; align-items: start; padding: 58px 0 72px; border-top: 1px solid var(--home-line); border-bottom: 1px solid var(--home-line); }
-  .about-index { padding-top: 4px; color: var(--home-blue); font: 800 9px var(--font-ui, sans-serif); letter-spacing: .16em; }
-  .about-copy h2 { margin: 0; color: var(--home-ink); font: 800 clamp(32px, 4vw, 48px)/1.12 var(--font-title, sans-serif); letter-spacing: -.045em; }
-  .about-copy h2 span { color: var(--home-blue); }
-  .about-copy > p:not(.eyebrow) { max-width: 650px; margin: 20px 0 22px; color: var(--home-muted); font: 400 14px/1.9 var(--font-body, sans-serif); }
-  .about-aside { justify-self: end; width: 150px; padding-top: 8px; }
-  .aside-stamp { display: flex; justify-content: space-between; align-items: center; padding-bottom: 9px; border-bottom: 2px solid var(--home-accent); color: var(--home-ink); font: 800 13px var(--font-ui, sans-serif); }
-  .aside-stamp span { color: var(--home-accent); font-size: 20px; }
-  .about-aside p { color: var(--home-muted); font: 800 12px/1.65 var(--font-ui, sans-serif); letter-spacing: .13em; }
-  .about-aside p b { color: var(--home-ink); }
-  .writing-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; padding: 112px 0; }
-  .writing-copy h2 { font-size: clamp(32px, 3.8vw, 46px); }
-  .writing-copy > p:not(.eyebrow) { max-width: 390px; margin: 18px 0 22px; color: var(--home-muted); font: 400 14px/1.8 var(--font-body, sans-serif); }
-  .latest-card { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 210px; border: 1px solid var(--home-line); color: var(--home-ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-  .latest-card:hover { transform: translateY(-4px); box-shadow: 7px 7px 0 var(--home-accent); }
-  .latest-image { position: relative; min-height: 210px; overflow: hidden; background: var(--home-line); }
-  .latest-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
-  .latest-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,16,.18), rgba(10,12,16,.45)); }
-  .latest-label { position: absolute; z-index: 1; top: 15px; left: 15px; color: white; font: 800 8px var(--font-ui, sans-serif); letter-spacing: .15em; }
-  .latest-arrow { position: absolute; z-index: 1; right: 15px; bottom: 12px; color: white; font-size: 21px; }
-  .latest-info { display: flex; flex-direction: column; justify-content: center; padding: 25px; }
-  .latest-info time { color: var(--home-blue); font: 800 8px var(--font-ui, sans-serif); letter-spacing: .12em; text-transform: uppercase; }
-  .latest-info h3 { margin: 12px 0 8px; font: 800 22px/1.2 var(--font-title, sans-serif); }
-  .latest-info p { margin: 0; color: var(--home-muted); font: 400 12px/1.7 var(--font-body, sans-serif); }
-  .home-footer { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px 30px; width: min(1180px, calc(100% - 64px)); margin: 0 auto; padding: 25px 0 32px; border-top: 1px solid var(--home-line); }
-  .footer-brand { font: 900 22px var(--font-title, sans-serif) !important; letter-spacing: -.06em !important; }
-  .home-footer p { margin: 0; color: var(--home-muted); font: 500 10px var(--font-ui, sans-serif); letter-spacing: .06em; }
-  .home-footer div { display: flex; gap: 20px; }
-  .home-footer div a { font-size: 9px; }
-  .home-footer small { grid-column: 1 / -1; color: var(--home-muted); font: 500 9px var(--font-ui, sans-serif); letter-spacing: .08em; }
-  @media (max-width: 850px) {
-    .home-hero { grid-template-columns: 1fr .8fr; gap: 20px; min-height: 530px; }
-    .home-hero h1 { font-size: clamp(38px, 6vw, 54px); }
-    .hero-art { min-height: 340px; }
-    .project-grid { gap: 15px; }
-    .about-section { grid-template-columns: .35fr 1.65fr; }
-    .about-aside { display: none; }
-    .writing-section { gap: 32px; }
-    .latest-card { grid-template-columns: 1fr; }
-    .latest-image { min-height: 150px; }
-  }
-  @media (max-width: 600px) {
-    .home-nav, .home-hero, .work-section, .about-section, .writing-section, .home-footer { width: calc(100% - 36px); }
-    .home-nav { min-height: 68px; }
-    .brand-name { font-size: 9px; }
-    .home-nav-links { gap: 14px; margin-right: 12px; }
-    .home-nav-links a { font-size: 8px; letter-spacing: .06em; }
-    .home-nav-contact { transform: scale(.9); transform-origin: right center; }
-    .home-hero { grid-template-columns: 1fr; gap: 20px; padding: 64px 0 48px; }
-    .home-hero h1 { font-size: clamp(39px, 10vw, 56px); }
-    .hero-description { font-size: 13px; }
-    .hero-footnote { margin-top: 28px; }
-    .hero-art { min-height: 300px; }
-    .art-frame { width: min(250px, 65%); }
-    .sticker-top { left: 5%; }
-    .sticker-bottom { right: 4%; }
-    .skill-strip { gap: 12px; padding: 17px 14px; font-size: 8px; }
-    .skill-strip span:nth-of-type(n+4), .skill-strip i:nth-of-type(n+3) { display: none; }
-    .work-section { padding: 72px 0; }
-    .section-heading { align-items: start; flex-direction: column; margin-bottom: 25px; }
-    .section-heading .text-link { margin: 0; }
-    .project-grid { grid-template-columns: 1fr; gap: 28px; }
-    .project-image { aspect-ratio: 1.7; }
-    .project-card h3 { font-size: 20px; }
-    .about-section { grid-template-columns: 1fr; gap: 20px; padding: 38px 0 46px; }
-    .about-copy h2 { font-size: 36px; }
-    .writing-section { grid-template-columns: 1fr; gap: 28px; padding: 72px 0; }
-    .latest-card { grid-template-columns: 1fr 1fr; }
-    .latest-image { min-height: 170px; }
-    .latest-info { padding: 15px; }
-    .latest-info h3 { font-size: 17px; }
-    .home-footer { grid-template-columns: auto 1fr; gap: 14px; }
-    .home-footer p { font-size: 9px; }
-    .home-footer div { grid-column: 1 / -1; flex-wrap: wrap; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-page *, .home-page *::before, .home-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-  }
-</style>

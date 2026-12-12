@@ -1,60 +1,30 @@
 ---
 import MyLayout from "../layouts/MyLayout.astro";
-import Title from "../components/UI/Title.astro";
-import Body from "../components/UI/Body.astro";
-import BackLink from "../components/shared/BackLink.astro";
-import ListingGallery from "../components/sections/ListingGallery.astro";
-import PageBackdrop from "../components/shared/PageBackdrop.astro";
-
 import { getCollection } from "astro:content";
 import { asset } from "../utils/asset";
-
-const rawProjects = await getCollection("projects");
-
-const projects = await Promise.all(
-  rawProjects.map(async (project) => ({
-    ...project,
-    rendered: project.rendered?.html ?? "",
-  })),
-);
-
-const bgDay = asset("images/pageBackgrounds/PortfolioDay.webp");
-const bgNight = asset("images/pageBackgrounds/PortfolioNight.webp");
-
-const cardPreviews = projects.map((p) => asset(p.data.cardBackground)).filter(Boolean);
-
-const imagesToPreload = [bgDay, bgNight, ...cardPreviews];
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const projects = (await getCollection("projects")).sort((a,b)=>a.data.order-b.data.order);
+const previews = projects.map((p)=>asset(p.data.cardBackground));
 ---
-
-<MyLayout title="Portfolio | JoacoDev" preloadImages={imagesToPreload}>
-  {/* `relative` (not `absolute inset-0`): the page box has to grow with the content so the project band below can run to its real bottom edge. No `overflow-x-hidden` here either — the band is wider than this box so it can reach past the layout gutter to the viewport edges; `main` above already clips that overflow. */}
-  <div
-    class="relative w-full min-h-screen bg-[var(--time-page)]"
-  >
-    <PageBackdrop
-      day="images/pageBackgrounds/PortfolioDay.webp"
-      night="images/pageBackgrounds/PortfolioNight.webp"
-    />
-
-    <div class="absolute inset-0 z-10 pointer-events-none"></div>
-
-    <div class="listing-shell relative z-20 px-4 sm:px-6 md:px-8 w-full">
-      <BackLink />
-
-      <section class="mt-2 md:mt-4 w-full text-center">
-        <Title class="mt-2 text-4xl md:text-6xl" level={1} theme="orange">
-          Portfolio
-        </Title>
-
-        <Body theme="purple" class="mt-2 max-w-2xl mx-auto" shadow={true}>
-          Browse through my projects. Click on the cards for more details!
-        </Body>
-
-        <div class="listing-gap">
-          {/* THE ONE LISTING GALLERY: the same component the blog listing feeds its posts through (sections/ListingGallery.astro) — the portfolio's own ProjectGallery.astro and its duplicated card are gone, so this strip is the blog's look by construction. */}
-          <ListingGallery projects={projects} label="Projects" />
-        </div>
-      </section>
+<MyLayout title="Portfolio | Joaquin Herrera" description="Selected game development projects, gameplay systems, tools, and experiments." preloadImages={previews}>
+  <section class="page-shell listing-page">
+    <header class="page-heading">
+      <p class="page-kicker">Selected work</p>
+      <h1 class="page-title">Portfolio.</h1>
+      <p class="page-intro">A collection of games, tools, and experiments I've helped bring to life.</p>
+    </header>
+    <div class="project-grid">
+      {projects.map((project,index)=>(
+        <a class="project-card" href={`${base}portfolio/${project.id}/`}>
+          <div class="project-card__image">
+            <img src={asset(project.data.cardBackground)} alt={`${project.data.title} artwork`} loading="lazy" />
+            <span class="project-card__index">0{index+1}</span><span class="project-card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-meta">{project.data.tag}</p>
+          <h2>{project.data.title}</h2>
+          <p>{project.data.description}</p>
+        </a>
+      ))}
     </div>
-  </div>
+  </section>
 </MyLayout>

@@ -1,21 +1,12 @@
 ---
 import MyLayout from "../layouts/MyLayout.astro";
-import BackLink from "../components/shared/BackLink.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-
-<MyLayout title="Page not found">
-  <section class="py-24 text-center">
-    <div class="mx-auto max-w-3xl">
-      <p class="text-sm uppercase tracking-[0.3em] text-project-tag">404</p>
-      <h1 class="mt-6 text-5xl font-semibold text-[color:var(--time-ink)]">
-        Page not found
-      </h1>
-      <p class="mt-6 text-base text-[color:var(--time-ink-muted)]">
-        The page you are looking for does not exist or has been moved.
-      </p>
-      <div class="mt-10 flex justify-center">
-        <BackLink />
-      </div>
-    </div>
+<MyLayout title="Page not found | Joaquin Herrera">
+  <section class="page-shell listing-page page-not-found">
+    <p class="page-kicker">404 · Wrong turn</p>
+    <h1 class="page-title">This page doesn't exist.</h1>
+    <p class="page-intro">The page may have moved, or the address may be incorrect.</p>
+    <a class="action-link" href={base}>Return home ↗</a>
   </section>
 </MyLayout>
