@@ -9,3 +9,74 @@
 @import "./design/articles.css";
 @import "./design/galleries.css";
 @import "./design/page-transition.css";
+
+
+/* Readability pass: enlarge supporting copy and metadata without changing
+   heading/title scales. Keep the pixel typeface throughout the site. */
+body {
+  font-size: 14px;
+}
+
+.home-hero__description,
+.home-destination__description,
+.page-intro,
+.about-panel__copy p,
+.latest-article__copy p,
+.project-card > p:not(.card-meta),
+.article-card > p:not(.card-meta) {
+  font-size: 15px;
+}
+
+.page-kicker,
+.card-meta,
+.article-header__meta,
+.article-back,
+.project-card__index,
+.article-sidebar h2,
+.article-sidebar__group h3,
+.project-roles span {
+  font-size: 11px;
+}
+
+.project-card__arrow { font-size: 20px; }
+
+.article-header__summary,
+.latest-article__copy p {
+  font-size: 16px;
+}
+
+.article-content {
+  font-size: 17px;
+}
+
+.article-sidebar__group a,
+.project-links a,
+.site-contact__link,
+.site-footer__credits .action-link,
+.site-footer__links a,
+.media-gallery__caption,
+.media-viewer__caption {
+  font-size: 13px;
+}
+
+.site-contact__heading,
+.article-sidebar h2,
+.article-sidebar__group h3 {
+  font-size: 13px;
+}
+
+.home-destination__button,
+.action-link,
+.action-link--large {
+  font-size: 12px;
+}
+
+.text-link {
+  font-size: 13px;
+}
+
+@media (max-width: 620px) {
+  body { font-size: 14px; }
+  .article-content { font-size: 16px; }
+  .home-destination__description { font-size: 14px; }
+}
