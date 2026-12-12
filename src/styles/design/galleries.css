@@ -1,16 +1,14 @@
 /* Horizontal media strips and the shared full-screen viewer. */
 .media-gallery {
-  margin: 2.5em 0;
+  margin: 1.25em 0 2em;
 }
 
 .media-gallery__track {
   display: grid;
-  grid-auto-columns: minmax(230px, 72%);
-  grid-auto-flow: column;
-  gap: 14px;
-  overflow-x: auto;
-  padding: 4px 4px 16px;
-  scroll-snap-type: x mandatory;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  overflow: visible;
+  padding: 4px 0 12px;
 }
 
 .media-gallery__item {
@@ -19,19 +17,39 @@
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--surface-raised);
-  scroll-snap-align: start;
+  scroll-snap-align: none;
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--project-tag-color-dark, var(--accent-soft)) 48%, transparent);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.media-gallery__item:hover {
+  transform: translateY(-3px);
+  border-color: var(--project-tag-color, var(--accent));
+  box-shadow: 8px 9px 0 color-mix(in srgb, var(--project-tag-color-dark, var(--accent-soft)) 55%, transparent);
+}
+
+:root[data-theme^="--theme-"] .media-gallery__item {
+  background-color: var(--project-tag-color-dark);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--project-tag-color-dark) 88%, black) 0%,
+    color-mix(in srgb, var(--project-tag-color-dark) 78%, var(--project-tag-color) 22%) 36%,
+    color-mix(in srgb, var(--project-tag-color-dark) 48%, var(--project-tag-color) 52%) 100%
+  );
+  border-color: color-mix(in srgb, var(--project-tag-color) 48%, transparent);
 }
 
 .media-gallery__trigger {
   position: relative;
-  display: block;
+  display: grid;
   width: 100%;
+  justify-items: center;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   cursor: zoom-in;
-  text-align: left;
+  text-align: center;
 }
 
 .media-gallery__preview {
@@ -39,8 +57,12 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  margin-inline: auto;
   background: #101216;
+  transition: transform .25s ease, filter .25s ease;
 }
+
+.media-gallery__item:hover .media-gallery__preview { transform: scale(1.025); filter: saturate(1.08); }
 
 .media-gallery__embed-preview {
   display: grid;
@@ -67,9 +89,14 @@
 .media-gallery__caption {
   display: block;
   padding: 12px 14px;
-  color: var(--muted);
+  color: var(--ink);
   font-size: 11px;
   line-height: 1.5;
+}
+
+:root[data-theme^="--theme-"] .media-gallery__caption {
+  color: color-mix(in srgb, white 88%, var(--project-tag-color));
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, .85);
 }
 
 .media-viewer {
@@ -152,7 +179,7 @@
 
 @media (max-width: 620px) {
   .media-gallery__track {
-    grid-auto-columns: 86%;
+    grid-template-columns: 1fr;
   }
 
   .media-viewer {

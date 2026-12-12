@@ -2,10 +2,11 @@
 import MyLayout from "../layouts/MyLayout.astro";
 import { getCollection } from "astro:content";
 import { asset } from "../utils/asset";
+import { patternForTheme } from "../config/patterns";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const projects = (await getCollection("projects")).sort((a,b)=>a.data.order-b.data.order);
 const previews = projects.map((p)=>asset(p.data.cardBackground));
-const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft));`;
+const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft)); --theme-pattern: url('${patternForTheme(name)}');`;
 ---
 <MyLayout title="Portfolio | Joaquin Herrera" description="Selected game development projects, gameplay systems, tools, and experiments." preloadImages={previews}>
   <section class="page-shell listing-page">
@@ -20,7 +21,6 @@ const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, 
             <img src={asset(project.data.cardBackground)} alt={`${project.data.title} artwork`} loading="lazy" />
             <span class="project-card__index">0{index+1}</span><span class="project-card__arrow" aria-hidden="true">↗</span>
           </div>
-          <p class="card-meta">{project.data.tag}</p>
           <h2>{project.data.title}</h2>
           <p>{project.data.description}</p>
         </a>

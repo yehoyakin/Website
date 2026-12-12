@@ -176,6 +176,158 @@
   margin: .5em 0;
 }
 
+.project-copy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.project-contributions-panel {
+  min-width: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  gap: 18px;
+}
+
+.project-contributions-panel .project-contribution {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: 22px 26px;
+  border-left: 3px solid var(--project-tag-color, var(--accent));
+  background-color: var(--project-tag-color-dark, var(--accent-soft));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--project-tag-color-dark, var(--accent-soft)) 88%, black) 0%,
+    color-mix(in srgb, var(--project-tag-color-dark, var(--accent-soft)) 78%, var(--project-tag-color, var(--accent)) 22%) 36%,
+    color-mix(in srgb, var(--project-tag-color-dark, var(--accent-soft)) 48%, var(--project-tag-color, var(--accent)) 52%) 100%
+  );
+}
+
+.project-contributions-panel .project-contribution::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image: var(--theme-pattern, none);
+  background-repeat: repeat;
+  background-size: 256px;
+  mix-blend-mode: screen;
+  opacity: .1;
+  pointer-events: none;
+  animation: surface-pattern-drift 36s linear infinite;
+}
+
+:root[data-mode="day"] .project-contributions-panel .project-contribution::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: rgba(0, 0, 0, .8);
+  pointer-events: none;
+}
+
+:root[data-mode="night"] .project-contributions-panel .project-contribution {
+  background-color: color-mix(in srgb, var(--project-tag-color, var(--accent)) 10%, black);
+  background-image: linear-gradient(
+    180deg,
+    var(--project-tag-color-dark, var(--accent-soft)) 0%,
+    color-mix(in srgb, var(--project-tag-color-dark, var(--accent-soft)) 48%, black) 38%,
+    color-mix(in srgb, var(--project-tag-color, var(--accent)) 10%, black) 100%
+  );
+}
+
+.project-contributions-panel .project-contribution h5 {
+  margin-top: 0;
+  color: color-mix(in srgb, var(--project-tag-color, var(--accent)) 82%, white 18%);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--project-tag-color, var(--accent)) 65%, transparent), 1px 2px 4px rgba(0, 0, 0, .9);
+}
+
+.project-contributions-panel .project-contribution ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.project-contributions-panel .project-contribution li {
+  margin: .5em 0;
+}
+
+.project-contributions-panel .project-contribution li + li {
+  margin-top: .8em;
+  padding-top: .8em;
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--project-tag-color, var(--accent)) 0%, color-mix(in srgb, var(--project-tag-color, var(--accent)) 18%, transparent) 70%, transparent 100%) 1;
+}
+
+:root[data-mode="day"] .project-contributions-panel .project-contribution {
+  background-color: var(--project-tag-color-dark, var(--accent-soft));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--project-tag-color, var(--accent)) 90%, white) 0%,
+    color-mix(in srgb, var(--project-tag-color, var(--accent)) 62%, var(--project-tag-color-dark, var(--accent-soft)) 38%) 48%,
+    var(--project-tag-color-dark, var(--accent-soft)) 100%
+  );
+}
+
+.project-header-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 160px);
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: stretch;
+  margin-bottom: 26px;
+}
+
+.project-detail .article-header {
+  min-width: 0;
+  height: 100%;
+}
+
+.project-header-link-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(16px, 2.5vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--project-tag-color) 48%, transparent);
+}
+
+.project-header-link-panel__title {
+  margin: 0;
+  color: var(--project-tag-color);
+  font-size: 24px;
+  letter-spacing: .12em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 2px 4px 8px rgba(1, 1, 1, 1);
+}
+
+.project-header-link-panel .project-links {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.project-header-link-panel .project-links a {
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+  font-size: 14px;
+}
+
 .article-sidebar {
   position: sticky;
   top: 24px;
@@ -215,16 +367,16 @@
 
 .project-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
-  gap: 34px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  align-items: stretch;
   margin-top: 30px;
 }
 
 .project-media {
-  position: sticky;
-  top: 24px;
+  position: static;
   min-width: 0;
+  order: -1;
 }
 
 .project-media .page-kicker {
@@ -273,21 +425,18 @@
 }
 
 .project-detail::before {
-  position: absolute;
-  z-index: -1;
+  position: fixed;
+  z-index: 0;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(244, 241, 232, .86), rgba(244, 241, 232, .96)),
-    var(--project-backdrop);
-  background-position: center top;
-  background-size: cover;
   content: "";
-}
-
-:root[data-mode="night"] .project-detail::before {
-  background-image:
-    linear-gradient(rgba(23, 26, 32, .88), rgba(23, 26, 32, .97)),
-    var(--project-backdrop);
+  background-image: var(--project-backdrop);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(.33vw);
+  opacity: var(--project-backdrop-opacity, 1);
+  transform: scale(1.04);
+  pointer-events: none;
 }
 
 .article-background {
@@ -303,7 +452,7 @@
   inset: -12%;
   background-position: center;
   background-size: cover;
-  filter: blur(max(12px, var(--layer-blur, 0px))) brightness(.58);
+  filter: blur(0.33vw);
   transition: opacity .35s ease;
   will-change: transform, opacity;
 }
@@ -311,7 +460,7 @@
 .article-background__shade {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--page) 90%, transparent);
+  display: none;
 }
 
 .article-background-marker {
@@ -352,6 +501,14 @@
   .project-media {
     position: static;
   }
+
+  .project-header-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .project-copy-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 620px) {
@@ -363,9 +520,4 @@
     padding: 22px 18px;
     font-size: 15px;
   }
-}
-
-.project-detail::before {
-  filter: blur(14px) brightness(.48);
-  transform: scale(1.08);
 }

@@ -22,9 +22,15 @@ const ledeIndex = blocks.findIndex(
   (block) => block.type === "paragraph" && block.text.trim().length > 0,
 );
 
-function renderInline(value: string) {
-  const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
-  const parts: { kind: "text" | "strong" | "em" | "code"; value: string }[] = [];
+interface InlinePart {
+  kind: "text" | "strong" | "em" | "code";
+  value: string;
+  children?: InlinePart[];
+}
+
+function renderInline(value: string): InlinePart[] {
+  const pattern = /(\*\*.+?\*\*|__.+?__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
+  const parts: InlinePart[] = [];
   let cursor = 0;
 
   for (const match of value.matchAll(pattern)) {
@@ -34,10 +40,18 @@ function renderInline(value: string) {
     }
 
     const token = match[0];
-    const isBold = token.startsWith("**") || token.startsWith("__");
-    const kind = isBold ? "strong" : token.startsWith("`") ? "code" : "em";
-    const trim = isBold ? 2 : 1;
-    parts.push({ kind, value: token.slice(trim, -trim) });
+    if (token.startsWith("`")) {
+      parts.push({ kind: "code", value: token.slice(1, -1) });
+    } else {
+      const isBold = token.startsWith("**") || token.startsWith("__");
+      const marker = isBold ? token.slice(0, 2) : token[0];
+      const inner = token.slice(marker.length, -marker.length);
+      parts.push({
+        kind: isBold ? "strong" : "em",
+        value: inner,
+        children: renderInline(inner),
+      });
+    }
     cursor = start + token.length;
   }
 
@@ -47,8 +61,31 @@ function renderInline(value: string) {
 
   return parts;
 }
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderInlineParts(parts: InlinePart[]): string {
+  return parts.map((part) => {
+    if (part.kind === "text") return escapeHtml(part.value);
+    if (part.kind === "code") return `<code>${escapeHtml(part.value)}</code>`;
+
+    const tag = part.kind === "strong" ? "strong" : "em";
+    return `<${tag}>${renderInlineParts(part.children ?? [])}</${tag}>`;
+  }).join("");
+}
+
+function renderInlineHtml(value: string): string {
+  return renderInlineParts(renderInline(value));
+}
 ---
-<article class="article-content" id="blog-content">
+<article class="article-content themed-panel" id="blog-content">
   {blocks.map((block, blockIndex) => {
     if (block.type === "background") {
       return <span class="article-background-marker" data-bg-index={String(block.index)} aria-hidden="true" />;
@@ -57,27 +94,13 @@ function renderInline(value: string) {
     if (block.type === "heading") {
       const Heading = `h${Math.min(6, Math.max(2, block.level))}` as keyof HTMLElementTagNameMap;
       return (
-        <Heading>
-          {renderInline(block.text).map((part) => {
-            if (part.kind === "strong") return <strong>{part.value}</strong>;
-            if (part.kind === "em") return <em>{part.value}</em>;
-            if (part.kind === "code") return <code>{part.value}</code>;
-            return part.value;
-          })}
-        </Heading>
+        <Heading set:html={renderInlineHtml(block.text)} />
       );
     }
 
     if (block.type === "paragraph") {
       return (
-        <p class={blockIndex === ledeIndex ? "article-lede" : undefined}>
-          {renderInline(block.text).map((part) => {
-            if (part.kind === "strong") return <strong>{part.value}</strong>;
-            if (part.kind === "em") return <em>{part.value}</em>;
-            if (part.kind === "code") return <code>{part.value}</code>;
-            return part.value;
-          })}
-        </p>
+        <p class={blockIndex === ledeIndex ? "article-lede" : undefined} set:html={renderInlineHtml(block.text)} />
       );
     }
 
@@ -86,14 +109,7 @@ function renderInline(value: string) {
       return (
         <List class="article-list">
           {block.items.map((item) => (
-            <li>
-              {renderInline(item).map((part) => {
-                if (part.kind === "strong") return <strong>{part.value}</strong>;
-                if (part.kind === "em") return <em>{part.value}</em>;
-                if (part.kind === "code") return <code>{part.value}</code>;
-                return part.value;
-              })}
-            </li>
+            <li set:html={renderInlineHtml(item)} />
           ))}
         </List>
       );

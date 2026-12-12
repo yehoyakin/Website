@@ -177,6 +177,7 @@ const projects = defineCollection({
       z.object({
         text: z.string(),
         href: z.string(),
+        icon: z.string().optional(),
       }),
     ),
   }),

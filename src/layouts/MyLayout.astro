@@ -5,6 +5,7 @@ import { asset, isRemoteUrl } from "../utils/asset";
 import ModeToggle from "../components/shared/ModeToggle.astro";
 import SiteContactPanel from "../components/shared/SiteContactPanel.astro";
 import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
+import Icon from "../components/shared/Icon.astro";
 
 const {
   title = "Joaquin Herrera | Game Developer",
@@ -59,9 +60,12 @@ const pageKind = pathname.includes("/blog")
     <SiteBackdrop kind={pageKind} />
 
     <div class="site-chrome" aria-label="Site controls">
+      <a class="site-chrome__button site-home-link" href={import.meta.env.BASE_URL} aria-label="Go to the main page" title="Home">
+        <Icon name="home" class="site-chrome__icon" />
+      </a>
       <ModeToggle />
+      <SiteContactPanel />
     </div>
-    <SiteContactPanel />
 
     <main id="main-content">
       <slot />
@@ -81,9 +85,9 @@ const pageKind = pathname.includes("/blog")
 
     <footer class="site-footer">
       <nav class="site-footer__credits" aria-label="Artwork and asset credits">
-        <a class="action-link site-footer__credit-button" href="https://www.deviantart.com/kirokaze/gallery" target="_blank" rel="noreferrer">Pixel art by Kirokaze ↗</a>
-        <a class="action-link site-footer__credit-button" href="https://yukipixels.itch.io/" target="_blank" rel="noreferrer">Font by Yukipixels ↗</a>
-        <a class="action-link site-footer__credit-button" href="https://kenney-assets.itch.io/" target="_blank" rel="noreferrer">Patterns by Kenney ↗</a>
+        <a class="action-link site-footer__credit-button" href="https://www.deviantart.com/kirokaze/gallery" target="_blank" rel="noreferrer"><img class="link-service-icon" src={asset("images/PixelNetIcons/round square/deviantart112.webp")} alt="" aria-hidden="true" />Pixel art by Kirokaze</a>
+        <a class="action-link site-footer__credit-button" href="https://yukipixels.itch.io/" target="_blank" rel="noreferrer"><img class="link-service-icon" src={asset("images/PixelNetIcons/round square/itch112.webp")} alt="" aria-hidden="true" />Font by Yukipixels</a>
+        <a class="action-link site-footer__credit-button" href="https://kenney-assets.itch.io/" target="_blank" rel="noreferrer"><img class="link-service-icon" src={asset("images/PixelNetIcons/round square/itch112.webp")} alt="" aria-hidden="true" />Patterns by Kenney</a>
       </nav>
     </footer>
 

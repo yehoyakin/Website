@@ -1,20 +1,67 @@
 
 /* Original content theme palette, sampled from the pixel icon colour set. */
 
-:root {
-  --theme-lighting-top-alpha: 55%;
-  --theme-lighting-second-alpha: 50%;
-  --theme-lighting-main-alpha: 45%;
-  --theme-lighting-lower-alpha: 50%;
-  --theme-lighting-bottom-alpha: 60%;
-}
-
-:root[data-mode="night"] {
-  --theme-lighting-top-alpha: 40%;
-  --theme-lighting-second-alpha: 36%;
-  --theme-lighting-main-alpha: 32%;
-  --theme-lighting-lower-alpha: 36%;
-  --theme-lighting-bottom-alpha: 45%;
+:root,
+:root :is(
+  .themed-panel,
+  .project-card,
+  .article-card,
+  .latest-article,
+  .article-header,
+  .article-content,
+  .article-sidebar,
+  .article-list,
+  .project-contribution,
+  .media-gallery__item,
+  .site-contact__panel,
+  .project-roles span,
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-content a,
+  .article-sidebar__group a,
+  .site-contact__link,
+  .project-links a,
+  .text-link,
+  .site-footer__links a
+) {
+  --project-tag-color-darker: color-mix(in srgb, var(--project-tag-color-dark) 33%, black);
+  --gradient-day-panel: linear-gradient(
+    180deg,
+    var(--project-tag-color) 5%,
+    var(--project-tag-color-dark) 25%,
+    var(--project-tag-color-darker) 75%,
+    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+  );
+  --gradient-day-screen: linear-gradient(
+    180deg,
+    var(--project-tag-color) 5%,
+    var(--project-tag-color-dark) 25%,
+    var(--project-tag-color-darker) 75%,
+    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+  );
+  --gradient-night-panel: linear-gradient(
+    180deg,
+    var(--project-tag-color) 0%,
+    var(--project-tag-color-dark) 5%,
+    var(--project-tag-color-darker) 25%,
+    var(--project-tag-color-darker) 55%,
+    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+  );
+  --gradient-night-screen: linear-gradient(
+    180deg,
+    var(--project-tag-color) 0%,
+    var(--project-tag-color-dark) 5%,
+    var(--project-tag-color-darker) 25%,
+    var(--project-tag-color-darker) 55%,
+    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+  );
+  --surface-gradient-panel: var(--gradient-day-panel);
+  --surface-gradient-screen: var(--gradient-day-screen);
+  --surface-vibrance:100%;
+  --button-vibrance: 120%;
+  --button-outline-color: var(--project-tag-color-dark);
 }
 
 :root {
@@ -44,6 +91,16 @@
   --theme-black-dark: #0d2854;
 }
 
+:root:not([data-theme^="--theme-"]) {
+  --project-tag-color: #ffffff;
+  --project-tag-color-dark: #546888;
+}
+
+:root[data-mode="night"]:not([data-theme^="--theme-"]) {
+  --project-tag-color: #304666;
+  --project-tag-color-dark: #0d2854;
+}
+
 :root[data-theme^="--theme-"] {
   --project-tag-color: var(--theme-white);
   --project-tag-color-dark: var(--theme-white-dark);
@@ -51,15 +108,38 @@
   --blue: var(--project-tag-color);
   --accent-soft: var(--project-tag-color-dark);
   --line: color-mix(in srgb, var(--project-tag-color) 38%, transparent);
-  --page-lighting: linear-gradient(
-    180deg,
-    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 30%, white) var(--theme-lighting-top-alpha), transparent) 0%,
-    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 65%, white) var(--theme-lighting-second-alpha), transparent) 5%,
-    color-mix(in srgb, var(--project-tag-color) var(--theme-lighting-main-alpha), transparent) 30%,
-    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 45%, var(--project-tag-color-dark) 55%) var(--theme-lighting-lower-alpha), transparent) 70%,
-    color-mix(in srgb, var(--project-tag-color-dark) var(--theme-lighting-bottom-alpha), transparent) 90%,
-    color-mix(in srgb, var(--project-tag-color-dark) var(--theme-lighting-bottom-alpha), transparent) 100%
-  );
+  --page-lighting: var(--surface-gradient-screen);
+}
+
+:root[data-mode="night"],
+:root[data-mode="night"] :is(
+  .themed-panel,
+  .project-card,
+  .article-card,
+  .latest-article,
+  .article-header,
+  .article-content,
+  .article-sidebar,
+  .article-list,
+  .project-contribution,
+  .media-gallery__item,
+  .site-contact__panel,
+  .project-roles span,
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-content a,
+  .article-sidebar__group a,
+  .site-contact__link,
+  .project-links a,
+  .text-link,
+  .site-footer__links a
+) {
+  --surface-gradient-panel: var(--gradient-night-panel);
+  --surface-gradient-screen: var(--gradient-night-screen);
+  --surface-vibrance: 100%;
+  --button-outline-color: var(--project-tag-color);
 }
 
 :root[data-theme="--theme-orange"] { --project-tag-color: var(--theme-orange); --project-tag-color-dark: var(--theme-orange-dark); }

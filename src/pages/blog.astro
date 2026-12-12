@@ -2,10 +2,11 @@
 import MyLayout from "../layouts/MyLayout.astro";
 import { getCollection } from "astro:content";
 import { asset } from "../utils/asset";
+import { patternForTheme } from "../config/patterns";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const posts = (await getCollection("blog")).sort((a,b)=>new Date(b.data.date).getTime()-new Date(a.data.date).getTime());
 const covers = posts.map((p)=>p.data.cardBackground ? asset(p.data.cardBackground) : "").filter(Boolean);
-const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft));`;
+const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft)); --theme-pattern: url('${patternForTheme(name)}');`;
 ---
 <MyLayout title="Writing | Joaquin Herrera" description="Notes and essays on game development, art, and the games that stay with us." preloadImages={covers}>
   <section class="page-shell listing-page">
@@ -19,7 +20,6 @@ const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, 
           <div class="article-card__image">
             {post.data.cardBackground && <img src={asset(post.data.cardBackground)} alt="" loading="lazy" />}
           </div>
-          <p class="card-meta">{post.data.theme}</p>
           <time datetime={new Date(post.data.date).toISOString()}>{new Date(post.data.date).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</time>
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>

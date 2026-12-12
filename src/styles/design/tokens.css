@@ -9,17 +9,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Bold Pixels";
-  src:
-    url("../../fonts/webfontkit-BoldPixels/boldpixels.woff2") format("woff2"),
-    url("../../fonts/webfontkit-BoldPixels/boldpixels.woff") format("woff"),
-    url("../../fonts/webfontkit-BoldPixels/boldpixels.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   --page: #11151d;
@@ -29,7 +18,7 @@
   --muted: #c0c5ce;
   --line: rgba(220, 230, 245, .24);
   --accent: #f2bd4b;
-  --accent-soft: #5a4727;
+  --accent-soft: #e7dacf;
   --blue: #8bc9f1;
   --blue-soft: #203e55;
   --shadow: rgba(0, 0, 0, .42);
@@ -63,7 +52,7 @@
   --muted: #475668;
   --line: rgba(32, 42, 56, .24);
   --accent: #e4a82e;
-  --accent-soft: #f5dba2;
+  --accent-soft: #000000;
   --blue: #246d9e;
   --blue-soft: #d5e8f5;
   --shadow: rgba(20, 32, 48, .2);

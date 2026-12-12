@@ -123,6 +123,7 @@ export const iconRegistry = {
   "controller-retro": "Controller Retro",
   document: "Document",
   handbag: "Handbag",
+  home: "House",
   laptop: "Laptop",
   phone: "Phone",
   radio: "Radio",

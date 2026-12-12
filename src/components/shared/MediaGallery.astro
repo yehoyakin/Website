@@ -11,16 +11,20 @@ interface Props {
   label?: string;
 }
 const { items = [], label = "Gallery" } = Astro.props as Props;
+const youtubeId = (src: string) => src.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i)?.[1];
 ---
 <section class="media-gallery" data-media-gallery aria-label={`${label} gallery`}>
   <div class="media-gallery__track">
     {items.map((item, index) => {
-      const caption = item.alt || item.title || `Media ${index + 1}`;
+      const caption = item.alt || item.title || "";
+      const thumbnail = item.poster || (youtubeId(item.src) ? `https://img.youtube.com/vi/${youtubeId(item.src)}/hqdefault.jpg` : undefined);
       const preview = item.kind === "image"
         ? <img class="media-gallery__preview" src={item.src} alt={caption} loading="lazy" />
         : item.kind === "video" || item.kind === "file"
-          ? <video class="media-gallery__preview" src={item.src} poster={item.poster} preload="metadata" muted playsinline />
-          : <div class="media-gallery__embed-preview">Video preview <span aria-hidden="true">↗</span></div>;
+          ? <video class="media-gallery__preview" src={item.src} poster={thumbnail} preload="metadata" muted playsinline />
+          : thumbnail
+            ? <img class="media-gallery__preview" src={thumbnail} alt={caption} loading="lazy" />
+            : <div class="media-gallery__embed-preview">Video preview &#8599;</div>;
       return (
         <figure class="media-gallery__item">
           <button
@@ -31,12 +35,12 @@ const { items = [], label = "Gallery" } = Astro.props as Props;
             data-media-src={item.src}
             data-media-poster={item.poster || ""}
             data-media-caption={caption}
-            aria-label={`Open media: ${caption}`}
+            aria-label={caption ? `Open media: ${caption}` : "Open media item"}
           >
             {preview}
             <span class="media-gallery__open" aria-hidden="true">↗</span>
           </button>
-          <figcaption class="media-gallery__caption">{caption}</figcaption>
+          {caption && <figcaption class="media-gallery__caption">{caption}</figcaption>}
         </figure>
       );
     })}

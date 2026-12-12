@@ -48,14 +48,14 @@
   background-repeat: repeat;
   background-size: 256px;
   mix-blend-mode: screen;
-  opacity: .12;
-  animation: surface-pattern-drift 360s linear infinite;
+  opacity: .035;
+  animation: surface-pattern-drift 36s linear infinite;
   pointer-events: none;
 }
 
 :root[data-mode="day"] .pattern-surface::before {
   mix-blend-mode: multiply;
-  opacity: .09;
+  opacity: .025;
 }
 
 @keyframes surface-pattern-drift {

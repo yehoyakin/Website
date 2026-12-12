@@ -364,11 +364,11 @@
 /* Homepage: plain portrait and two equal image-backed destinations. */
 .home-page {
   width: min(1180px, calc(100% - 2 * var(--gutter)));
-  min-height: calc(100vh - 80px);
+  min-height: 0;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: clamp(28px, 5vh, 54px);
   padding: 48px 0 24px;
 }
@@ -437,16 +437,18 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  filter: blur(5px) brightness(.52);
+  filter: blur(4.5px) brightness(.52);
   transform: scale(1.06);
   transition: transform .4s ease, filter .4s ease;
 }
 :root[data-mode="night"] .home-destination__art {
   background-image: var(--destination-night);
-  filter: blur(6px) brightness(.42);
+  filter: blur(5.4px) brightness(.42);
 }
 .home-destination__shade {
-  background: linear-gradient(180deg, rgba(5, 9, 15, .48), rgba(5, 9, 15, .72));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--project-tag-color) 10%, transparent), transparent 68%),
+    linear-gradient(180deg, rgba(5, 9, 15, .44), rgba(5, 9, 15, .66));
 }
 .home-destination__content {
   display: flex;
@@ -472,7 +474,7 @@
   min-height: 42px;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px;
+  padding: 12px 24px;
   border: 1px solid var(--project-tag-color-dark);
   border-radius: 0;
   color: #11151d;
@@ -481,10 +483,10 @@
   text-transform: uppercase;
   box-shadow: none;
 }
-.home-destination:hover .home-destination__art { filter: blur(4px) brightness(.58); transform: scale(1.1); }
-:root[data-mode="night"] .home-destination:hover .home-destination__art { filter: blur(5px) brightness(.46); }
+.home-destination:hover .home-destination__art { filter: blur(3.6px) brightness(.58); transform: scale(1.1); }
+:root[data-mode="night"] .home-destination:hover .home-destination__art { filter: blur(4.5px) brightness(.46); }
 @media (max-width: 700px) {
-  .home-page { min-height: 100vh; justify-content: flex-start; padding-top: 72px; }
+  .home-page { min-height: 0; justify-content: flex-start; padding-top: 72px; }
   .home-destinations { grid-template-columns: 1fr; }
   .home-destination { min-height: 260px; }
 }

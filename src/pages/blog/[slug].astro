@@ -12,6 +12,8 @@ import BlogContent from "../../components/Blog/BlogContent.astro";
 import { getCollection } from "astro:content";
 
 import { asset, isRemoteUrl } from "../../utils/asset";
+import { patternForTheme } from "../../config/patterns";
+import { iconPath } from "../../config/icons";
 import { videoEmbedUrl } from "../../utils/video";
 import { GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
 
@@ -365,11 +367,11 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
 );
 ---
 <MyLayout title={`${post.data.title} | Writing`} description={post.data.description} theme={post.data.theme} page="blog" preloadImages={imagesToPreload}>
-  <section class="article-page" id="blog-article-section">
+  <section class="article-page" id="blog-article-section" style={`--theme-pattern: url('${patternForTheme(post.data.theme)}')`}>
     <div class="page-shell">
       <a class="article-back" href={`${baseUrl}blog/`}>← All writing</a>
       <BlogBackgrounds backgrounds={backgrounds} heroImage={heroImage} backgroundBlur={backgroundBlur} backgroundOpacity={backgroundOpacity} backgroundParallax={backgroundParallax} />
-      <header class="article-header">
+      <header class="article-header themed-panel">
         <p class="article-header__meta">Article · <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</time></p>
         <h1>{post.data.title}</h1>
         <p class="article-header__summary">{post.data.description}</p>
@@ -386,7 +388,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
               <section class="article-sidebar__group">
                 <h3>{card.title}</h3>
                 {(card.links?.length ? card.links : card.href ? [{href:card.href,text:card.actionText}] : []).map((link) => (
-                  <a href={link.href} target="_blank" rel="noreferrer">{link.text || "Open"} ↗</a>
+                  <a href={link.href} target="_blank" rel="noreferrer">{link.icon && <img class="link-service-icon" src={asset(link.icon.includes("/") ? link.icon : iconPath(link.icon) ?? "")} alt="" aria-hidden="true" />}{link.text || "Open"}{!link.icon && <span aria-hidden="true"> ↗</span>}</a>
                 ))}
               </section>
             ))}

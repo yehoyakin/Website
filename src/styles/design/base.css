@@ -12,7 +12,19 @@ html {
   font-family: "Bold Pixels";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-synthesis: none;
+  font-synthesis: weight style;
+}
+
+strong,
+b {
+  font-weight: 700;
+  -webkit-text-stroke: .35px currentColor;
+  text-shadow: .5px 0 currentColor, -.35px 0 currentColor;
+}
+
+em,
+i {
+  font-style: oblique 12deg;
 }
 
 body {
@@ -102,28 +114,27 @@ a {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  opacity: .9;
-  filter: blur(12px) brightness(.48);
-  transform: scale(1.12);
+  opacity: 1;
+  filter: blur(.33vw);
+  transform: scale(1.02);
 }
 
 :root[data-mode="night"] .site-backdrop__art {
   background-image: var(--backdrop-night);
-  opacity: .88;
-  filter: blur(14px) brightness(.34);
+  opacity: 1;
+  filter: blur(.33vw);
 }
 
 .site-backdrop__gradient {
-  background:
-    linear-gradient(180deg, rgba(4, 8, 14, .42) 0%, rgba(4, 8, 14, .58) 52%, rgba(4, 8, 14, .84) 100%);
+  display: none;
 }
 
 :root[data-mode="day"] .site-backdrop__gradient {
-  background:
-    linear-gradient(180deg, rgba(8, 13, 20, .38) 0%, rgba(8, 13, 20, .56) 55%, rgba(8, 13, 20, .82) 100%);
+  display: none;
 }
 
 .site-backdrop__texture {
+  display: none;
   inset: -256px;
   background-image: var(--backdrop-texture);
   background-repeat: repeat;
@@ -144,6 +155,7 @@ a {
 }
 
 .site-backdrop::after {
+  display: none;
   position: absolute;
   inset: 0;
   content: "";

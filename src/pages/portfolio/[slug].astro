@@ -3,6 +3,8 @@ import MyLayout from "../../layouts/MyLayout.astro";
 import MediaGallery from "../../components/shared/MediaGallery.astro";
 import { getCollection } from "astro:content";
 import { asset } from "../../utils/asset";
+import { iconPath } from "../../config/icons";
+import { patternForTheme } from "../../config/patterns";
 import { isExternalUrl, videoEmbedUrl } from "../../utils/video";
 import { GALLERY_BLOCK_RE, GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
 
@@ -93,7 +95,7 @@ let processedHtml = (project.rendered?.html ?? "")
 function wrapH5Sections(html) {
   const result = [];
   let remaining = html;
-  
+
   while (true) {
     const h5Match = remaining.match(/<h5[^>]*>.*?<\/h5>/);
     if (!h5Match) {
@@ -101,18 +103,18 @@ function wrapH5Sections(html) {
       result.push(remaining);
       break;
     }
-    
+
     // Append everything before the h5
     const beforeH5 = remaining.slice(0, h5Match.index);
     result.push(beforeH5);
-    
+
     // Get the h5 tag
     const h5Tag = h5Match[0];
     const afterH5 = remaining.slice(h5Match.index + h5Tag.length);
-    
+
     // Find the next heading (h1-h6) in the remaining content
     const nextHeadingMatch = afterH5.match(/<h[1-6][^>]*>.*?<\/h[1-6]>/);
-    
+
     if (nextHeadingMatch) {
       // Content between h5 and next heading
       const bodyContent = afterH5.slice(0, nextHeadingMatch.index).replace(/\s*$/, '');
@@ -125,13 +127,16 @@ function wrapH5Sections(html) {
       break;
     }
   }
-  
+
   return result.join('');
 }
 
 processedHtml = wrapH5Sections(processedHtml);
 
 const bodyHtml = processedHtml;
+const contributionMatches = bodyHtml.match(/<div class="project-contribution">[\s\S]*?<\/div>/g) ?? [];
+const projectDescriptionHtml = bodyHtml.replace(/<div class="project-contribution">[\s\S]*?<\/div>/g, "").trim();
+const projectContributionsHtml = contributionMatches.join("");
 
 const sceneItem = (i: number, inlineCaption?: string) => {
   const s = projectScenes[i];
@@ -225,10 +230,11 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
 ---
 
 <MyLayout title={`${project.data.title} | Portfolio`} description={project.data.description} theme={project.data.theme} preloadImages={preloadImages}>
-  <section class="article-page project-detail" style={`--project-backdrop: url('${backgroundImage}')`}>
+  <section class="article-page project-detail" style={`--project-backdrop: url('${backgroundImage}'); --project-backdrop-blur: ${project.data.backgroundBlur * 24}px; --project-backdrop-opacity: ${project.data.backgroundOpacity}; --theme-pattern: url('${patternForTheme(project.data.theme)}')`}>
     <div class="page-shell">
       <a class="article-back" href={`${baseUrl}portfolio/`}>← All projects</a>
-      <header class="article-header">
+      <div class="project-header-layout">
+      <header class="article-header themed-panel">
         <p class="article-header__meta">{project.data.tag}</p>
         <h1>{project.data.title}</h1>
         <p class="article-header__summary">{project.data.description}</p>
@@ -236,19 +242,26 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
           {(project.data.roles ?? []).map((role) => <span>{roleLabels[role as ProjectRole] ?? role}</span>)}
         </div>
       </header>
+      {projectLinks.length > 0 && (
+          <aside class="project-header-link-panel themed-panel" aria-label="Project links">
+            <h2 class="project-header-link-panel__title">Links</h2>
+            <nav class="project-links">
+            {projectLinks.map((link) => (
+              <a href={link.href} target="_blank" rel="noreferrer">{link.icon && <img class="link-service-icon" src={asset(link.icon.includes("/") ? link.icon : iconPath(link.icon) ?? "")} alt="" aria-hidden="true" />}{link.text}{!link.icon && <span aria-hidden="true"> ↗</span>}</a>
+            ))}
+            </nav>
+          </aside>
+        )}
+      </div>
 
       <div class="project-layout">
         <div class="project-main">
-          {projectLinks.length > 0 && (
-            <nav class="project-links" aria-label="Project links">
-              {projectLinks.map((link) => (
-                <a href={link.href} target="_blank" rel="noreferrer">{link.text} ↗</a>
-              ))}
-            </nav>
-          )}
-          <article class="article-content" id="project-content">
-            <div set:html={bodyHtml} />
-          </article>
+          <div class="project-copy-layout">
+            <article class="article-content themed-panel" id="project-content">
+              <div set:html={projectDescriptionHtml} />
+            </article>
+            {projectContributionsHtml && <aside class="project-contributions-panel" set:html={projectContributionsHtml} aria-label="Project contributions" />}
+          </div>
         </div>
 
         {mediaGroups.length > 0 && (
