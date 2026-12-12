@@ -2,6 +2,9 @@
 import "../styles/site.css";
 import { ClientRouter } from "astro:transitions";
 import { asset, isRemoteUrl } from "../utils/asset";
+import ModeToggle from "../components/shared/ModeToggle.astro";
+import SiteContactPanel from "../components/shared/SiteContactPanel.astro";
+import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
 
 const {
   title = "Joaquin Herrera | Game Developer",
@@ -12,9 +15,17 @@ const {
 const preloads = [...new Set(preloadImages.filter(Boolean))];
 const preloadHref = (src: string) =>
   isRemoteUrl(src) || src.startsWith("/") ? src : asset(src);
+
+const pathname = Astro.url.pathname.toLowerCase();
+const pageKind = pathname.includes("/blog")
+  ? "blog"
+  : pathname.includes("/portfolio")
+    ? "portfolio"
+    : "home";
 ---
+
 <!doctype html>
-<html lang="en" data-mode="day">
+<html lang="en" data-mode="day" data-page={pageKind}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -40,40 +51,52 @@ const preloadHref = (src: string) =>
     </script>
     <ClientRouter />
   </head>
+
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <a class="site-brand" href={import.meta.env.BASE_URL} aria-label="Joaquin Herrera home">
-        <span class="site-brand__mark">JH</span>
-        <span class="site-brand__name">JOAQUIN HERRERA<span>.</span></span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href={`${import.meta.env.BASE_URL}portfolio/`}>Work</a>
-        <a href={`${import.meta.env.BASE_URL}blog/`}>Writing</a>
-        <a href="mailto:joaquinignacio.herrerabriones@email.com">Contact</a>
-      </nav>
-      <button class="theme-switch" id="mode-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
-        <span data-theme-symbol aria-hidden="true">☾</span>
-      </button>
-    </header>
-    <main id="main-content"><slot /></main>
-    <dialog class="media-viewer" data-media-viewer aria-label="Media viewer"><div class="media-viewer__panel"><button class="media-viewer__close" type="button" data-viewer-close aria-label="Close media viewer">×</button><div class="media-viewer__stage" data-viewer-stage></div><p class="media-viewer__caption" data-viewer-caption></p><div class="media-viewer__navigation"><button type="button" data-viewer-previous aria-label="Previous media">←</button><button type="button" data-viewer-next aria-label="Next media">→</button></div></div></dialog>
+
+    <SiteBackdrop kind={pageKind} />
+
+    <div class="site-chrome" aria-label="Site controls">
+      <ModeToggle />
+      <SiteContactPanel />
+    </div>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <dialog class="media-viewer" data-media-viewer aria-label="Media viewer">
+      <div class="media-viewer__panel">
+        <button class="media-viewer__close" type="button" data-viewer-close aria-label="Close media viewer">×</button>
+        <div class="media-viewer__stage" data-viewer-stage></div>
+        <p class="media-viewer__caption" data-viewer-caption></p>
+        <div class="media-viewer__navigation">
+          <button type="button" data-viewer-previous aria-label="Previous media">←</button>
+          <button type="button" data-viewer-next aria-label="Next media">→</button>
+        </div>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
-      <a class="site-footer__brand" href={import.meta.env.BASE_URL}>JH<span>.</span></a>
-      <p>Designed with curiosity. Built with care.</p>
-      <div class="site-footer__links">
+      <a class="site-footer__brand" href={import.meta.env.BASE_URL}>JH.</a>
+      <p class="site-footer__tagline">Designed with curiosity. Built with care.</p>
+      <nav class="site-footer__links" aria-label="Social links">
         <a href="https://github.com/yehoyakin" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href="https://gitlab.com/yehoyakin" target="_blank" rel="noreferrer">GitLab ↗</a>
-        <a href="https://www.linkedin.com/in/joaquín-herrera-366b2a175" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/joaqu%C3%ADn-herrera-366b2a175" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         <a href="https://discord.com/users/399731844825874432" target="_blank" rel="noreferrer">Discord ↗</a>
         <a href="mailto:joaquinignacio.herrerabriones@email.com">Email ↗</a>
-      </div>
-      <small>© {new Date().getFullYear()} Joaquin Herrera</small>
+      </nav>
+      <small class="site-footer__copyright">© 2026 Joaquin Herrera</small>
     </footer>
+
     <script>
       import "../scripts/modeToggle.js";
       import "../scripts/gallery.js";
       import "../scripts/articleEffects.js";
+      import "../scripts/contactPanel.js";
+      import "../scripts/patternTransition.js";
     </script>
   </body>
 </html>
