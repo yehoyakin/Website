@@ -1,0 +1,24 @@
+---
+import { asset } from "../../utils/asset";
+
+interface Props {
+  kind: "home" | "portfolio" | "blog";
+}
+
+const { kind } = Astro.props as Props;
+const prefix = kind === "portfolio" ? "Portfolio" : kind === "blog" ? "Blog" : "Main";
+const day = asset(`images/pageBackgrounds/${prefix}Day.webp`);
+const night = asset(`images/pageBackgrounds/${prefix}Night.webp`);
+const texture = asset("patterns/256/pattern_0012.webp");
+---
+
+<div
+  class="site-backdrop"
+  data-site-backdrop
+  aria-hidden="true"
+  style={`--backdrop-day: url('${day}'); --backdrop-night: url('${night}'); --backdrop-texture: url('${texture}')`}
+>
+  <div class="site-backdrop__art"></div>
+  <div class="site-backdrop__gradient"></div>
+  <div class="site-backdrop__texture"></div>
+</div>
