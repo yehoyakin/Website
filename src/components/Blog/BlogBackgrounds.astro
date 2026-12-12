@@ -5,17 +5,31 @@ interface Props {
   heroImage: string;
   backgroundBlur: number;
   backgroundOpacity: number;
+  backgroundParallax: number;
 }
-const { backgrounds = [], heroImage = "", backgroundBlur = 0, backgroundOpacity = 1 } = Astro.props as Props;
-const layers = backgrounds.length ? backgrounds : heroImage ? [{image:heroImage}] : [];
+const {
+  backgrounds = [],
+  heroImage = "",
+  backgroundBlur = 0,
+  backgroundOpacity = 1,
+  backgroundParallax = 0.2,
+} = Astro.props as Props;
+const layers = backgrounds.length ? backgrounds : heroImage ? [{ image: heroImage }] : [];
 ---
-<div class="article-background" aria-hidden="true">
-  {layers.map((layer,index)=>(
+<div
+  class="article-background"
+  data-article-background
+  data-opacity={backgroundOpacity}
+  data-blur={backgroundBlur}
+  data-parallax={backgroundParallax}
+  aria-hidden="true"
+>
+  {layers.map((layer, index) => (
     <div
       id={`dynamic-bg-${index}`}
       class="article-background__layer"
       data-active={index === 0 ? "1" : "0"}
-      style={`background-image:url('${layer.image}');--layer-blur:${backgroundBlur * 24}px;opacity:${index === 0 ? backgroundOpacity : 0}`}
+      style={`background-image: url('${layer.image}'); --layer-blur: ${backgroundBlur * 24}px; opacity: ${index === 0 ? backgroundOpacity : 0}`}
     />
   ))}
   <div class="article-background__shade" />
