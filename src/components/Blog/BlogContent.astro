@@ -15,52 +15,94 @@ type MarkdownBlock =
 
 interface Props {
   blocks?: MarkdownBlock[];
-  theme?: string;
 }
-const { blocks = [] } = Astro.props as Props;
-const ledeIndex = blocks.findIndex((block) => block.type === "paragraph" && block.text.trim().length > 0);
 
-const renderInline = (value: string) => {
+const { blocks = [] } = Astro.props as Props;
+const ledeIndex = blocks.findIndex(
+  (block) => block.type === "paragraph" && block.text.trim().length > 0,
+);
+
+function renderInline(value: string) {
   const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
   const parts: { kind: "text" | "strong" | "em" | "code"; value: string }[] = [];
   let cursor = 0;
+
   for (const match of value.matchAll(pattern)) {
     const start = match.index ?? 0;
-    if (start > cursor) parts.push({kind:"text",value:value.slice(cursor,start)});
+    if (start > cursor) {
+      parts.push({ kind: "text", value: value.slice(cursor, start) });
+    }
+
     const token = match[0];
-    const inner = token.slice(token.startsWith("**") || token.startsWith("__") ? 2 : 1, token.startsWith("**") || token.startsWith("__") ? -2 : -1);
-    parts.push({kind:token.startsWith("**") || token.startsWith("__") ? "strong" : token.startsWith("`") ? "code" : "em",value:inner});
+    const isBold = token.startsWith("**") || token.startsWith("__");
+    const kind = isBold ? "strong" : token.startsWith("`") ? "code" : "em";
+    const trim = isBold ? 2 : 1;
+    parts.push({ kind, value: token.slice(trim, -trim) });
     cursor = start + token.length;
   }
-  if (cursor < value.length) parts.push({kind:"text",value:value.slice(cursor)});
+
+  if (cursor < value.length) {
+    parts.push({ kind: "text", value: value.slice(cursor) });
+  }
+
   return parts;
-};
-const inlineNodes = (value: string) => renderInline(value).map((part,index) => {
-  if (part.kind === "strong") return <strong>{part.value}</strong>;
-  if (part.kind === "em") return <em>{part.value}</em>;
-  if (part.kind === "code") return <code>{part.value}</code>;
-  return <span>{part.value}</span>;
-});
+}
 ---
 <article class="article-content" id="blog-content">
-  {blocks.map((block,index) => {
+  {blocks.map((block, blockIndex) => {
     if (block.type === "background") {
       return <span class="article-background-marker" data-bg-index={String(block.index)} aria-hidden="true" />;
     }
+
     if (block.type === "heading") {
-      const Heading = `h${Math.min(6,Math.max(2,block.level))}` as keyof HTMLElementTagNameMap;
-      return <Heading>{inlineNodes(block.text)}</Heading>;
+      const Heading = `h${Math.min(6, Math.max(2, block.level))}` as keyof HTMLElementTagNameMap;
+      return (
+        <Heading>
+          {renderInline(block.text).map((part) => {
+            if (part.kind === "strong") return <strong>{part.value}</strong>;
+            if (part.kind === "em") return <em>{part.value}</em>;
+            if (part.kind === "code") return <code>{part.value}</code>;
+            return part.value;
+          })}
+        </Heading>
+      );
     }
+
     if (block.type === "paragraph") {
-      return <p class={index === ledeIndex ? "article-lede" : undefined}>{inlineNodes(block.text)}</p>;
+      return (
+        <p class={blockIndex === ledeIndex ? "article-lede" : undefined}>
+          {renderInline(block.text).map((part) => {
+            if (part.kind === "strong") return <strong>{part.value}</strong>;
+            if (part.kind === "em") return <em>{part.value}</em>;
+            if (part.kind === "code") return <code>{part.value}</code>;
+            return part.value;
+          })}
+        </p>
+      );
     }
+
     if (block.type === "list") {
       const List = block.ordered ? "ol" : "ul";
-      return <List class="article-list">{block.items.map((item,itemIndex)=><li>{inlineNodes(item)}</li>)}</List>;
+      return (
+        <List class="article-list">
+          {block.items.map((item) => (
+            <li>
+              {renderInline(item).map((part) => {
+                if (part.kind === "strong") return <strong>{part.value}</strong>;
+                if (part.kind === "em") return <em>{part.value}</em>;
+                if (part.kind === "code") return <code>{part.value}</code>;
+                return part.value;
+              })}
+            </li>
+          ))}
+        </List>
+      );
     }
+
     if (block.type === "gallery") {
       return <MediaGallery items={block.items} label="Article media" />;
     }
+
     return null;
   })}
 </article>
