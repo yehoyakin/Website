@@ -1,5 +1,6 @@
 ---
 import MyLayout from "../../layouts/MyLayout.astro";
+import MediaGallery from "../../components/shared/MediaGallery.astro";
 import BackLink from "../../components/shared/BackLink.astro";
 import Masthead from "../../components/shared/Masthead.astro";
 import CompactBody from "../../components/UI/CompactBody.astro";
@@ -246,335 +247,40 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 ---
-
-<MyLayout
-  title={`${project.data.title} | Portfolio`}
-  theme={themeName}
-  preloadImages={preloadImages}
->
-  <div class="relative w-full min-h-screen bg-[var(--time-page)]">
-    <PageBackdrop
-      day={project.data.background}
-      night={project.data.background}
-    />
-
-    <div class="absolute inset-0 z-10 pointer-events-none"></div>
-
-    <div
-      class="project-page pattern-plate pattern-plate--medium pattern-plate--ghost relative z-20 mx-auto w-full px-4 sm:px-6 md:px-8"
-      style={`--project-tag-color: ${themeToken}; --project-tag-color-dark: var(--theme-${themeName}-dark); --plate-pattern: url('${patternForTheme(themeName)}')`}
-    >
-      <BackLink href={`${baseUrl}portfolio/`} text="Back to portfolio" />
-
-      <section class="project-page-shell pt-20 pb-8 md:pt-24 md:pb-12">
-        <Masthead
-          variant="project"
-          kicker={project.data.tag}
-          title={project.data.title}
-          description={project.data.description}
-          theme={themeName}
-        >
-          <div slot="extra" class="retro-masthead-roles">
-            {(project.data.roles ?? []).map((role) => (
-              <span class="project-role">{roleLabels[role as ProjectRole] ?? role}</span>
-            ))}
-          </div>
-        </Masthead>
-
-        <div class="project-page-lower-grid">
-          <section class="project-page-left-stack">
-            <section class="links-panel pixel-frame pattern-plate pattern-plate--small">
-              <div class="links-panel-links">
-                {projectLinks.map((link, index) => (
-                  <Link
-                    href={link.href}
-                    text={link.text?.trim() || `Project link ${index + 1}`}
-                    external={true}
-                    theme={themeName}
-                  />
-                ))}
-              </div>
-            </section>
-
-            <div class="screen-grade-ring screen-grade-ring--hairline">
-            <CompactBody
-              theme={themeName}
-              class="project-page-content-panel blog-article-body pattern-plate pattern-plate--text-backdrop pattern-plate--huge"
-            >
-              <div id="blog-content" set:html={bodyHtml} />
-            </CompactBody>
-            </div>
-          </section>
-
-          {
-            mediaGroups.length > 0 && (
-              <div class="project-page-gallery-column">
-              {mediaGroups.map((mediaItems) => (
-              <div class="project-gallery-group">
-                <section class="markdown-gallery--full" aria-label="Project media">
-                  <div class={`project-gallery markdown-gallery${mediaItems.length === 1 ? " markdown-gallery--single" : ""}`} data-gallery-ready="false" data-icon-color={galleryThemeIconColor} data-site-base-url={baseUrl}>
-                    <div class="card-carousel" data-carousel data-carousel-item=".card-carousel-item" data-carousel-label="Gallery" data-icon-color={galleryThemeIconColor}>
-                      <div class="card-carousel-track" data-carousel-track>
-                        {mediaItems.map((item, index) => {
-                          const titleText = item.kind === "image" ? (item.alt ?? `${project.data.title} screenshot ${index + 1}`) : (item.title ?? `Media ${index + 1}`);
-                          const hasTitleText = Boolean(titleText && titleText.length > 0);
-
-                          return (
-                            <div class="card-carousel-item">
-                              <button
-                                class="retro-card pixel-frame retro-card--media"
-                                aria-label={hasTitleText ? `View ${titleText}` : `View media ${index + 1}`}
-                                title={titleText || undefined}
-                                data-thumb-index={0}
-                                data-lightbox-index={index}
-                                data-lightbox-src={item.src}
-                                data-lightbox-kind={item.kind}
-                                data-lightbox-alt={titleText}
-                                data-lightbox-poster={item.kind === "file" ? (item.poster || "") : ""}
-                                style={galleryStyle}
-                              >
-                                <div class="retro-card-media">
-                                  <div class="thumb-carousel">
-                                    {item.kind === "image" && (
-                                      <img
-                                        src={item.src}
-                                        alt={titleText || `Image ${index + 1}`}
-                                        class="thumb-carousel-media thumb-carousel-img active"
-                                        decoding="async"
-                                      />
-                                    )}
-                                    {item.kind === "embed" && (
-                                      <iframe
-                                        src={item.src}
-                                        title={item.title || `Embed ${index + 1}`}
-                                        class="thumb-carousel-media thumb-carousel-frame active"
-                                        loading="lazy"
-                                        allowfullscreen
-                                      />
-                                    )}
-                                    {item.kind === "file" && (
-                                      <video
-                                        src={item.src}
-                                        poster={item.poster}
-                                        class="thumb-carousel-media thumb-carousel-video active"
-                                        controls
-                                        playsinline
-                                        preload="metadata"
-                                      />
-                                    )}
-                                  </div>
-                                  <div class="thumb-overlay" />
-                                </div>
-                                {hasTitleText && (
-                                  <div class="retro-card-bar retro-card-info-bar pattern-plate pattern-plate--small">
-                                    <span class="retro-card-caption">{titleText}</span>
-                                  </div>
-                                )}
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* THE SAME OVERLAY A POST'S GALLERY OPENS. Placed outside the gallery container so that position: fixed is never clipped by an ancestor's overflow, transform, or stacking context. One panel per page, holding only this project's media: the list is read from the thumbnails at the moment a thumb is clicked, so it can never show another gallery's picture. The stage is filled in by the script — an image, a <video> or an embed — because this gallery contains all three. */}
-                <div class="gallery-panels-container">
-                  <div
-                    class="blog-gallery-lightbox"
-                    aria-hidden="true"
-                    data-gallery-lightbox
-                    style={galleryStyle}
-                  >
-                    <div class="blog-gallery-lightbox__backdrop"></div>
-                    <div class="blog-gallery-lightbox__panel" role="dialog" aria-modal="true" aria-label="Media preview" style={galleryStyle}>
-                      <div class="blog-gallery-lightbox__media">
-                        <div class="blog-gallery-lightbox__stage" data-lightbox-stage />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              ))}
-              </div>
-            )
-          }
+<MyLayout title={`${project.data.title} | Portfolio`} theme={themeName} preloadImages={preloadImages}>
+  <section class="article-page project-detail" style={`--project-backdrop: url('${backgroundImage}')`}>
+    <div class="page-shell">
+      <a class="article-back" href={`${baseUrl}portfolio/`}>← All projects</a>
+      <header class="article-header">
+        <p class="article-header__meta">{project.data.tag}</p>
+        <h1>{project.data.title}</h1>
+        <p class="article-header__summary">{project.data.description}</p>
+        <div class="project-roles" aria-label="Project roles">
+          {(project.data.roles ?? []).map((role) => <span>{roleLabels[role as ProjectRole] ?? role}</span>)}
         </div>
-      </section>
+      </header>
+
+      <div class="project-layout">
+        <div class="project-main">
+          {projectLinks.length > 0 && (
+            <nav class="project-links" aria-label="Project links">
+              {projectLinks.map((link) => (
+                <a href={link.href} target="_blank" rel="noreferrer">{link.text} ↗</a>
+              ))}
+            </nav>
+          )}
+          <article class="article-content" id="project-content">
+            <div set:html={bodyHtml} />
+          </article>
+        </div>
+
+        {mediaGroups.length > 0 && (
+          <aside class="project-media" aria-label="Project media">
+            <p class="page-kicker">Screenshots & video</p>
+            {mediaGroups.map((items) => <MediaGallery items={items} label={project.data.title} />)}
+          </aside>
+        )}
+      </div>
     </div>
-  </div>
+  </section>
 </MyLayout>
-
-<script>
-  // A bundled (not is:inline) script, so Astro resolves and ships these
-     // imports. Inline scripts are copied verbatim, and their relative imports
-     // 404'd in the browser, which stopped every gallery from opening.
-  import { initGalleryEqualHeight } from "../../scripts/galleryEqualHeight.js";
-  import { initCardCarousels } from "../../scripts/cardCarousel.js";
-  import { buildLightboxControls } from "../../scripts/galleryLightboxControls.js";
-  {
-    const initMarkdownGalleries = () => {
-      const galleries = document.querySelectorAll(".project-gallery[data-gallery-ready='false']");
-      if (!galleries.length) return;
-
-      galleries.forEach((gallery) => {
-        gallery.dataset.galleryReady = "true";
-
-        const thumbs = [...gallery.querySelectorAll(".retro-card[data-lightbox-index]")];
-        // The lightbox sits outside the gallery container so that position: fixed
-           // is never clipped. Find it among the gallery's parent's siblings.
-        const lightbox = (gallery.closest(".project-gallery-group") || gallery).querySelector("[data-gallery-lightbox]");
-        if (!lightbox || !thumbs.length) return;
-
-        const stage = lightbox.querySelector("[data-lightbox-stage]");
-
-        let items = [];
-        let currentIndex = 0;
-        // Assigned once the lightbox markup is found below; `updateLightbox`
-           // uses it to keep the numbered counter on the media currently shown.
-        let lightboxControls = null;
-
-        // Build a media list from the thumbnails in this gallery. Each thumb
-           // carries data-lightbox-kind ("image", "file", or "embed") so the
-           // lightbox stage can render the correct element type.
-        const itemsFor = (thumb) => {
-          const owner = thumb?.closest(".project-gallery") || gallery;
-
-          return [...owner.querySelectorAll(".retro-card[data-lightbox-index]")].map((node) => ({
-            kind: node.dataset.lightboxKind || "image",
-            src: node.dataset.lightboxSrc,
-            poster: node.dataset.lightboxPoster || "",
-            alt: node.dataset.lightboxAlt || node.getAttribute("aria-label") || "Media preview",
-          }));
-        };
-
-        // Render one media item into the lightbox stage. Mirrors the blog
-           // gallery's render() so videos and embeds work identically.
-        const render = (index) => {
-          const item = items[index];
-          if (!item || !stage) return;
-
-          let node;
-
-          if (item.kind === "embed") {
-            node = document.createElement("iframe");
-            node.src = item.src;
-            node.title = item.alt || "Media";
-            node.referrerPolicy = "strict-origin-when-cross-origin";
-            node.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            node.setAttribute("allowfullscreen", "");
-          } else if (item.kind === "file") {
-            node = document.createElement("video");
-            node.src = item.src;
-            if (item.poster) node.poster = item.poster;
-            node.controls = true;
-            node.playsInline = true;
-            node.preload = "metadata";
-          } else {
-            node = document.createElement("img");
-            node.src = item.src;
-            node.alt = item.alt;
-            node.loading = "eager";
-            node.decoding = "async";
-          }
-
-          node.className = "blog-gallery-lightbox__image";
-          stage.replaceChildren(node);
-        };
-
-        const updateLightbox = (index) => {
-          if (!items.length) return;
-
-          const normalizedIndex = ((index % items.length) + items.length) % items.length;
-          currentIndex = normalizedIndex;
-          render(currentIndex);
-          lightboxControls?.setIndex(currentIndex);
-        };
-
-        // One panel on screen at a time: a gallery opened while another panel is
-           // still up would otherwise show through behind it.
-        const closeOtherLightboxes = () => {
-          document.querySelectorAll(".blog-gallery-lightbox.is-open").forEach((other) => {
-            if (other === lightbox) return;
-            other.classList.remove("is-open");
-            other.setAttribute("aria-hidden", "true");
-          });
-        };
-
-        const openLightbox = (index, thumb) => {
-          items = itemsFor(thumb);
-          closeOtherLightboxes();
-          // Opened from <body> so no transformed or clipping ancestor (the
-             // gallery strip, a plate, a reveal animation) can trap the
-             // fixed-position overlay inside the page.
-          if (lightbox.parentElement !== document.body) document.body.appendChild(lightbox);
-          lightbox.classList.add("is-open");
-          lightbox.setAttribute("aria-hidden", "false");
-          document.body.classList.add("lightbox-open");
-          updateLightbox(index);
-        };
-
-        const closeLightbox = () => {
-          lightbox.classList.remove("is-open");
-          lightbox.setAttribute("aria-hidden", "true");
-
-          // Unmount the stage to stop any playing video or embed.
-          stage?.replaceChildren();
-
-          if (!document.querySelector(".blog-gallery-lightbox.is-open")) {
-            document.body.classList.remove("lightbox-open");
-          }
-        };
-
-        // The enlarged view carries the strip's own navigator: prev / next
-           // through this gallery's media, and a close button — built from the
-           // same themed plate the carousel arrows use (see
-           // scripts/galleryLightboxControls.js).
-        lightboxControls = buildLightboxControls(lightbox, {
-          count: itemsFor(thumbs[0]).length,
-          onSelect: (index) => openLightbox(index),
-          onPrev: () => openLightbox(currentIndex - 1),
-          onNext: () => openLightbox(currentIndex + 1),
-          onClose: closeLightbox,
-        });
-
-        // The thumbnail's own index inside its strip is what opens it, so the
-           // number of galleries above it on the page cannot shift the picture.
-        thumbs.forEach((thumb) => {
-          thumb.addEventListener("click", (event) => {
-            event.preventDefault();
-            openLightbox(Number(thumb.dataset.lightboxIndex) || 0, thumb);
-          });
-        });
-
-        // Any click on the overlay — the media or the dimmed surround — closes
-           // it; the navigator buttons above stop their own clicks first.
-        lightbox.addEventListener("click", () => closeLightbox());
-
-        document.addEventListener("keydown", (event) => {
-          if (!lightbox.classList.contains("is-open")) return;
-
-          if (event.key === "Escape") closeLightbox();
-          if (event.key === "ArrowRight") openLightbox(currentIndex + 1);
-          if (event.key === "ArrowLeft") openLightbox(currentIndex - 1);
-        });
-      });
-    };
-
-    document.addEventListener("astro:page-load", () => {
-      initMarkdownGalleries();
-      initCardCarousels();
-      initGalleryEqualHeight();
-    });
-    document.addEventListener("DOMContentLoaded", () => {
-      initMarkdownGalleries();
-      initCardCarousels();
-      initGalleryEqualHeight();
-    });
-    initMarkdownGalleries();
-    initCardCarousels();
-    initGalleryEqualHeight();
-  }
-</script>
-

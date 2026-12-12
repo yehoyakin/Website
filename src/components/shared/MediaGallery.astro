@@ -1,0 +1,44 @@
+---
+interface MediaItem {
+  kind: "image" | "video" | "embed" | "file";
+  src: string;
+  alt?: string;
+  title?: string;
+  poster?: string;
+}
+interface Props {
+  items: MediaItem[];
+  label?: string;
+}
+const { items = [], label = "Gallery" } = Astro.props as Props;
+---
+<section class="media-gallery" data-media-gallery aria-label={`${label} gallery`}>
+  <div class="media-gallery__track">
+    {items.map((item, index) => {
+      const caption = item.alt || item.title || `Media ${index + 1}`;
+      const preview = item.kind === "image"
+        ? <img class="media-gallery__preview" src={item.src} alt={caption} loading="lazy" />
+        : item.kind === "video" || item.kind === "file"
+          ? <video class="media-gallery__preview" src={item.src} poster={item.poster} preload="metadata" muted playsinline />
+          : <div class="media-gallery__embed-preview">Video preview <span aria-hidden="true">↗</span></div>;
+      return (
+        <figure class="media-gallery__item">
+          <button
+            class="media-gallery__trigger"
+            type="button"
+            data-media-trigger
+            data-media-kind={item.kind === "file" ? "video" : item.kind}
+            data-media-src={item.src}
+            data-media-poster={item.poster || ""}
+            data-media-caption={caption}
+            aria-label={`Open media: ${caption}`}
+          >
+            {preview}
+            <span class="media-gallery__open" aria-hidden="true">↗</span>
+          </button>
+          <figcaption class="media-gallery__caption">{caption}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+</section>
