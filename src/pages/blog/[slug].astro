@@ -463,7 +463,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
        // marker 2 -> document Y
        // =====================================================
     const getMarkerTops = () => {
-      const markers = document.querySelectorAll(".bg-marker");
+      const markers = document.querySelectorAll("[data-bg-index]");
       if (!markers.length) {
         return [];
       }
