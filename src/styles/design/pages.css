@@ -44,5 +44,14 @@
   .latest-article__image { min-height: 180px; }
 }
 
-.page-not-found { min-height: 60vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
-.page-not-found .action-link { margin-top: 28px; }
+.page-not-found {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.page-not-found .action-link {
+  margin-top: 28px;
+}
