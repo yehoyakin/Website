@@ -71,18 +71,23 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-function renderInlineParts(parts: InlinePart[]): string {
+function renderInlineParts(parts: InlinePart[], colorListSeparators = false): string {
   return parts.map((part) => {
-    if (part.kind === "text") return escapeHtml(part.value);
+    if (part.kind === "text") {
+      const escaped = escapeHtml(part.value);
+      return colorListSeparators
+        ? escaped.replace(/\|/g, '<span class="themed-list-separator">|</span>')
+        : escaped;
+    }
     if (part.kind === "code") return `<code>${escapeHtml(part.value)}</code>`;
 
     const tag = part.kind === "strong" ? "strong" : "em";
-    return `<${tag}>${renderInlineParts(part.children ?? [])}</${tag}>`;
+    return `<${tag}>${renderInlineParts(part.children ?? [], colorListSeparators)}</${tag}>`;
   }).join("");
 }
 
-function renderInlineHtml(value: string): string {
-  return renderInlineParts(renderInline(value));
+function renderInlineHtml(value: string, colorListSeparators = false): string {
+  return renderInlineParts(renderInline(value), colorListSeparators);
 }
 ---
 <article class="article-content themed-panel" id="blog-content">
@@ -109,7 +114,7 @@ function renderInlineHtml(value: string): string {
       return (
         <List class="article-list">
           {block.items.map((item) => (
-            <li set:html={renderInlineHtml(item)} />
+            <li set:html={renderInlineHtml(item, true)} />
           ))}
         </List>
       );

@@ -78,7 +78,7 @@ function initializeArticleEffects() {
     endObserver = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       endNote.classList.add("visible");
-      hideTimer = window.setTimeout(() => endNote.classList.remove("visible"), 2500);
+      hideTimer = window.setTimeout(() => endNote.classList.remove("visible"), 5000);
       endObserver.disconnect();
     }, { threshold: 0.5 });
     endObserver.observe(endMarker);

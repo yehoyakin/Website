@@ -9,6 +9,7 @@ const previews = projects.map((p)=>asset(p.data.cardBackground));
 const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft)); --theme-pattern: url('${patternForTheme(name)}');`;
 ---
 <MyLayout title="Portfolio | Joaquin Herrera" description="Selected game development projects, gameplay systems, tools, and experiments." preloadImages={previews}>
+  <a class="article-back" href={base} aria-label="Return to home">← Home</a>
   <section class="page-shell listing-page">
     <header class="page-heading">
       <p class="page-kicker">My projects</p>

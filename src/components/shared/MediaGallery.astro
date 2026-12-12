@@ -1,4 +1,6 @@
 ---
+import { videoThumbnailUrl } from "../../utils/video";
+
 interface MediaItem {
   kind: "image" | "video" | "embed" | "file";
   src: string;
@@ -11,17 +13,59 @@ interface Props {
   label?: string;
 }
 const { items = [], label = "Gallery" } = Astro.props as Props;
-const youtubeId = (src: string) => src.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i)?.[1];
+
+interface InlinePart {
+  kind: "text" | "strong" | "em" | "code";
+  value: string;
+  children?: InlinePart[];
+}
+
+function renderInline(value: string): InlinePart[] {
+  const pattern = /(\*\*.+?\*\*|__.+?__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
+  const parts: InlinePart[] = [];
+  let cursor = 0;
+
+  for (const match of value.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > cursor) parts.push({ kind: "text", value: value.slice(cursor, start) });
+    const token = match[0];
+    if (token.startsWith("`")) {
+      parts.push({ kind: "code", value: token.slice(1, -1) });
+    } else {
+      const strong = token.startsWith("**") || token.startsWith("__");
+      const marker = strong ? token.slice(0, 2) : token[0];
+      const inner = token.slice(marker.length, -marker.length);
+      parts.push({ kind: strong ? "strong" : "em", value: inner, children: renderInline(inner) });
+    }
+    cursor = start + token.length;
+  }
+  if (cursor < value.length) parts.push({ kind: "text", value: value.slice(cursor) });
+  return parts;
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function renderInlineHtml(value: string): string {
+  return renderInline(value).map((part) => {
+    if (part.kind === "text") return escapeHtml(part.value);
+    if (part.kind === "code") return `<code>${escapeHtml(part.value)}</code>`;
+    const tag = part.kind === "strong" ? "strong" : "em";
+    return `<${tag}>${renderInlineHtml(part.value)}</${tag}>`;
+  }).join("");
+}
 ---
 <section class="media-gallery" data-media-gallery aria-label={`${label} gallery`}>
   <div class="media-gallery__track">
     {items.map((item, index) => {
       const caption = item.alt || item.title || "";
-      const thumbnail = item.poster || (youtubeId(item.src) ? `https://img.youtube.com/vi/${youtubeId(item.src)}/hqdefault.jpg` : undefined);
+      const thumbnail = item.poster || videoThumbnailUrl(item.src);
+      const isVideo = item.kind !== "image";
       const preview = item.kind === "image"
         ? <img class="media-gallery__preview" src={item.src} alt={caption} loading="lazy" />
         : item.kind === "video" || item.kind === "file"
-          ? <video class="media-gallery__preview" src={item.src} poster={thumbnail} preload="metadata" muted playsinline />
+          ? <video class="media-gallery__preview" src={item.src} poster={thumbnail} preload="auto" muted playsinline />
           : thumbnail
             ? <img class="media-gallery__preview" src={thumbnail} alt={caption} loading="lazy" />
             : <div class="media-gallery__embed-preview">Video preview &#8599;</div>;
@@ -35,12 +79,13 @@ const youtubeId = (src: string) => src.match(/(?:youtube\.com\/(?:watch\?(?:[^#]
             data-media-src={item.src}
             data-media-poster={item.poster || ""}
             data-media-caption={caption}
-            aria-label={caption ? `Open media: ${caption}` : "Open media item"}
+            aria-label={caption ? `${isVideo ? "Play video" : "Open image"}: ${caption}` : isVideo ? "Play video" : "Open image"}
           >
             {preview}
+            {isVideo && <span class="media-gallery__play" aria-hidden="true"><span /></span>}
             <span class="media-gallery__open" aria-hidden="true">↗</span>
           </button>
-          {caption && <figcaption class="media-gallery__caption">{caption}</figcaption>}
+          {caption && <figcaption class="media-gallery__caption" set:html={renderInlineHtml(caption)} />}
         </figure>
       );
     })}

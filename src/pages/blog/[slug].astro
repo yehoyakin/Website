@@ -14,7 +14,7 @@ import { getCollection } from "astro:content";
 import { asset, isRemoteUrl } from "../../utils/asset";
 import { patternForTheme } from "../../config/patterns";
 import { iconPath } from "../../config/icons";
-import { videoEmbedUrl } from "../../utils/video";
+import { videoEmbedUrl, videoThumbnailUrl } from "../../utils/video";
 import { GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
 
 
@@ -365,6 +365,11 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
 const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
   Boolean,
 );
+const galleryImagesToPreload = [
+  ...scenes.map((scene) => scene.image),
+  ...videos.map((video) => video.poster || videoThumbnailUrl(video.src)),
+].filter((src): src is string => Boolean(src));
+imagesToPreload.push(...galleryImagesToPreload);
 ---
 <MyLayout title={`${post.data.title} | Writing`} description={post.data.description} theme={post.data.theme} page="blog" preloadImages={imagesToPreload}>
   <section class="article-page" id="blog-article-section" style={`--theme-pattern: url('${patternForTheme(post.data.theme)}')`}>

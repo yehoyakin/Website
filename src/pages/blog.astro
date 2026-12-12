@@ -9,6 +9,7 @@ const covers = posts.map((p)=>p.data.cardBackground ? asset(p.data.cardBackgroun
 const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft)); --theme-pattern: url('${patternForTheme(name)}');`;
 ---
 <MyLayout title="Writing | Joaquin Herrera" description="Notes and essays on game development, art, and the games that stay with us." preloadImages={covers}>
+  <a class="article-back" href={base} aria-label="Return to home">← Home</a>
   <section class="page-shell listing-page">
     <header class="page-heading">
       <p class="page-kicker">My thoughts</p>

@@ -182,6 +182,28 @@ scenes:
   - image: "images/blog/GamesThatCaughtMyEyeIn2026/vaproxyChained.webp"
   - image: "images/blog/GamesThatCaughtMyEyeIn2026/vaproxyAura.webp"
 
+videos:
+  - src: "https://www.youtube.com/watch?v=3mRg9SpdO6E"
+    title: ".45 PARABELLUM BLOODHOUND - Official Release Window Trailer"
+  - src: "https://www.youtube.com/watch?v=Z6q1hGP899I"
+    title: "The Big Catch - Announcement Trailer"
+  - src: "https://www.youtube.com/watch?v=LFSxH1uvdDs"
+    title: "Sword Hero - Kickstarter Launch Trailer"
+  - src: "https://www.youtube.com/watch?v=6Md08eSKHSw"
+    title: "ROGUE FLIGHT - Official Announcement Trailer"
+  - src: "https://www.youtube.com/watch?v=4s7e1-V5SYY"
+    title: "Grindset T.V. Announcement Trailer"
+  - src: "https://www.youtube.com/watch?v=K7g8F8_pkSI"
+    title: "Carcass Clad Announcement Trailer"
+  - src: "https://www.youtube.com/watch?v=NU3Dqa_XBUw"
+    title: "Deep Dish Dungeon - Launch Trailer"
+  - src: "https://www.youtube.com/watch?v=fFi0yvv0oEA"
+    title: "Airframe: Ultra - Release Date Announcement Trailer"
+  - src: "https://www.youtube.com/watch?v=0LKC8bgJRqg"
+    title: "G String - Extended Gameplay Trailer"
+  - src: "https://www.youtube.com/watch?v=DvyaiZgLE1U"
+    title: "V.A Proxy gameplay trailer"
+
 ---
 
 I constantly find myself having a harder time enjoying most popular video games, and not for lack of trying. *Vampire Survivors, Clair Obscure 33, Balatro, Peak, I tried, but they are just not for me at all*, same with most AAA productions. Thankfully, diversity is a strength in the video game industry, so here are games that have caught my attention and why…
@@ -210,7 +232,8 @@ Hopefully this **active time action JRPG** comes out next year!
 [gallery
 {image[0], "Great use of colors and composition, background - foreground. The character shares reflective color while not taking all the attention from the image."},
 {image[1], "Tactical combat. A sphere is activated around the player to target enemies and make use of actions."},
-{image[2], "Once again great use of colors and blocking."}]
+{image[2], "Once again great use of colors and blocking."},
+{video[0], "Official trailer"}]
 
 # The Big Catch
 
@@ -223,7 +246,8 @@ it’s been a while since I played a **3D exploration platformer / collectathon*
 [gallery
 {image[3], "Lens flare with PSX graphics; it's a feast for the eyes. Great texture work and vertex painting for shading."},
 {image[4], "Beautiful sunsets and a far away structures in the distance to set the mood. Our skinny character really pops."},
-{image[5], "Kind of character design me loves, strong use of colors, unique silhouette, lots of presence and therefore charm."}]
+{image[5], "Kind of character design me loves, strong use of colors, unique silhouette, lots of presence and therefore charm."},
+{video[1], "Official trailer"}]
 
 # Sword Hero
 
@@ -255,7 +279,8 @@ This will surely be a monumental love letter to **old-school role-playing games*
 {image[30], "Fishing mini-game."},
 {image[31], "Limb-damage system ala **Metal Gear Solid 3: Snake Eater**."},
 {image[32], "Crazy merchants rocking out some cool outfits."},
-{image[33], "Inventory with quickslots and tabs (as every rpg should have, tabs!!!)."}]
+{image[33], "Inventory with quickslots and tabs (as every rpg should have, tabs!!!)."},
+{video[2], "Official trailer"}]
 
 # ROGUE FLIGHT
 
@@ -268,7 +293,8 @@ Just look at the trailer or screenshots from the game, it gets straight to the p
 [gallery
 {image[9], "Chaos on a flying shooter as it should be."},
 {image[10], "The colors… so good…"},
-{image[11], "This kind of scenery is what was in my mind on that asteroid level in StarFox 64."}]
+{image[11], "This kind of scenery is what was in my mind on that asteroid level in StarFox 64."},
+{video[3], "Official trailer"}]
 
 # Grindset T.V.
 
@@ -279,7 +305,8 @@ While I haven’t tried LSD yet, this game might be a close or similar experienc
 [gallery
 {image[12], "Low-poly allows for better and clearer game design when it comes to directing paths."},
 {image[13], "Creepy imagery, yes please."},
-{image[14], "More creepiness."}]
+{image[14], "More creepiness."},
+{video[4], "Announcement trailer"}]
 
 # Carcass Clad
 
@@ -294,7 +321,8 @@ A unique experience that I need injected directly into my front cortex a.s.a.p.
 [gallery
 {image[15], "The oppressiveness and tightness of the tank's inside is transmitted just by screenshot, must be very stressful while playing... stress, that's what I like."},
 {image[16], "War torn city ruins, grey skies, depression, right up my alley."},
-{image[17], "Just a cool shot from the Steam page!"}]
+{image[17], "Just a cool shot from the Steam page!"},
+{video[5], "Official trailer"}]
 
 # Deep Dish Dungeon
 
@@ -305,7 +333,8 @@ As I mentioned previously, *I don’t like most popular games(uhhh I'm so differ
 [gallery
 {image[18], "Firepits to cook and have warmth."},
 {image[19], "Spooky skeletons are a must in a dungeon."},
-{image[20], "Light sources have always been a reliable beacon to guide players."}]
+{image[20], "Light sources have always been a reliable beacon to guide players."},
+{video[6], "Official launch trailer"}]
 
 # Airframe Ultra
 
@@ -320,7 +349,8 @@ It’s a **retro racing game**, with no story (sadly), but gameplay looks great,
 [gallery
 {image[21], "Akira’s red motorcycle on top and at the bottom a cool teal bike."},
 {image[22], "Customization is always appreciated in multiplayer games."},
-{image[23], "Towering buildings, industry factories and pollution on a sunset backdrop, fits the game's aesthetic perfectly. Also lets give some appreciation to that charming old-school user interface."}]
+{image[23], "Towering buildings, industry factories and pollution on a sunset backdrop, fits the game's aesthetic perfectly. Also lets give some appreciation to that charming old-school user interface."},
+{video[7], "Official trailer"}]
 
 # G String
 
@@ -333,7 +363,8 @@ By the time this blog is being written, the game has come out, to some recent mi
 [gallery
 {image[24], "Overcast sky, a blooming sun, evil robots, red lights of evilness, and a desolate city, this screenshot channels the tone of the story to a tee."},
 {image[25], "Cool narrative sequences, looks like a dream sequence which is a storytelling device I love and wish more games used."},
-{image[26], "Once again a massive sci-fi city, pollution, and neon nights. It's so pretty!"}]
+{image[26], "Once again a massive sci-fi city, pollution, and neon nights. It's so pretty!"},
+{video[8], "Developer trailer"}]
 
 # V.A Proxy
 
@@ -361,7 +392,8 @@ It’s been quite some time in development, but good things take time.
 {image[34], "Even robots need faith."},
 {image[35], "Seems there'll be a cinematic dialogue system."},
 {image[36], "Chained giants with cities built around them, or was the city there first?."},
-{image[37], "The protagonist aura farming."}]
+{image[37], "The protagonist aura farming."},
+{video[9], "Gameplay trailer"}]
 
 ## And so…
 

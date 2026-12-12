@@ -10,15 +10,29 @@
 }
 
 .article-back {
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  z-index: 120;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
   display: inline-flex;
-  margin-bottom: 26px;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 10px;
   color: var(--blue);
+  background: var(--page);
+  border: 1px solid var(--line);
   text-decoration: none;
   font: 800 10px var(--font-display);
   letter-spacing: .12em;
   text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+}
+
+.article-back:hover,
+.article-back:focus-visible {
+  color: var(--ink);
+  border-color: var(--blue);
 }
 
 .article-header {
@@ -150,6 +164,17 @@
 .article-list li {
   margin: .5em 0;
   padding-left: 6px;
+}
+
+.article-content li::marker,
+.project-contributions-panel li::marker {
+  color: var(--project-tag-color, var(--accent));
+  font-weight: 900;
+}
+
+.themed-list-separator {
+  color: var(--project-tag-color, var(--accent));
+  font-weight: 900;
 }
 
 .article-content .project-contribution {
@@ -475,20 +500,26 @@
 .article-end-note {
   position: fixed;
   z-index: 50;
-  right: 20px;
-  bottom: 20px;
-  padding: 14px 18px;
+  top: 50%;
+  left: 50%;
+  max-width: min(90vw, 560px);
+  padding: 18px 24px;
   color: var(--page);
   background: var(--ink);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 800;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .95), 0 2px 3px rgba(0, 0, 0, .8);
   opacity: 0;
-  transform: translateY(10px);
+  transform: translate(-50%, calc(-50% + 10px));
   pointer-events: none;
   transition: opacity .25s ease, transform .25s ease;
 }
 
 .article-end-note.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, -50%);
 }
 
 @media (max-width: 850px) {
