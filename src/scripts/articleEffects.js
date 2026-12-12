@@ -21,6 +21,7 @@ function initializeArticleEffects() {
   let markerPositions = [];
   let frame = 0;
   let endObserver;
+  let hideTimer;
 
   function measure() {
     markerPositions = markers
@@ -74,7 +75,6 @@ function initializeArticleEffects() {
   document.fonts?.ready.then(scheduleMeasure).catch(() => {});
 
   if (endMarker && endNote) {
-    let hideTimer;
     endObserver = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       endNote.classList.add("visible");
