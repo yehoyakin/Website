@@ -1,3 +1,5 @@
+/* One entry point. Keep the imports in dependency order:
+   tokens -> reset -> layout -> reusable UI -> page compositions -> long-form media. */
 @import "./design/tokens.css";
 @import "./design/base.css";
 @import "./design/layout.css";
