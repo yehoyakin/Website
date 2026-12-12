@@ -314,6 +314,11 @@
   background: color-mix(in srgb, var(--page) 78%, transparent);
 }
 
+.article-background-marker {
+  display: block;
+  height: 0;
+}
+
 .article-end-sentinel {
   height: 1px;
 }
