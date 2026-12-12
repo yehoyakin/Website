@@ -1,5 +1,22 @@
 
 /* Original content theme palette, sampled from the pixel icon colour set. */
+
+:root {
+  --theme-lighting-top-alpha: 55%;
+  --theme-lighting-second-alpha: 50%;
+  --theme-lighting-main-alpha: 45%;
+  --theme-lighting-lower-alpha: 50%;
+  --theme-lighting-bottom-alpha: 60%;
+}
+
+:root[data-mode="night"] {
+  --theme-lighting-top-alpha: 40%;
+  --theme-lighting-second-alpha: 36%;
+  --theme-lighting-main-alpha: 32%;
+  --theme-lighting-lower-alpha: 36%;
+  --theme-lighting-bottom-alpha: 45%;
+}
+
 :root {
   --theme-orange: #ff9c00;
   --theme-orange-dark: #eb6a00;
@@ -36,12 +53,12 @@
   --line: color-mix(in srgb, var(--project-tag-color) 38%, transparent);
   --page-lighting: linear-gradient(
     180deg,
-    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 30%, white) 55%, transparent) 0%,
-    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 65%, white) 50%, transparent) 5%,
-    color-mix(in srgb, var(--project-tag-color) 45%, transparent) 30%,
-    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 45%, var(--project-tag-color-dark) 55%) 50%, transparent) 70%,
-    color-mix(in srgb, var(--project-tag-color-dark) 60%, transparent) 90%,
-    color-mix(in srgb, var(--project-tag-color-dark) 60%, transparent) 100%
+    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 30%, white) var(--theme-lighting-top-alpha), transparent) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 65%, white) var(--theme-lighting-second-alpha), transparent) 5%,
+    color-mix(in srgb, var(--project-tag-color) var(--theme-lighting-main-alpha), transparent) 30%,
+    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 45%, var(--project-tag-color-dark) 55%) var(--theme-lighting-lower-alpha), transparent) 70%,
+    color-mix(in srgb, var(--project-tag-color-dark) var(--theme-lighting-bottom-alpha), transparent) 90%,
+    color-mix(in srgb, var(--project-tag-color-dark) var(--theme-lighting-bottom-alpha), transparent) 100%
   );
 }
 
