@@ -16,6 +16,7 @@ const latestPost = (await getCollection("blog"))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())[0];
 
 const portrait = asset("images/frontPage/mypixelart.webp");
+const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft));`;
 
 const credits = [
   { label: "Pixel art by Kirokaze", href: "https://www.deviantart.com/kirokaze/gallery" },
@@ -90,7 +91,7 @@ const credits = [
 
     <div class="project-grid">
       {projects.map((project, index) => (
-        <a class="project-card" href={`${base}portfolio/${project.id}/`}>
+        <a class="project-card" data-theme={`--theme-${project.data.theme}`} style={themeStyle(project.data.theme)} href={`${base}portfolio/${project.id}/`}>
           <div class="project-card__image">
             <img
               src={asset(project.data.cardBackground)}
@@ -118,7 +119,7 @@ const credits = [
         <a class="text-link" href={`${base}blog/`}>Visit the blog ↗</a>
       </div>
 
-      <a class="latest-article" href={`${base}blog/${latestPost.id}/`}>
+      <a class="latest-article" data-theme={`--theme-${latestPost.data.theme}`} style={themeStyle(latestPost.data.theme)} href={`${base}blog/${latestPost.id}/`}>
         <div class="latest-article__image">
           {latestPost.data.cardBackground && (
             <img src={asset(latestPost.data.cardBackground)} alt="" loading="lazy" />

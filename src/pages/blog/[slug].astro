@@ -364,7 +364,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
   Boolean,
 );
 ---
-<MyLayout title={`${post.data.title} | Writing`} description={post.data.description} page="blog" preloadImages={imagesToPreload}>
+<MyLayout title={`${post.data.title} | Writing`} description={post.data.description} theme={post.data.theme} page="blog" preloadImages={imagesToPreload}>
   <section class="article-page" id="blog-article-section">
     <div class="page-shell">
       <a class="article-back" href={`${baseUrl}blog/`}>← All writing</a>

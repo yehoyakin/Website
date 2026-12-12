@@ -2,6 +2,7 @@
 @import "./design/tokens.css";
 @import "./design/base.css";
 @import "./design/backgrounds.css";
+@import "./design/theme-colors.css";
 @import "./design/layout.css";
 @import "./design/components.css";
 @import "./design/pages.css";

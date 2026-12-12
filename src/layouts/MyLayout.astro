@@ -10,6 +10,7 @@ const {
   title = "Joaquin Herrera | Game Developer",
   description = "Game developer focused on gameplay programming, tools, AI, Unreal Engine and Unity.",
   preloadImages = [],
+  theme,
 } = Astro.props;
 
 const preloads = [...new Set(preloadImages.filter(Boolean))];
@@ -25,7 +26,7 @@ const pageKind = pathname.includes("/blog")
 ---
 
 <!doctype html>
-<html lang="en" data-mode="day" data-page={pageKind}>
+<html lang="en" data-mode="day" data-page={pageKind} data-theme={theme ? `--theme-${theme}` : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

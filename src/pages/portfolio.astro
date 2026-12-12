@@ -5,6 +5,7 @@ import { asset } from "../utils/asset";
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const projects = (await getCollection("projects")).sort((a,b)=>a.data.order-b.data.order);
 const previews = projects.map((p)=>asset(p.data.cardBackground));
+const themeStyle = (name: string) => `--project-tag-color: var(--theme-${name}, var(--accent)); --project-tag-color-dark: var(--theme-${name}-dark, var(--accent-soft));`;
 ---
 <MyLayout title="Portfolio | Joaquin Herrera" description="Selected game development projects, gameplay systems, tools, and experiments." preloadImages={previews}>
   <section class="page-shell listing-page">
@@ -15,7 +16,7 @@ const previews = projects.map((p)=>asset(p.data.cardBackground));
     </header>
     <div class="project-grid">
       {projects.map((project,index)=>(
-        <a class="project-card" href={`${base}portfolio/${project.id}/`}>
+        <a class="project-card" data-theme={`--theme-${project.data.theme}`} style={themeStyle(project.data.theme)} href={`${base}portfolio/${project.id}/`}>
           <div class="project-card__image">
             <img src={asset(project.data.cardBackground)} alt={`${project.data.title} artwork`} loading="lazy" />
             <span class="project-card__index">0{index+1}</span><span class="project-card__arrow" aria-hidden="true">↗</span>

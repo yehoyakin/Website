@@ -132,3 +132,130 @@
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+
+
+/* Restore each content entry's own accent instead of borrowing the site-wide
+   blue/gold. The entry theme is supplied by its Markdown frontmatter. */
+.project-card,
+.article-card,
+.latest-article {
+  --page-lighting: linear-gradient(
+    180deg,
+    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 30%, white) 55%, transparent) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 65%, white) 50%, transparent) 5%,
+    color-mix(in srgb, var(--project-tag-color) 45%, transparent) 30%,
+    color-mix(in srgb, color-mix(in srgb, var(--project-tag-color) 45%, var(--project-tag-color-dark) 55%) 50%, transparent) 70%,
+    color-mix(in srgb, var(--project-tag-color-dark) 60%, transparent) 90%,
+    color-mix(in srgb, var(--project-tag-color-dark) 60%, transparent) 100%
+  );
+  border-left: 2px solid color-mix(in srgb, var(--project-tag-color) 76%, transparent);
+}
+
+.project-card__image,
+.article-card__image,
+.latest-article__image {
+  border: 2px solid color-mix(in srgb, var(--project-tag-color) 72%, transparent);
+  background-color: color-mix(in srgb, var(--project-tag-color) 22%, var(--surface-raised));
+  background-image: var(--page-lighting);
+}
+
+.project-card__image img,
+.article-card__image img,
+.latest-article__image img {
+  position: relative;
+  z-index: 1;
+  opacity: .9;
+}
+
+.project-card__image::before,
+.article-card__image::before,
+.latest-article__image::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+  background-image: var(--page-lighting);
+  pointer-events: none;
+}
+
+.project-card__image::after,
+.article-card__image::after {
+  z-index: 3;
+}
+
+.project-card .card-meta,
+.article-card .card-meta,
+.article-card time,
+.latest-article time {
+  color: color-mix(in srgb, white 55%, var(--project-tag-color));
+}
+
+.project-card .card-meta::before,
+.article-card .card-meta::before {
+  background: var(--project-tag-color);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--project-tag-color) 70%, transparent);
+}
+
+.project-card h2,
+.article-card h2,
+.latest-article h3 {
+  color: var(--project-tag-color);
+  text-shadow: 1px 1px 0 color-mix(in srgb, var(--project-tag-color-dark) 70%, black);
+}
+
+.project-card > p:not(.card-meta),
+.article-card > p:not(.card-meta),
+.latest-article__copy p {
+  color: color-mix(in srgb, white 82%, var(--project-tag-color) 18%);
+}
+
+.project-card:hover .project-card__image,
+.article-card:hover .article-card__image {
+  border-color: var(--project-tag-color);
+}
+
+/* The same entry theme follows through the full article / project page. */
+:root[data-theme^="--theme-"] .article-header,
+:root[data-theme^="--theme-"] .article-content,
+:root[data-theme^="--theme-"] .article-sidebar,
+:root[data-theme^="--theme-"] .project-roles span,
+:root[data-theme^="--theme-"] .project-links a {
+  background-image: var(--page-lighting);
+  border-color: color-mix(in srgb, var(--project-tag-color) 48%, transparent);
+}
+
+:root[data-theme^="--theme-"] .article-header {
+  border-top-color: var(--project-tag-color);
+}
+
+:root[data-theme^="--theme-"] .article-header h1,
+:root[data-theme^="--theme-"] .article-header__meta,
+:root[data-theme^="--theme-"] .article-content h2,
+:root[data-theme^="--theme-"] .article-content h3,
+:root[data-theme^="--theme-"] .article-content h4,
+:root[data-theme^="--theme-"] .article-content h5,
+:root[data-theme^="--theme-"] .article-content a,
+:root[data-theme^="--theme-"] .project-roles span,
+:root[data-theme^="--theme-"] .article-back,
+:root[data-theme^="--theme-"] .project-links a {
+  color: var(--project-tag-color);
+}
+
+:root[data-theme^="--theme-"] .article-content blockquote,
+:root[data-theme^="--theme-"] .article-content .project-contribution,
+:root[data-theme^="--theme-"] .article-content .article-list {
+  border-left-color: var(--project-tag-color);
+}
+
+:root[data-theme^="--theme-"] .site-backdrop__gradient {
+  background-image: var(--page-lighting);
+}
+
+:root[data-theme^="--theme-"] .project-detail::before {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--page) 76%, transparent),
+      color-mix(in srgb, var(--page) 94%, transparent)
+    ),
+    var(--project-backdrop);
+}
