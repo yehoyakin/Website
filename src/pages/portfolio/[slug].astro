@@ -1,11 +1,6 @@
 ---
 import MyLayout from "../../layouts/MyLayout.astro";
 import MediaGallery from "../../components/shared/MediaGallery.astro";
-import BackLink from "../../components/shared/BackLink.astro";
-import Masthead from "../../components/shared/Masthead.astro";
-import CompactBody from "../../components/UI/CompactBody.astro";
-import Link from "../../components/shared/Link.astro";
-import PageBackdrop from "../../components/shared/PageBackdrop.astro";
 
 import { getCollection } from "astro:content";
 import { asset } from "../../utils/asset";
@@ -14,16 +9,12 @@ import { GALLERY_BLOCK_RE, GALLERY_OPEN_RE, readGalleryBlock } from "../../utils
 import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";
 import { patternForTheme } from "../../config/patterns";
 import { iconColorForTheme } from "../../config/icons";
-import "../../styles/portfolio/galleryThumbnailSlide.css";
-import "../../styles/portfolio/galleryPanelShell.css";
 // The whole carousel sheet, not just its layout: this page's galleries opt in to
    // the built navigator (arrows + numbered index), and that artwork is
    // carouselArrows.css / carouselDots.css — both pulled in by carousel.css.
-import "../../styles/carousel/carousel.css";
 // The page's own layout sheet: the styling that used to sit in a scoped
    // style block at the foot of this file, moved out so no styling lives
    // in the .astro files.
-import "../../styles/portfolio/projectPage.css";
 
 type ProjectRole =
   | "lead_programmer"

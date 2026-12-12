@@ -3,17 +3,11 @@ import MyLayout from "../../layouts/MyLayout.astro";
 import BlogBackgrounds from "../../components/Blog/BlogBackgrounds.astro";
 import BlogContent from "../../components/Blog/BlogContent.astro";
 
-import BackLink from "../../components/shared/BackLink.astro";
 
-import BlogBackgrounds from "../../components/Blog/BlogBackgrounds.astro";
 
-import Masthead from "../../components/shared/Masthead.astro";
 
-import BlogContent from "../../components/Blog/BlogContent.astro";
 
-import BlogSidebar from "../../components/Blog/BlogSidebar.astro";
 
-import RailPanel from "../../components/shared/RailPanel.astro";
 
 import { getCollection } from "astro:content";
 
@@ -625,7 +619,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
         // Blur travels as a custom property, not as an inline `filter`: the
            // block dissolve in base/layout.css animates `filter`, and the
            // animation's final keyframe would otherwise erase an inline value.
-        backgroundElement.style.setProperty("--bg-blur", `${bgBlur * 24}px`);
+        backgroundElement.style.setProperty("--layer-blur", `${bgBlur * 24}px`);
         backgroundElement.style.transform = `translate3d(0, ${offsetForLayer(index)}px, 0)`;
         const isActive = index === activeIndex;
         backgroundElement.style.opacity = isActive ? String(bgOpacity) : "0";
