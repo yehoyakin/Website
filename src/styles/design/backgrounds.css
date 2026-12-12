@@ -1,0 +1,71 @@
+/* Original page lighting, reworked for the new semantic page structure. */
+:root {
+  --page-lighting:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .32) 0%,
+      rgba(255, 255, 255, .12) 18%,
+      rgba(10, 18, 28, .12) 54%,
+      rgba(5, 10, 18, .64) 100%
+    );
+}
+
+:root[data-mode="day"] {
+  --page-lighting:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, .42) 0%,
+      rgba(255, 255, 255, .18) 22%,
+      rgba(34, 55, 75, .08) 55%,
+      rgba(20, 37, 54, .56) 100%
+    );
+}
+
+:root[data-mode="night"] {
+  --page-lighting:
+    linear-gradient(
+      180deg,
+      rgba(6, 12, 22, .08) 0%,
+      rgba(6, 12, 22, .22) 25%,
+      rgba(5, 9, 16, .5) 72%,
+      rgba(3, 6, 12, .82) 100%
+    );
+}
+
+/* Texture layers drift slowly while the page itself scrolls normally. */
+.pattern-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.pattern-surface::before {
+  position: absolute;
+  z-index: -1;
+  inset: -256px;
+  content: "";
+  background-image: var(--surface-pattern);
+  background-repeat: repeat;
+  background-size: 256px;
+  mix-blend-mode: screen;
+  opacity: .12;
+  animation: surface-pattern-drift 256s linear infinite;
+  pointer-events: none;
+}
+
+:root[data-mode="day"] .pattern-surface::before {
+  mix-blend-mode: multiply;
+  opacity: .09;
+}
+
+@keyframes surface-pattern-drift {
+  from { background-position: 0 0; }
+  to { background-position: -256px 256px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-backdrop__texture,
+  .pattern-surface::before {
+    animation: none;
+  }
+}

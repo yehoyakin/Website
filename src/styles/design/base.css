@@ -2,26 +2,38 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  font-family: "Bold Pixels" !important;
 }
 
 html {
+  min-width: 320px;
   scroll-behavior: smooth;
   background: var(--page);
+  font-family: "Bold Pixels";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
 }
 
 body {
   min-width: 320px;
+  min-height: 100vh;
   margin: 0;
+  overflow-x: hidden;
   color: var(--ink);
-  background: var(--page);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
+  background: transparent;
+  font-family: "Bold Pixels";
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: .015em;
 }
 
-body,
 button,
-a {
-  -webkit-tap-highlight-color: transparent;
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
 }
 
 img,
@@ -38,12 +50,8 @@ a {
   color: inherit;
 }
 
-button {
-  font: inherit;
-}
-
 ::selection {
-  color: #171a20;
+  color: #141922;
   background: var(--accent);
 }
 
@@ -59,7 +67,7 @@ button {
   left: 12px;
   padding: 12px 16px;
   color: var(--page);
-  background: var(--ink);
+  background: var(--accent);
   transform: translateY(-160%);
 }
 
@@ -67,11 +75,83 @@ button {
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+#main-content {
+  position: relative;
+  z-index: 2;
+  min-height: 72vh;
+}
 
+.site-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--page);
+}
+
+.site-backdrop__art,
+.site-backdrop__gradient,
+.site-backdrop__texture {
+  position: absolute;
+  inset: 0;
+}
+
+.site-backdrop__art {
+  background-image: var(--backdrop-day);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: .92;
+  transform: scale(1.025);
+}
+
+:root[data-mode="night"] .site-backdrop__art {
+  background-image: var(--backdrop-night);
+  opacity: .76;
+}
+
+.site-backdrop__gradient {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(242, 189, 75, .14), transparent 58%),
+    linear-gradient(180deg, rgba(7, 12, 20, .08) 0%, rgba(7, 12, 20, .34) 52%, rgba(7, 12, 20, .78) 100%);
+}
+
+:root[data-mode="day"] .site-backdrop__gradient {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 222, 153, .3), transparent 58%),
+    linear-gradient(180deg, rgba(242, 246, 250, .08) 0%, rgba(221, 230, 239, .24) 55%, rgba(205, 217, 229, .72) 100%);
+}
+
+.site-backdrop__texture {
+  inset: -256px;
+  background-image: var(--backdrop-texture);
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: soft-light;
+  opacity: .16;
+  animation: background-texture-drift 220s linear infinite;
+}
+
+:root[data-mode="night"] .site-backdrop__texture {
+  mix-blend-mode: screen;
+  opacity: .09;
+}
+
+@keyframes background-texture-drift {
+  from { background-position: 0 0; }
+  to { background-position: 256px 256px; }
+}
+
+.site-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgba(5, 10, 18, .12), transparent 24%, transparent 76%, rgba(5, 10, 18, .12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *,
   *::before,
   *::after {

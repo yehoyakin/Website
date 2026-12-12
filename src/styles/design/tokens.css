@@ -1,29 +1,32 @@
 @font-face {
-  font-family: "BoldPixels";
+  font-family: "Bold Pixels";
   src:
     url("../../fonts/webfontkit-BoldPixels/boldpixels.woff2") format("woff2"),
-    url("../../fonts/webfontkit-BoldPixels/boldpixels.woff") format("woff");
+    url("../../fonts/webfontkit-BoldPixels/boldpixels.woff") format("woff"),
+    url("../../fonts/webfontkit-BoldPixels/boldpixels.ttf") format("truetype");
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400 700;
   font-display: swap;
 }
 
 :root {
-  color-scheme: light;
-  --page: #f4f1e8;
-  --surface: #fffdf7;
-  --surface-raised: #ebe7dc;
-  --ink: #20232a;
-  --muted: #666b73;
-  --line: rgba(32, 35, 42, .16);
-  --accent: #d69b2d;
-  --accent-soft: #f0d69c;
-  --blue: #527a9a;
-  --blue-soft: #dce7ee;
-  --shadow: rgba(25, 29, 36, .12);
-  --font-display: "Arial Narrow", "Segoe UI", sans-serif;
-  --font-pixel: "BoldPixels", monospace;
-  --font-body: "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+  --page: #11151d;
+  --surface: rgba(17, 22, 31, .88);
+  --surface-raised: rgba(28, 36, 49, .92);
+  --ink: #f5f1e8;
+  --muted: #c0c5ce;
+  --line: rgba(220, 230, 245, .24);
+  --accent: #f2bd4b;
+  --accent-soft: #5a4727;
+  --blue: #8bc9f1;
+  --blue-soft: #203e55;
+  --shadow: rgba(0, 0, 0, .42);
+
+  --font-display: "Bold Pixels";
+  --font-pixel: "Bold Pixels";
+  --font-body: "Bold Pixels";
+
   --content-width: 1160px;
   --gutter: clamp(20px, 5vw, 68px);
   --space-1: 8px;
@@ -32,20 +35,25 @@
   --space-4: 32px;
   --space-5: 48px;
   --space-6: 72px;
-  --radius: 3px;
+  --radius: 0;
   --ease: cubic-bezier(.2,.7,.2,1);
+
+  --chrome-gutter: max(20px, env(safe-area-inset-right));
+  --chrome-control: 48px;
+  --chrome-gap: 12px;
 }
-:root[data-mode="night"] {
-  color-scheme: dark;
-  --page: #171a20;
-  --surface: #20242c;
-  --surface-raised: #292e37;
-  --ink: #f2eee4;
-  --muted: #b0b4bc;
-  --line: rgba(242, 238, 228, .17);
-  --accent: #efb94e;
-  --accent-soft: #594523;
-  --blue: #9bbbd4;
-  --blue-soft: #263746;
-  --shadow: rgba(0, 0, 0, .3);
+
+:root[data-mode="day"] {
+  color-scheme: light;
+  --page: #e8edf2;
+  --surface: rgba(248, 250, 252, .88);
+  --surface-raised: rgba(232, 238, 245, .94);
+  --ink: #202a38;
+  --muted: #475668;
+  --line: rgba(32, 42, 56, .24);
+  --accent: #e4a82e;
+  --accent-soft: #f5dba2;
+  --blue: #246d9e;
+  --blue-soft: #d5e8f5;
+  --shadow: rgba(20, 32, 48, .2);
 }
