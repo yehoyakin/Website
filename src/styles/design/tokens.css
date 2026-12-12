@@ -1,3 +1,13 @@
+@font-face {
+  font-family: "BoldPixels";
+  src:
+    url("../../fonts/webfontkit-BoldPixels/boldpixels.woff2") format("woff2"),
+    url("../../fonts/webfontkit-BoldPixels/boldpixels.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --page: #f4f1e8;
@@ -11,7 +21,7 @@
   --blue: #527a9a;
   --blue-soft: #dce7ee;
   --shadow: rgba(25, 29, 36, .12);
-  --font-display: "Arial Narrow", "Segoe UI", sans-serif;
+  --font-display: "BoldPixels", "Arial Narrow", sans-serif;
   --font-body: "Segoe UI", Arial, sans-serif;
   --content-width: 1160px;
   --gutter: clamp(20px, 5vw, 68px);
