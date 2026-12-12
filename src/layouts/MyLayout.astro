@@ -1,150 +1,74 @@
 ---
 import "../styles/site.css";
 import { ClientRouter } from "astro:transitions";
-import { toThemeName, toThemeToken } from "../config/uiDictionary";
-import { asset } from "../utils/asset";
-import { isRemoteUrl } from "../utils/asset";
-import ModeToggle from "../components/shared/ModeToggle.astro";
-import Icon from "../components/shared/Icon.astro";
-import { defaultIconColor, defaultIconColorNight } from "../config/icons";
+import { asset, isRemoteUrl } from "../utils/asset";
 
-const { title = "JoacoDev", theme, page, preloadImages = [] } = Astro.props;
+const {
+  title = "Joaquin Herrera | Game Developer",
+  description = "Game developer focused on gameplay programming, tools, AI, Unreal Engine and Unity.",
+  preloadImages = [],
+} = Astro.props;
 
-// THE PRELOAD WIRE-UP — the listing galleries' covers and the slug pages' media
-   // are handed in `preloadImages`; emitting them as `<link rel="preload">` starts
-   // their fetch during HTML parse, before the CSS/JS/font queue eats the
-   // connection — the gap that made a first visit take seconds per gallery picture
-   // while a refresh (HTTP cache) showed them instantly. See
-const preloadList = [...new Set(preloadImages.filter(Boolean))];
-// A caller may hand the raw path (blog.astro) or one already through `asset()`
-   // (portfolio.astro, the slugs) — a leading `/` is already root-absolute, so it
-   // must not be prefixed twice.
+const preloads = [...new Set(preloadImages.filter(Boolean))];
 const preloadHref = (src: string) =>
   isRemoteUrl(src) || src.startsWith("/") ? src : asset(src);
-
-// A page that assigns a theme carries the tokens.css token in `data-theme`,
-// which is what fonts.css keys the page's font set off.
-const themeAttribute =
-  typeof theme === "string" && theme.trim() !== ""
-    ? toThemeToken(toThemeName(theme))
-    : undefined;
-
 ---
-
-<html
-  lang="en"
-  data-theme={themeAttribute}
-  data-page={page}
-  data-icon-day={defaultIconColor}
-  data-icon-night={defaultIconColorNight}
->
+<!doctype html>
+<html lang="en" data-mode="day">
   <head>
     <meta charset="UTF-8" />
-    {/* ONE LAYOUT, EVERY SCREEN — laid out at the device's real width. This used to be `width=1280, shrink-to-fit=yes`, which laid every page out at desktop width on a phone and scaled the whole thing down. That made the site unreadable on mobile AND disabled the phone rules the stylesheets are full of: a fixed layout width means `max-width` queries never match, so styles/responsive/, the 768px gallery and card widths and the split-card block at 900px were all dead code. `viewport-fit=cover` is what makes the env(safe-area-inset-*) values used by the chrome rails and panels resolve on iOS. */}
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#171a20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <title>{title}</title>
-
-    {/* Apply the day / night choice before first paint so the page never flashes the other mode. A stored choice wins; a first visit follows the OS colour-scheme preference. Kept in sync with scripts/modeToggle.js (resolveMode). */}
+    <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
+    {preloads.map((src) => <link rel="preload" as="image" href={preloadHref(src)} />)}
     <script is:inline>
       try {
-        var storedMode = localStorage.getItem("time-mode");
+        const saved = localStorage.getItem("time-mode");
         document.documentElement.dataset.mode =
-          storedMode === "night" || storedMode === "day"
-            ? storedMode
-            : window.matchMedia?.("(prefers-color-scheme: dark)").matches
-              ? "night"
-              : "day";
-
-        // THE DESKTOP-VIEW REQUEST is applied here too, before first paint.
-           // The site lays out for the device by default; swapping the viewport
-           // meta is what makes a phone lay it out at 1280px and scale it, so a
-           // visitor who asked for the desktop layout never sees the mobile one
-           // first. Kept in sync with scripts/viewMode.js.
-        var desktopView = false;
-        try {
-          desktopView = localStorage.getItem("site-view") === "desktop";
-        } catch {}
-
-        document.documentElement.dataset.view = desktopView
-          ? "desktop"
-          : "mobile";
-
-        if (desktopView) {
-          var viewportMeta = document.querySelector('meta[name="viewport"]');
-          if (viewportMeta) {
-            viewportMeta.setAttribute(
-              "content",
-              "width=1280, shrink-to-fit=yes",
-            );
-          }
-        }
+          saved === "night" || saved === "day"
+            ? saved
+            : matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
       } catch {
         document.documentElement.dataset.mode = "day";
       }
     </script>
-
-    {/* Favicons live in public/ and are prefixed with BASE_URL so they resolve under the configured base path (see astro.config.mjs). */}
-    <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
-    <link rel="icon" type="image/x-icon" href={asset("favicon.ico")} sizes="32x32" />
-    <link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
-    <meta name="theme-color" content="#1E9AEC" />
-
-    {/* One preload line per key image, deduped; remote URLs are fetched as-is. */}
-    {preloadList.map((src) => (
-      <link
-        rel="preload"
-        as="image"
-        href={preloadHref(src)}
-        fetchpriority="high"
-      />
-    ))}
-
     <ClientRouter />
   </head>
-
-  <body
-    class="bg-[var(--time-page)] text-[color:var(--time-ink)] antialiased selection:bg-amber-500/30 selection:text-white"
-  >
-    <ModeToggle />
-
-    {/* DESKTOP-VIEW REQUEST — the site adapts to the screen by default; this is the explicit opt-in to the old fixed-width desktop layout, one control down the same chrome rail as the day / night switch. */}
-    <button
-      id="view-toggle"
-      class="mode-toggle view-toggle icon-button"
-      type="button"
-      aria-label="Switch to desktop view"
-      aria-pressed="false"
-      title="Switch to desktop view"
-    >
-      {/* One glyph per direction, both in the markup and swapped by `data-view` (styles/chrome/modeToggleSwitch.css): a laptop means "go desktop", a phone means "go back to mobile". */}
-      <Icon name="laptop" class="chrome-icon view-toggle-icon view-toggle-icon--laptop" />
-      <Icon name="phone" class="chrome-icon view-toggle-icon view-toggle-icon--phone" />
-    </button>
-
-    <div
-      class="fixed inset-0 bg-[linear-gradient(to_right,var(--time-border-soft)_1px,transparent_1px),linear-gradient(to_bottom,var(--time-border-soft)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"
-    >
-    </div>
-
-    <main
-      class="relative z-10 min-h-screen w-full flex flex-col overflow-x-hidden"
-    >
-      <div class="w-full flex-1 px-4 sm:px-6 md:px-8 mx-auto">
-        <slot />
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="site-brand" href={import.meta.env.BASE_URL} aria-label="Joaquin Herrera home">
+        <span class="site-brand__mark">JH</span>
+        <span class="site-brand__name">JOAQUIN HERRERA<span>.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href={`${import.meta.env.BASE_URL}portfolio/`}>Work</a>
+        <a href={`${import.meta.env.BASE_URL}blog/`}>Writing</a>
+        <a href="mailto:joaquinignacio.herrerabriones@email.com">Contact</a>
+      </nav>
+      <button class="theme-switch" id="mode-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <a class="site-footer__brand" href={import.meta.env.BASE_URL}>JH<span>.</span></a>
+      <p>Designed with curiosity. Built with care.</p>
+      <div class="site-footer__links">
+        <a href="https://github.com/yehoyakin" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://gitlab.com/yehoyakin" target="_blank" rel="noreferrer">GitLab ↗</a>
+        <a href="mailto:joaquinignacio.herrerabriones@email.com">Email ↗</a>
       </div>
-    </main>
-
-    {
-      /* Imported inside a script tag so Astro bundles it — a `src="/src/..."` reference is left untouched and 404s in a static build. */
-    }
+      <small>© {new Date().getFullYear()} Joaquin Herrera</small>
+    </footer>
     <script>
-      import "../scripts/railPanel.js";
       import "../scripts/modeToggle.js";
-      import "../scripts/viewMode.js";
-      import "../scripts/patternTransition.js";
+      import "../scripts/gallery.js";
     </script>
   </body>
 </html>

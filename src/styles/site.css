@@ -1,29 +1,7 @@
-@import "tailwindcss";
-
-@import "foundation/foundation.css";
-@import "text/textStyles.css";
-@import "card/retroCard.css";
-/* After the card: a landing card is built out of it and sizes its parts. */
-@import "card/pageCards.css";
-@import "overlays/articleEndOverlay.css";
-@import "scrollbars/pixelScrollbar.css";
-@import "portfolio/portfolioGallery.css";
-@import "chrome/pixelChrome.css";
-@import "chrome/modeToggleSwitch.css";
-@import "article/blogArticle.css";
-/* Frames LAST of the surface styles: the article and panel borders above are */
-   /* declared as `border:` shorthands, which reset `border-image`, so the frame */
-   /* recipe has to come after them to hold. Buttons are untouched either way. */
-@import "chrome/pixelChrome/frames.css";
-@import "responsive/responsive.css";
-@import "site/fluidTypeScale.css";
-/* Height-driven landing rules: last, so they win over the width-based sizes. */
-@import "site/landingFit.css";
-/* Same idea for the listings: a short window gives the masthead less room. */
-@import "site/listingMasthead.css";
-/* One screen-positioned light-to-dark grade instead of a gradient per panel. */
-@import "site/pageLighting.css";
-/* The one button hover, LAST: it has to outrank the per-button hover rules */
-   /* above (idle shake, tinted plates, carousel arrows) for `transform` and */
-   /* `filter`, and every button on the site shares it. */
-@import "chrome/pixelChrome/controlHover.css";
+@import "./design/tokens.css";
+@import "./design/base.css";
+@import "./design/layout.css";
+@import "./design/components.css";
+@import "./design/pages.css";
+@import "./design/articles.css";
+@import "./design/galleries.css";
