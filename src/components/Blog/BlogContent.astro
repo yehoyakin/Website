@@ -21,7 +21,7 @@ const { blocks = [] } = Astro.props as Props;
 const ledeIndex = blocks.findIndex((block) => block.type === "paragraph" && block.text.trim().length > 0);
 
 const renderInline = (value: string) => {
-  const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\`[^\`]+\`)/g;
+  const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
   const parts: { kind: "text" | "strong" | "em" | "code"; value: string }[] = [];
   let cursor = 0;
   for (const match of value.matchAll(pattern)) {

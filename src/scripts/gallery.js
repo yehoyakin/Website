@@ -1,18 +1,15 @@
-function initMediaViewer() {
-  const viewer = document.querySelector("[data-media-viewer]");
-  if (!viewer || viewer.dataset.ready === "true") return;
-  viewer.dataset.ready = "true";
-  const stage = viewer.querySelector("[data-viewer-stage]");
-  const caption = viewer.querySelector("[data-viewer-caption]");
-  const closeButton = viewer.querySelector("[data-viewer-close]");
-  const previousButton = viewer.querySelector("[data-viewer-previous]");
-  const nextButton = viewer.querySelector("[data-viewer-next]");
-  let items = [];
-  let index = 0;
-
+function initializeMediaViewer() {
+  if (document.documentElement.dataset.mediaViewerReady === "true") return;
+  document.documentElement.dataset.mediaViewerReady = "true";
+  let currentItems = [];
+  let currentIndex = 0;
+  const getViewer = () => document.querySelector("[data-media-viewer]");
   function render() {
-    const item = items[index];
-    if (!item || !stage) return;
+    const viewer = getViewer();
+    const stage = viewer?.querySelector("[data-viewer-stage]");
+    const caption = viewer?.querySelector("[data-viewer-caption]");
+    const item = currentItems[currentIndex];
+    if (!viewer || !stage || !item) return;
     let media;
     if (item.kind === "embed") {
       media = document.createElement("iframe");
@@ -36,47 +33,32 @@ function initMediaViewer() {
     media.className = "media-viewer__media";
     stage.replaceChildren(media);
     if (caption) caption.textContent = item.caption || "";
-    if (previousButton) previousButton.hidden = items.length < 2;
-    if (nextButton) nextButton.hidden = items.length < 2;
   }
-
   function move(amount) {
-    if (!items.length) return;
-    index = (index + amount + items.length) % items.length;
+    if (!currentItems.length) return;
+    currentIndex = (currentIndex + amount + currentItems.length) % currentItems.length;
     render();
   }
-
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest?.("[data-media-trigger]");
-    if (trigger) {
+    const viewer = getViewer();
+    if (trigger && viewer) {
       const gallery = trigger.closest("[data-media-gallery]");
-      const buttons = [...gallery.querySelectorAll("[data-media-trigger]")];
-      items = buttons.map((button) => ({
-        kind: button.dataset.mediaKind,
-        src: button.dataset.mediaSrc,
-        poster: button.dataset.mediaPoster,
-        caption: button.dataset.mediaCaption,
-      }));
-      index = buttons.indexOf(trigger);
+      const triggers = [...gallery.querySelectorAll("[data-media-trigger]")];
+      currentItems = triggers.map((button) => ({ kind: button.dataset.mediaKind || "image", src: button.dataset.mediaSrc, poster: button.dataset.mediaPoster, caption: button.dataset.mediaCaption }));
+      currentIndex = triggers.indexOf(trigger);
       render();
-      viewer.showModal();
+      if (!viewer.open) viewer.showModal();
       return;
     }
-    if (event.target.closest?.("[data-viewer-close]")) viewer.close();
+    if (event.target.closest?.("[data-viewer-close]")) viewer?.close();
     if (event.target.closest?.("[data-viewer-previous]")) move(-1);
     if (event.target.closest?.("[data-viewer-next]")) move(1);
   });
-
-  viewer.addEventListener("click", (event) => {
-    if (event.target === viewer) viewer.close();
-  });
-  viewer.addEventListener("close", () => stage?.replaceChildren());
-  document.addEventListener("keydown", (event) => {
-    if (!viewer.open) return;
-    if (event.key === "ArrowLeft") move(-1);
-    if (event.key === "ArrowRight") move(1);
-  });
+  document.addEventListener("click", (event) => { const viewer = getViewer(); if (viewer?.open && event.target === viewer) viewer.close(); });
+  document.addEventListener("keydown", (event) => { const viewer = getViewer(); if (!viewer?.open) return; if (event.key === "ArrowLeft") move(-1); if (event.key === "ArrowRight") move(1); if (event.key === "Escape") viewer.close(); });
+  document.addEventListener("close", (event) => { const viewer = getViewer(); if (event.target !== viewer) return; viewer.querySelector("[data-viewer-stage]")?.replaceChildren(); currentItems = []; }, true);
 }
-document.addEventListener("DOMContentLoaded", initMediaViewer);
-document.addEventListener("astro:page-load", initMediaViewer);
-initMediaViewer();
+document.addEventListener("DOMContentLoaded", initializeMediaViewer);
+document.addEventListener("astro:page-load", initializeMediaViewer);
+initializeMediaViewer();

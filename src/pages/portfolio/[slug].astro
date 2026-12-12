@@ -6,9 +6,6 @@ import { getCollection } from "astro:content";
 import { asset } from "../../utils/asset";
 import { isExternalUrl, videoEmbedUrl } from "../../utils/video";
 import { GALLERY_BLOCK_RE, GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
-import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";
-import { patternForTheme } from "../../config/patterns";
-import { iconColorForTheme } from "../../config/icons";
       <div class="project-layout">
         <div class="project-main">
           {projectLinks.length > 0 && (

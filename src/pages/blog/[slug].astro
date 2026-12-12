@@ -15,9 +15,7 @@ import { asset, isRemoteUrl } from "../../utils/asset";
 import { videoEmbedUrl } from "../../utils/video";
 import { GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
 
-import { resolveThemeToken, toThemeName } from "../../config/uiDictionary";
 
-import { patternForTheme } from "../../config/patterns";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -349,9 +347,7 @@ const backgroundParallax = post.data.backgroundParallax ?? 0.2;
  // Theme resolution
  // ---------------------------------------------------------
 
-const themeName = toThemeName(post.data.theme);
-
-const postDynamicToken = resolveThemeToken(themeName);
+const themeName = post.data.theme;
 
 // ---------------------------------------------------------
  // Base URL
@@ -369,7 +365,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
   Boolean,
 );
 ---
-<MyLayout title={`${post.data.title} | Writing`} description={post.data.description} theme={themeName} page="blog" preloadImages={imagesToPreload}>
+<MyLayout title={`${post.data.title} | Writing`} description={post.data.description} page="blog" preloadImages={imagesToPreload}>
   <section class="article-page" id="blog-article-section">
     <div class="page-shell">
       <a class="article-back" href={`${baseUrl}blog/`}>← All writing</a>
@@ -380,10 +376,10 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
         <p class="article-header__summary">{post.data.description}</p>
       </header>
       <div class="article-layout">
-        <main class="article-main">
+        <div class="article-main">
           <BlogContent blocks={bodyBlocks} theme={themeName} />
           <div id="blog-end-sentinel" class="article-end-sentinel"></div>
-        </main>
+        </div>
         {cards.length > 0 && (
           <aside class="article-sidebar">
             <h2>Explore further</h2>

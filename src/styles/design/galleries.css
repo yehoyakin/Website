@@ -28,7 +28,7 @@
 .project-detail { position: relative; isolation: isolate; }
 .project-detail::before { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgba(244,241,232,.86),rgba(244,241,232,.96)),var(--project-backdrop); background-position: center top; background-size: cover; content: ""; }
 :root[data-mode="night"] .project-detail::before { background-image: linear-gradient(rgba(23,26,32,.88),rgba(23,26,32,.97)),var(--project-backdrop); }
-.article-background { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+ .article-background { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .article-background__layer { position: absolute; inset: -12%; background-position: center; background-size: cover; filter: blur(var(--layer-blur, 0)); transition: opacity .35s ease; will-change: transform, opacity; }
 .article-background__shade { position: absolute; inset: 0; background: color-mix(in srgb,var(--page) 78%,transparent); }
 .article-end-sentinel { height: 1px; }
