@@ -21,7 +21,8 @@
   --blue: #527a9a;
   --blue-soft: #dce7ee;
   --shadow: rgba(25, 29, 36, .12);
-  --font-display: "BoldPixels", "Arial Narrow", sans-serif;
+  --font-display: "Arial Narrow", "Segoe UI", sans-serif;
+  --font-pixel: "BoldPixels", monospace;
   --font-body: "Segoe UI", Arial, sans-serif;
   --content-width: 1160px;
   --gutter: clamp(20px, 5vw, 68px);

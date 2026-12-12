@@ -43,7 +43,7 @@
 
 .article-header h1 {
   margin: 0;
-  font: 900 clamp(38px, 5vw, 64px)/1.04 var(--font-display);
+  font: 700 clamp(38px, 5vw, 64px)/1.04 var(--font-pixel);
   letter-spacing: -.05em;
 }
 
@@ -89,7 +89,7 @@
 
 .article-content h2 {
   margin: 2.4em 0 .7em;
-  font: 850 clamp(26px, 3vw, 36px)/1.1 var(--font-display);
+  font: 700 clamp(26px, 3vw, 36px)/1.1 var(--font-pixel);
   letter-spacing: -.03em;
 }
 
