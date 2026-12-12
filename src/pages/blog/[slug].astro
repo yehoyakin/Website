@@ -1,5 +1,7 @@
 ---
 import MyLayout from "../../layouts/MyLayout.astro";
+import BlogBackgrounds from "../../components/Blog/BlogBackgrounds.astro";
+import BlogContent from "../../components/Blog/BlogContent.astro";
 
 import BackLink from "../../components/shared/BackLink.astro";
 
@@ -373,102 +375,38 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
   Boolean,
 );
 ---
-
-<MyLayout
-  title={post.data.title}
-  theme={themeName}
-  page="blog"
-  preloadImages={imagesToPreload}
->
-  <!-- ----------------------------------------------------- -->
-  <!-- BACK LINK -->
-  <!-- ----------------------------------------------------- -->
-
-  <div class="relative z-30">
-    <BackLink href={`${baseUrl}blog/`} text="Back to blog" />
-  </div>
-
-  <!-- ----------------------------------------------------- -->
-  <!-- BLOG CONTENT -->
-  <!-- ----------------------------------------------------- -->
-
-  <section
-    id="blog-article-section"
-    class="pattern-plate pattern-plate--medium pattern-plate--ghost relative py-12 md:py-16 px-4 max-w-4xl mx-auto w-full"
-    /* The post's pattern tile is set here so the reading column inside can inherit it: the texture belongs to the post's theme, and this section is the element that already carries that theme's colour. */
-    style={`--project-tag-color: ${postDynamicToken}; --project-tag-color-dark: var(--theme-${themeName}-dark); --plate-pattern: url('${patternForTheme(themeName)}')`}
-  >
-    <!-- Background rendering layer -->
-
-    <BlogBackgrounds
-      backgrounds={backgrounds}
-      heroImage={heroImage}
-      backgroundBlur={backgroundBlur}
-      backgroundOpacity={backgroundOpacity}
-    />
-
-    <!-- Article -->
-
-    <div class="mt-12 w-full min-w-0">
-      <div class="flex flex-col gap-6 sm:gap-8 w-full min-w-0">
-        <Masthead
-          kicker="Article"
-          title={post.data.title}
-          description={post.data.description}
-          date={post.data.date}
-          theme={themeName}
-        />
-
-        <BlogContent blocks={bodyBlocks} theme={themeName} />
+<MyLayout title={`${post.data.title} | Writing`} description={post.data.description} theme={themeName} page="blog" preloadImages={imagesToPreload}>
+  <section class="article-page" id="blog-article-section">
+    <div class="page-shell">
+      <a class="article-back" href={`${baseUrl}blog/`}>← All writing</a>
+      <BlogBackgrounds backgrounds={backgrounds} heroImage={heroImage} backgroundBlur={backgroundBlur} backgroundOpacity={backgroundOpacity} />
+      <header class="article-header">
+        <p class="article-header__meta">Article · <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</time></p>
+        <h1>{post.data.title}</h1>
+        <p class="article-header__summary">{post.data.description}</p>
+      </header>
+      <div class="article-layout">
+        <main class="article-main">
+          <BlogContent blocks={bodyBlocks} theme={themeName} />
+          <div id="blog-end-sentinel" class="article-end-sentinel"></div>
+        </main>
+        {cards.length > 0 && (
+          <aside class="article-sidebar">
+            <h2>Explore further</h2>
+            {cards.map((card) => (
+              <section class="article-sidebar__group">
+                <h3>{card.title}</h3>
+                {(card.links?.length ? card.links : card.href ? [{href:card.href,text:card.actionText}] : []).map((link) => (
+                  <a href={link.href} target="_blank" rel="noreferrer">{link.text || "Open"} ↗</a>
+                ))}
+              </section>
+            ))}
+          </aside>
+        )}
       </div>
     </div>
-
-    <!-- --------------------------------------------------- -->
-    <!-- End-of-article sentinel -->
-    <!-- --------------------------------------------------- -->
-
-    <div id="blog-end-sentinel" class="w-full h-1"></div>
   </section>
-
-  <!-- ----------------------------------------------------- -->
-  <!-- THAT'S ALL MESSAGE -->
-  <!-- ----------------------------------------------------- -->
-
-  <div id="thats-all-msg" class="thats-all-overlay">
-    <span class="thats-all-text"> That's all for today folks! </span>
-  </div>
-
-  <!-- ----------------------------------------------------- -->
-  <!-- FLOATING SIDEBAR -->
-  <!-- ----------------------------------------------------- -->
-
-  {/* The same rail panel the landing uses for its contacts tab: the handle glyph and the panel's accent are the only things this page decides. */}
-  <RailPanel
-    id="links"
-    label="Toggle this post's links"
-    icon="document"
-    theme={themeName}
-    style={`--project-tag-color: ${postDynamicToken}; --project-tag-color-dark: var(--theme-${themeName}-dark); --plate-pattern: url('${patternForTheme(themeName)}')`}
-    panelClass="links-panel links-panel--scroll w-80"
-  >
-    <BlogSidebar cards={cards} theme={themeName} />
-  </RailPanel>
-
-  <!-- The overlay's styles live in styles/overlays/articleEndOverlay.css -->
-
-  <!-- ----------------------------------------------------- -->
-  <!-- BLOG PAGE CONTROLLERS -->
-  <!-- ----------------------------------------------------- -->
-  <!-- IMPORTANT: -->
-  <!-- data-astro-rerun makes this script execute again when -->
-  <!-- Astro performs a client-side navigation. -->
-  <!-- Before creating the new controller we destroy the -->
-  <!-- previous page's controller. -->
-  <!-- This prevents old blog pages from leaving scroll, -->
-  <!-- resize, sidebar, or IntersectionObserver listeners -->
-  <!-- behind. -->
-  <!-- ----------------------------------------------------- -->
-
+  <div id="thats-all-msg" class="article-end-note" aria-live="polite">That's all for today, folks.</div>
   <script
     define:vars={{
       backgrounds,
@@ -910,4 +848,5 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
        // =====================================================
     window.__blogPageCleanup = cleanup;
   </script>
+
 </MyLayout>
