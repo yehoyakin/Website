@@ -259,3 +259,32 @@
     ),
     var(--project-backdrop);
 }
+
+/* Plain square gradient buttons: no pixel corners, bevel, drop shadow or flourish. */
+.action-link,
+.action-link--large,
+.retro-link.pixel-frame,
+.home-destination__button {
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+.action-link,
+.action-link--large,
+.retro-link.pixel-frame {
+  border: 1px solid var(--project-tag-color-dark, var(--accent-soft));
+  background-color: var(--project-tag-color, var(--accent));
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--project-tag-color, var(--accent)) 28%, white) 0%, var(--project-tag-color, var(--accent)) 5%, color-mix(in srgb, var(--project-tag-color, var(--accent)) 45%, var(--project-tag-color-dark, var(--accent-soft)) 55%) 70%, var(--project-tag-color-dark, var(--accent-soft)) 100%);
+  transition: filter .16s ease;
+}
+.action-link:hover,
+.action-link--large:hover,
+.retro-link.pixel-frame:hover {
+  transform: none;
+  box-shadow: none;
+  filter: brightness(1.08);
+}
+.retro-link.pixel-frame::before,
+.retro-link.pixel-frame::after,
+.retro-link.pixel-frame .pixel-highlight { display: none; }

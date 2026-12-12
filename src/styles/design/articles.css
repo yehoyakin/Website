@@ -303,7 +303,7 @@
   inset: -12%;
   background-position: center;
   background-size: cover;
-  filter: blur(var(--layer-blur, 0));
+  filter: blur(max(12px, var(--layer-blur, 0px))) brightness(.58);
   transition: opacity .35s ease;
   will-change: transform, opacity;
 }
@@ -311,7 +311,7 @@
 .article-background__shade {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--page) 78%, transparent);
+  background: color-mix(in srgb, var(--page) 90%, transparent);
 }
 
 .article-background-marker {
@@ -363,4 +363,9 @@
     padding: 22px 18px;
     font-size: 15px;
   }
+}
+
+.project-detail::before {
+  filter: blur(14px) brightness(.48);
+  transform: scale(1.08);
 }

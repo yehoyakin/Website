@@ -102,25 +102,25 @@ a {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  opacity: .92;
-  transform: scale(1.025);
+  opacity: .9;
+  filter: blur(12px) brightness(.48);
+  transform: scale(1.12);
 }
 
 :root[data-mode="night"] .site-backdrop__art {
   background-image: var(--backdrop-night);
-  opacity: .76;
+  opacity: .88;
+  filter: blur(14px) brightness(.34);
 }
 
 .site-backdrop__gradient {
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(242, 189, 75, .14), transparent 58%),
-    linear-gradient(180deg, rgba(7, 12, 20, .08) 0%, rgba(7, 12, 20, .34) 52%, rgba(7, 12, 20, .78) 100%);
+    linear-gradient(180deg, rgba(4, 8, 14, .42) 0%, rgba(4, 8, 14, .58) 52%, rgba(4, 8, 14, .84) 100%);
 }
 
 :root[data-mode="day"] .site-backdrop__gradient {
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(255, 222, 153, .3), transparent 58%),
-    linear-gradient(180deg, rgba(242, 246, 250, .08) 0%, rgba(221, 230, 239, .24) 55%, rgba(205, 217, 229, .72) 100%);
+    linear-gradient(180deg, rgba(8, 13, 20, .38) 0%, rgba(8, 13, 20, .56) 55%, rgba(8, 13, 20, .82) 100%);
 }
 
 .site-backdrop__texture {
@@ -130,7 +130,7 @@ a {
   background-size: 256px 256px;
   mix-blend-mode: soft-light;
   opacity: .16;
-  animation: background-texture-drift 220s linear infinite;
+  animation: background-texture-drift 360s linear infinite;
 }
 
 :root[data-mode="night"] .site-backdrop__texture {
