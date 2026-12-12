@@ -79,7 +79,10 @@
 }
 
 .site-contact {
-  position: relative;
+  position: fixed;
+  z-index: 100;
+  top: 25%;
+  right: var(--chrome-gutter);
 }
 
 .site-contact__trigger {
@@ -227,6 +230,11 @@
   .mode-toggle-icon {
     width: 27px;
     height: 27px;
+  }
+
+  .site-contact {
+    top: calc(max(12px, env(safe-area-inset-top)) + var(--chrome-control) + 10px);
+    right: max(12px, env(safe-area-inset-right));
   }
 
   .site-contact__panel {
