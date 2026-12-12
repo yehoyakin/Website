@@ -347,7 +347,6 @@ const backgroundParallax = post.data.backgroundParallax ?? 0.2;
  // Theme resolution
  // ---------------------------------------------------------
 
-const themeName = post.data.theme;
 
 // ---------------------------------------------------------
  // Base URL
@@ -377,7 +376,7 @@ const imagesToPreload = [heroImage, ...backgrounds.map((b) => b.image)].filter(
       </header>
       <div class="article-layout">
         <div class="article-main">
-          <BlogContent blocks={bodyBlocks} theme={themeName} />
+          <BlogContent blocks={bodyBlocks} />
           <div id="blog-end-sentinel" class="article-end-sentinel"></div>
         </div>
         {cards.length > 0 && (
