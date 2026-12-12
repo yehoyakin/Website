@@ -1,6 +1,0 @@
-/* Text styles: UI colours, link buttons, badges, button states. */
-
-@import "sharedTextColors.css";
-@import "linkButtons.css";
-@import "contributionBadges.css";
-@import "linkStates.css";
