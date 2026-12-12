@@ -11,6 +11,8 @@ function applyMode(mode) {
     button.setAttribute("aria-label", `Switch to ${next} theme`);
     button.setAttribute("aria-pressed", String(mode === "night"));
     button.title = `Switch to ${next} theme`;
+    const symbol = button.querySelector("[data-theme-symbol]");
+    if (symbol) symbol.textContent = mode === "night" ? "☀" : "☾";
   }
 }
 document.addEventListener("click", (event) => {
