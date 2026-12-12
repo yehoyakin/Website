@@ -36,10 +36,10 @@ const renderInline = (value: string) => {
   return parts;
 };
 const inlineNodes = (value: string) => renderInline(value).map((part,index) => {
-  if (part.kind === "strong") return <strong key={index}>{part.value}</strong>;
-  if (part.kind === "em") return <em key={index}>{part.value}</em>;
-  if (part.kind === "code") return <code key={index}>{part.value}</code>;
-  return <span key={index}>{part.value}</span>;
+  if (part.kind === "strong") return <strong>{part.value}</strong>;
+  if (part.kind === "em") return <em>{part.value}</em>;
+  if (part.kind === "code") return <code>{part.value}</code>;
+  return <span>{part.value}</span>;
 });
 ---
 <article class="article-content" id="blog-content">
@@ -56,7 +56,7 @@ const inlineNodes = (value: string) => renderInline(value).map((part,index) => {
     }
     if (block.type === "list") {
       const List = block.ordered ? "ol" : "ul";
-      return <List class="article-list">{block.items.map((item,itemIndex)=><li key={itemIndex}>{inlineNodes(item)}</li>)}</List>;
+      return <List class="article-list">{block.items.map((item,itemIndex)=><li>{inlineNodes(item)}</li>)}</List>;
     }
     if (block.type === "gallery") {
       return <MediaGallery items={block.items} label="Article media" />;
