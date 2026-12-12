@@ -1,11 +1,242 @@
 ---
 import MyLayout from "../../layouts/MyLayout.astro";
 import MediaGallery from "../../components/shared/MediaGallery.astro";
-
 import { getCollection } from "astro:content";
 import { asset } from "../../utils/asset";
 import { isExternalUrl, videoEmbedUrl } from "../../utils/video";
 import { GALLERY_BLOCK_RE, GALLERY_OPEN_RE, readGalleryBlock } from "../../utils/galleryMarkers";
+
+type ProjectRole =
+  | "lead_programmer"
+  | "ui"
+  | "game_design"
+  | "art"
+  | "audio"
+  | "tech_art"
+  | "systems"
+  | "tools"
+  | "developer";
+
+const roleLabels: Record<ProjectRole, string> = {
+  lead_programmer: "Lead Programmer",
+  ui: "UI",
+  game_design: "Game Design",
+  art: "Art",
+  audio: "Audio",
+  tech_art: "Tech Art",
+  systems: "Systems",
+  tools: "Tools",
+  developer: "Developer",
+};
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+  }));
+}
+
+const slug = Astro.params.slug;
+const projects = await getCollection("projects");
+const project = projects.find((entry) => entry.id === slug);
+
+if (!project) {
+  throw new Response("Project not found", { status: 404 });
+}
+
+const projectScenes = (project.data.scenes ?? []).map((scene) => ({
+  image: asset(scene.image),
+  caption: scene.caption ?? "",
+}));
+const scenes = projectScenes.map((s) => s.image);
+const videos = project.data.videos ?? [];
+const projectLinks = project.data.links ?? [];
+
+ // Clean up a caption string: strip quotes (straight or curly), HTML entities, trim.
+function cleanCaption(raw: string): string {
+  return raw
+    .replace(/^[\s,]*/, "")
+    .replace(/&quot;/g, '"')
+    .replace(/&ldquo;/g, '"')
+    .replace(/&rdquo;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lsquo;/g, "'")
+    .replace(/&rsquo;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/^["""\u201c\u201d]/, "")
+    .replace(/["""\u201c\u201d]$/, "")
+    .replace(/^['''\u2018\u2019]/, "")
+    .replace(/['''\u2018\u2019]$/, "")
+    .trim();
+}
+
+ // Gallery blocks are the only gallery syntax in a project write-up, and the
+ // same block a blog post uses:
+
+ //   [gallery
+ //   {video[0], "caption"},
+ //   {image[1], "caption"}]
+
+ // `image[n]` indexes `scenes`, `video[n]` indexes `videos` (see
+ // utils/galleryMarkers.ts). Remove the blocks from the body HTML so the media
+ // only appears in the right-side gallery.
+const markdownBody = project.body ?? "";
+let processedHtml = (project.rendered?.html ?? "")
+  .replace(GALLERY_BLOCK_RE, "")
+  // The block sat alone in its own paragraph; removing it leaves the empty
+  // wrapper behind, so the prose keeps no gap where the gallery now lives.
+  .replace(/<p>\s*<\/p>/g, "");
+
+// Wrap ##### (h5) heading sections in <div class="project-contribution">
+// This allows markdown files to use "##### Contribution" instead of explicit div wrappers
+function wrapH5Sections(html) {
+  const result = [];
+  let remaining = html;
+  
+  while (true) {
+    const h5Match = remaining.match(/<h5[^>]*>.*?<\/h5>/);
+    if (!h5Match) {
+      // No more h5 tags, append the rest
+      result.push(remaining);
+      break;
+    }
+    
+    // Append everything before the h5
+    const beforeH5 = remaining.slice(0, h5Match.index);
+    result.push(beforeH5);
+    
+    // Get the h5 tag
+    const h5Tag = h5Match[0];
+    const afterH5 = remaining.slice(h5Match.index + h5Tag.length);
+    
+    // Find the next heading (h1-h6) in the remaining content
+    const nextHeadingMatch = afterH5.match(/<h[1-6][^>]*>.*?<\/h[1-6]>/);
+    
+    if (nextHeadingMatch) {
+      // Content between h5 and next heading
+      const bodyContent = afterH5.slice(0, nextHeadingMatch.index).replace(/\s*$/, '');
+      result.push(`<div class="project-contribution">${h5Tag}${bodyContent}</div>`);
+      remaining = afterH5.slice(nextHeadingMatch.index);
+    } else {
+      // No next heading, everything after h5 is the body content
+      const bodyContent = afterH5.replace(/\s*$/, '');
+      result.push(`<div class="project-contribution">${h5Tag}${bodyContent}</div>`);
+      break;
+    }
+  }
+  
+  return result.join('');
+}
+
+processedHtml = wrapH5Sections(processedHtml);
+
+const bodyHtml = processedHtml;
+
+const sceneItem = (i: number, inlineCaption?: string) => {
+  const s = projectScenes[i];
+  if (!s) return null;
+  return { kind: "image" as const, src: s.image, alt: inlineCaption || s.caption || `${project.data.title} screenshot ${i + 1}` };
+};
+
+const videoItem = (i: number, inlineCaption?: string) => {
+  const video = videos[i];
+  if (!video) return null;
+  const embed = videoEmbedUrl(video.src, video.type);
+  const caption = inlineCaption || video.title;
+
+  if (embed) {
+    return {
+      kind: "embed" as const,
+      src: embed,
+      title: caption ?? `${project.data.title} video`,
+    };
+  }
+
+  return {
+    kind: "file" as const,
+    src: isExternalUrl(video.src) ? video.src : asset(video.src),
+    poster: video.poster ? asset(video.poster) : undefined,
+    title: caption,
+  };
+};
+
+type MediaItem = NonNullable<ReturnType<typeof sceneItem> | ReturnType<typeof videoItem>>;
+
+// One gallery per group of markers. Markers on consecutive lines share a
+   // gallery; a blank line or any other content starts a new one, the same rule
+   // the blog parser uses.
+const mediaGroups: MediaItem[][] = [];
+{
+  let current: MediaItem[] = [];
+  const flush = () => {
+    if (current.length) mediaGroups.push(current);
+    current = [];
+  };
+  const lines = markdownBody.split(/\r?\n/);
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i].trim();
+
+    if (!GALLERY_OPEN_RE.test(line)) {
+      flush();
+      continue;
+    }
+
+    const { markers, end } = readGalleryBlock(lines, i);
+    i = end;
+
+    for (const marker of markers) {
+      const caption = cleanCaption(marker.caption) || undefined;
+      const item = marker.kind === "image" ? sceneItem(marker.index, caption) : videoItem(marker.index, caption);
+      if (item) current.push(item);
+    }
+  }
+  flush();
+
+  // A project with frontmatter videos but no markers still shows them.
+  if (!mediaGroups.length && videos.length) {
+    mediaGroups.push(videos.map((_, i) => videoItem(i)).filter(Boolean) as MediaItem[]);
+  }
+}
+
+// The page backdrop is the project's OWN artwork. It used to fall back to
+   // `cardBackground`, which meant a project that never set a backdrop showed its
+   // card art blown up behind the page; `background` is required in the schema
+   // now, so the two images can never stand in for each other.
+const backgroundImage = asset(project.data.background);
+// Preload only what this page actually paints: the backdrop and the gallery.
+   // The card cover is not shown on a slug, so it is no longer in this list.
+const preloadImages = [
+  backgroundImage,
+  ...scenes,
+  ...videos
+    .filter((video) => !isExternalUrl(video.src))
+    .map((video) => asset(video.src)),
+  ...videos
+    .map((video) => video.poster)
+    .filter(Boolean)
+    .map((poster) => asset(poster as string)),
+];
+
+const baseUrl = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<MyLayout title={`${project.data.title} | Portfolio`} preloadImages={preloadImages}>
+  <section class="article-page project-detail" style={`--project-backdrop: url('${backgroundImage}')`}>
+    <div class="page-shell">
+      <a class="article-back" href={`${baseUrl}portfolio/`}>← All projects</a>
+      <header class="article-header">
+        <p class="article-header__meta">{project.data.tag}</p>
+        <h1>{project.data.title}</h1>
+        <p class="article-header__summary">{project.data.description}</p>
+        <div class="project-roles" aria-label="Project roles">
+          {(project.data.roles ?? []).map((role) => <span>{roleLabels[role as ProjectRole] ?? role}</span>)}
+        </div>
+      </header>
+
       <div class="project-layout">
         <div class="project-main">
           {projectLinks.length > 0 && (
