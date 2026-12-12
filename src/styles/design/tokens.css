@@ -39,7 +39,8 @@
   --ease: cubic-bezier(.2,.7,.2,1);
 
   --chrome-gutter: max(20px, env(safe-area-inset-right));
-  --chrome-control: 48px;
+  --chrome-top: max(18px, env(safe-area-inset-top));
+  --chrome-control: 40px;
   --chrome-gap: 12px;
 }
 

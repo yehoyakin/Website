@@ -83,14 +83,14 @@ body {
 :where(a[href], button:not(:disabled)):hover,
 :where(a[href], button:not(:disabled)):focus-visible {
   scale: 1.025;
-  filter: brightness(1.5);
+  filter: brightness(1.2);
 }
 
 :root[data-mode="night"] a[href]:hover,
 :root[data-mode="night"] a[href]:focus-visible,
 :root[data-mode="night"] button:not(:disabled):hover,
 :root[data-mode="night"] button:not(:disabled):focus-visible {
-  filter: brightness(1.5) !important;
+  filter: brightness(1.2) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -308,6 +308,7 @@ body {
   .action-link--large,
   .retro-link.pixel-frame,
   .home-destination__button,
+  .article-back,
   .article-content a,
   .article-sidebar__group a,
   .site-contact__link,
@@ -326,6 +327,7 @@ body {
   .action-link--large,
   .retro-link.pixel-frame,
   .home-destination__button,
+  .article-back,
   .article-content a,
   .article-sidebar__group a,
   .site-contact__link,
@@ -346,6 +348,7 @@ body {
   .action-link--large,
   .retro-link.pixel-frame,
   .home-destination__button,
+  .article-back,
   .article-content a,
   .article-sidebar__group a,
   .site-contact__link,
@@ -359,6 +362,10 @@ body {
 
 /* Pixel-rounded outlines for controls and links styled as buttons. */
 :root[data-mode] :is(
+  .site-chrome__button,
+  .site-home-link,
+  .mode-toggle,
+  .icon-button,
   button,
   .action-link,
   .action-link--large,
@@ -399,11 +406,91 @@ body {
   );
 }
 
+/* Match every control to the home button: solid theme fill and pixel-cut corners. */
+:root[data-mode] :is(
+  .site-chrome__button,
+  .site-home-link,
+  .mode-toggle,
+  .icon-button,
+  button,
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-content a,
+  .article-sidebar__group a,
+  .site-contact__link,
+  .project-links a,
+  .text-link,
+  .site-footer__links a,
+  .site-footer__credit-button
+) {
+  border: 2px solid #fff;
+  background-color: var(--project-tag-color, var(--accent));
+  background-image: none;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .25);
+  clip-path: polygon(
+    0 6px, 4px 6px, 4px 4px, 6px 4px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 4px,
+    calc(100% - 4px) 4px, calc(100% - 4px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 4px) calc(100% - 6px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 6px) calc(100% - 4px),
+    calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 4px),
+    4px calc(100% - 4px), 4px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+/* Back navigation uses the same compact button treatment as footer credits. */
+:root[data-mode] .article-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border: 2px solid #fff;
+  color: #11151d;
+  background-color: var(--project-tag-color, var(--accent));
+  background-image: none;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .25);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, .55);
+}
+
+:root[data-mode="night"] .article-back {
+  color: #f5f1e8;
+  background-color: var(--project-tag-color-dark, var(--accent-soft));
+}
+
+:root[data-mode="night"] :is(
+  .site-chrome__button,
+  .site-home-link,
+  .mode-toggle,
+  .icon-button,
+  button,
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-back,
+  .article-content a,
+  .article-sidebar__group a,
+  .site-contact__link,
+  .project-links a,
+  .text-link,
+  .site-footer__links a,
+  .site-footer__credit-button
+) {
+  background-color: var(--project-tag-color-dark, var(--accent-soft));
+}
+
 :root[data-mode] :is(
   .action-link,
   .action-link--large,
   .retro-link.pixel-frame,
   .home-destination__button,
+  .article-back,
   .article-content a,
   .article-sidebar__group a,
   .site-contact__link,
@@ -423,4 +510,54 @@ body {
   body { font-size: 14px; }
   .article-content { font-size: 16px; }
   .home-destination__description { font-size: 14px; }
+}
+
+/* Use the sharp, compact back-link shape consistently across all buttons. */
+:root[data-mode] :is(
+  .site-chrome__button,
+  .site-home-link,
+  .mode-toggle,
+  .icon-button,
+  button,
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-back,
+  .article-content a,
+  .article-sidebar__group a,
+  .site-contact__link,
+  .project-links a,
+  .text-link,
+  .site-footer__links a,
+  .site-footer__credit-button
+) {
+  border-radius: 0;
+  clip-path: none;
+  border-color: rgba(255, 255, 255, .5);
+  outline: none;
+  box-shadow: 5px 5px 0 color-mix(
+    in srgb,
+    var(--project-tag-color-dark, var(--accent-soft)) 65%,
+    #000 35%
+  );
+}
+
+:root[data-mode] :is(
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-back,
+  .article-content a,
+  .article-sidebar__group a,
+  .site-contact__link,
+  .project-links a,
+  .text-link,
+  .site-footer__links a,
+  .site-footer__credit-button
+) {
+  min-height: 32px;
+  padding-block: 4px;
+  padding-inline: 8px;
 }

@@ -5,7 +5,6 @@ import { asset, isRemoteUrl } from "../utils/asset";
 import ModeToggle from "../components/shared/ModeToggle.astro";
 import SiteContactPanel from "../components/shared/SiteContactPanel.astro";
 import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
-import Icon from "../components/shared/Icon.astro";
 
 const {
   title = "Joaquin Herrera | Game Developer",
@@ -61,7 +60,9 @@ const pageKind = pathname.includes("/blog")
 
     <div class="site-chrome" aria-label="Site controls">
       <a class="site-chrome__button site-home-link" href={import.meta.env.BASE_URL} aria-label="Go to the main page" title="Home">
-        <Icon name="home" class="site-chrome__icon" />
+        <svg class="site-chrome__icon site-chrome__icon--standard" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+        </svg>
       </a>
       <ModeToggle />
       <SiteContactPanel />

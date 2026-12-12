@@ -3,10 +3,10 @@ import Icon from "./Icon.astro";
 
 const links = [
   { href: "https://github.com/yehoyakin", label: "GitHub", icon: "github", external: true },
-  { href: "https://gitlab.com/yehoyakin", label: "GitLab", icon: "internet", external: true },
-  { href: "https://www.linkedin.com/in/joaqu%C3%ADn-herrera-366b2a175", label: "LinkedIn", icon: "internet", external: true },
+  { href: "https://gitlab.com/yehoyakin", label: "GitLab", external: true },
+  { href: "https://www.linkedin.com/in/joaqu%C3%ADn-herrera-366b2a175", label: "LinkedIn", external: true },
   { href: "https://discord.com/users/399731844825874432", label: "Discord", icon: "discord", external: true },
-  { href: "mailto:joaquinignacio.herrerabriones@email.com", label: "Email", icon: "email", external: false },
+  { href: "mailto:joaquinignacio.herrerabriones@email.com", label: "Email", external: false },
 ];
 ---
 
@@ -20,7 +20,10 @@ const links = [
     aria-controls="site-contact-links"
     title="Contact"
   >
-    <Icon name="contacts" class="site-chrome__icon" />
+    <svg class="site-chrome__icon site-chrome__icon--standard" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" />
+    </svg>
   </button>
 
   <section class="site-contact__panel" id="site-contact-links" aria-label="Contact links">
@@ -33,9 +36,9 @@ const links = [
           target={link.external ? "_blank" : undefined}
           rel={link.external ? "noopener noreferrer" : undefined}
         >
-          <Icon name={link.icon} class="site-contact__icon" />
+          {link.icon && <Icon name={link.icon} class="site-contact__icon" />}
           <span>{link.label}</span>
-          {link.external && <span class="site-contact__external" aria-hidden="true">↗</span>}
+          {!link.icon && <span class="site-contact__external" aria-hidden="true">↗</span>}
         </a>
       ))}
     </div>

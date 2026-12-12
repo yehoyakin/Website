@@ -79,8 +79,8 @@
   top: 50%;
   left: 50%;
   display: grid;
-  width: 64px;
-  height: 44px;
+  width: 48px;
+  height: 32px;
   place-items: center;
   border-radius: 10px;
   background: #f00;
@@ -93,10 +93,10 @@
 .media-gallery__play span {
   width: 0;
   height: 0;
-  margin-left: 4px;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  border-left: 15px solid #fff;
+  margin-left: 1px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid #fff;
 }
 
 .media-gallery__trigger:hover .media-gallery__play,
@@ -110,8 +110,8 @@
   right: 12px;
   bottom: 12px;
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 21px;
+  height: 21px;
   place-items: center;
   color: white;
   background: rgba(0, 0, 0, .65);

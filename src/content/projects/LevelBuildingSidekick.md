@@ -23,7 +23,7 @@ cards:
     actionText: "View on store"
     backgroundImage: ""
     links:
-      - icon: "Handbag"
+      - icon: "unity"
         href: "https://assetstore.unity.com/packages/tools/level-design/level-building-sidekick-308621"
         text: "Unity Asset Store"
 
@@ -38,7 +38,7 @@ scenes:
 order: 1
 
 links:
-  - icon: "Handbag"
+  - icon: "unity"
     text: "Unity Asset Store"
     href: "https://assetstore.unity.com/packages/tools/level-design/level-building-sidekick-308621"
 ---

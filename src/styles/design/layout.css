@@ -6,7 +6,7 @@
 .site-chrome {
   position: fixed;
   z-index: 100;
-  top: max(18px, env(safe-area-inset-top));
+  top: var(--chrome-top);
   right: var(--chrome-gutter);
   display: grid;
   justify-items: center;
@@ -47,10 +47,18 @@
 
 .site-chrome__icon,
 .mode-toggle-icon {
-  width: 30px;
-  height: 30px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
-  image-rendering: pixelated;
+}
+
+.site-chrome__icon--standard,
+.mode-toggle-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .mode-toggle {
@@ -59,8 +67,8 @@
 }
 
 .mode-toggle-icon {
-  width: 40px;
-  height: 40px;
+  width: 22px;
+  height: 22px;
   display: none;
 }
 
@@ -106,8 +114,11 @@
 .site-contact__panel {
   position: absolute;
   top: 0;
-  right: 100%;
-  width: min(270px, calc(100vw - 96px));
+  right: calc(100% + 24px);
+  width: min(270px, calc(100vw - var(--chrome-gutter) - var(--chrome-control) - 36px));
+  max-height: max(0px, calc(100dvh - var(--chrome-top) - 2 * (var(--chrome-control) + var(--chrome-gap)) - 12px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 18px;
   border: 2px solid var(--accent);
   background:
@@ -118,6 +129,16 @@
   pointer-events: none;
   transform: translateX(0);
   transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+
+.site-contact::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 100%;
+  width: 24px;
+  height: 100%;
+  content: "";
 }
 
 :root[data-mode="day"] .site-contact__panel {
@@ -167,9 +188,9 @@
 }
 
 .site-contact__icon {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -238,19 +259,22 @@
 
 @media (max-width: 620px) {
   .site-chrome {
-    top: max(12px, env(safe-area-inset-top));
+    top: var(--chrome-top);
     right: max(12px, env(safe-area-inset-right));
-    gap: 8px;
+    gap: var(--chrome-gap);
   }
 
   :root {
-    --chrome-control: 42px;
+    --chrome-gutter: max(12px, env(safe-area-inset-right));
+    --chrome-top: max(12px, env(safe-area-inset-top));
+    --chrome-control: 34px;
+    --chrome-gap: 8px;
   }
 
   .site-chrome__icon,
   .mode-toggle-icon {
-    width: 27px;
-    height: 27px;
+    width: 15px;
+    height: 15px;
   }
 
   .site-contact {
@@ -259,7 +283,7 @@
   }
 
   .site-contact__panel {
-    width: min(250px, calc(100vw - 78px));
+    width: min(250px, calc(100vw - var(--chrome-gutter) - var(--chrome-control) - 36px));
     padding: 12px;
   }
 

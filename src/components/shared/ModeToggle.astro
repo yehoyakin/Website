@@ -10,8 +10,6 @@
 // deleted — so the switch borrows the two SKY icons it does ship: `weather` for
 // day, `cloud` for night. Behaviour lives in scripts/modeToggle.js; colours in
 // styles/chrome/modeToggleSwitch.css + styles/foundation/dayNightPalette.css.
-import Icon from "./Icon.astro";
-import { defaultIconColor, defaultIconColorNight } from "../../config/icons";
 
 // The switch does NOT follow a page theme: it is the control that changes the
 // mode, so it wears that mode's base colour. Both base colours are assigned in
@@ -27,15 +25,11 @@ import { defaultIconColor, defaultIconColorNight } from "../../config/icons";
   aria-pressed="false"
   title="Switch to night mode"
 >
-  <Icon
-    name="weather"
-    color={defaultIconColor}
-    class="mode-toggle-icon mode-toggle-icon--weather"
-  />
-
-  <Icon
-    name="cloud"
-    color={defaultIconColorNight}
-    class="mode-toggle-icon mode-toggle-icon--cloud"
-  />
+  <svg class="mode-toggle-icon mode-toggle-icon--weather" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+  </svg>
+  <svg class="mode-toggle-icon mode-toggle-icon--cloud" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />
+  </svg>
 </button>
