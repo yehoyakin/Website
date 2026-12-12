@@ -224,7 +224,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 ---
 
-<MyLayout title={`${project.data.title} | Portfolio`} preloadImages={preloadImages}>
+<MyLayout title={`${project.data.title} | Portfolio`} description={project.data.description} preloadImages={preloadImages}>
   <section class="article-page project-detail" style={`--project-backdrop: url('${backgroundImage}')`}>
     <div class="page-shell">
       <a class="article-back" href={`${baseUrl}portfolio/`}>← All projects</a>

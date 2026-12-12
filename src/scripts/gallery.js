@@ -33,6 +33,8 @@ function initializeMediaViewer() {
     media.className = "media-viewer__media";
     stage.replaceChildren(media);
     if (caption) caption.textContent = item.caption || "";
+    viewer.querySelector("[data-viewer-previous]").hidden = currentItems.length < 2;
+    viewer.querySelector("[data-viewer-next]").hidden = currentItems.length < 2;
   }
   function move(amount) {
     if (!currentItems.length) return;

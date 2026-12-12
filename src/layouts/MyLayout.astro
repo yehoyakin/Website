@@ -24,7 +24,6 @@ const preloadHref = (src: string) =>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href={Astro.url.href} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
     {preloads.map((src) => <link rel="preload" as="image" href={preloadHref(src)} />)}
