@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-import { iconPath, iconRegistry } from "./config/icons";
+import { iconPath } from "./config/icons";
 
 const blog = defineCollection({
   loader: glob({
@@ -73,16 +73,8 @@ const blog = defineCollection({
                 z.object({
                   href: z.string(),
                   text: z.string().optional(),
-                  // Icon name from the registry in config/icons.ts, e.g. "Handbag".
-                  icon: z
-                    .string()
-                    .optional()
-                    .refine(
-                      (value) => value === undefined || !!iconPath(value),
-                      {
-                        message: `must be one of: ${Object.values(iconRegistry).join(", ")}`,
-                      },
-                    ),
+                  // Icon names or paths may refer to optional artwork; missing files use the arrow.
+                  icon: z.string().optional(),
                 }),
               )
               .optional(),
