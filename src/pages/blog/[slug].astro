@@ -10,6 +10,8 @@ import BlogContent from "../../components/Blog/BlogContent.astro";
 
 
 import { getCollection } from "astro:content";
+import fs from "node:fs";
+import path from "node:path";
 
 import { asset, isRemoteUrl } from "../../utils/asset";
 import { patternForTheme } from "../../config/patterns";
@@ -370,6 +372,13 @@ const galleryImagesToPreload = [
   ...videos.map((video) => video.poster || videoThumbnailUrl(video.src)),
 ].filter((src): src is string => Boolean(src));
 imagesToPreload.push(...galleryImagesToPreload);
+const resolveLinkIcon = (icon?: string) => {
+  if (!icon) return undefined;
+  const candidate = (icon.includes("/") ? icon.replace(/^\/+/, "") : iconPath(icon)) ?? "";
+  return candidate && fs.existsSync(path.join(process.cwd(), "public", candidate))
+    ? asset(candidate)
+    : undefined;
+};
 ---
 <MyLayout title={`${post.data.title} | Writing`} description={post.data.description} theme={post.data.theme} page="blog" preloadImages={imagesToPreload}>
   <section class="article-page" id="blog-article-section" style={`--theme-pattern: url('${patternForTheme(post.data.theme)}')`}>
@@ -393,7 +402,7 @@ imagesToPreload.push(...galleryImagesToPreload);
               <section class="article-sidebar__group">
                 <h3>{card.title}</h3>
                 {(card.links?.length ? card.links : card.href ? [{href:card.href,text:card.actionText}] : []).map((link) => (
-                  <a href={link.href} target="_blank" rel="noreferrer">{link.icon && <img class="link-service-icon" src={asset(link.icon.includes("/") ? link.icon : iconPath(link.icon) ?? "")} alt="" aria-hidden="true" />}{link.text || "Open"}{!link.icon && <span aria-hidden="true"> ↗</span>}</a>
+                  <a href={link.href} target="_blank" rel="noreferrer">{resolveLinkIcon(link.icon) && <img class="link-service-icon" src={resolveLinkIcon(link.icon)} alt="" aria-hidden="true" />}{link.text || "Open"}{!resolveLinkIcon(link.icon) && <span aria-hidden="true"> ↗</span>}</a>
                 ))}
               </section>
             ))}

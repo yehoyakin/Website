@@ -11,23 +11,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ICON_DIRECTORY = "images/Icons";
-
-/** Every colour the icon set ships in — one sub-folder each. */
-const iconColors = [
-  "Black",
-  "Blue",
-  "Gray",
-  "Green",
-  "Lightblue",
-  "Lightgreen",
-  "Orange",
-  "Pink",
-  "Purple",
-  "Red",
-  "White",
-  "Yellow",
-] as const;
+const ICON_DIRECTORY = "images/PixelNetIcons/round square";
+const iconColors = ["Black", "Blue", "White"] as const;
 
 export type IconColor = (typeof iconColors)[number];
 
@@ -113,46 +98,7 @@ export function iconColorForTheme(theme?: string): IconColor {
  * resolves to public/images/Icons/Green/Calendar_Green.webp for the Green
  * colour.
  */
-export const iconRegistry = {
-  // Content icons (referenced from .md frontmatter).
-  calendar: "Calendar",
-  clock: "Clock",
-  cloud: "Cloud",
-  coffee: "Coffee",
-  controller: "Controller",
-  "controller-retro": "Controller Retro",
-  document: "Document",
-  handbag: "Handbag",
-  home: "House",
-  laptop: "Laptop",
-  phone: "Phone",
-  radio: "Radio",
-
-  // Site chrome — the day / night switch, social links and carousel arrows,
-  // so components ask for these by meaning instead of by artwork file.
-
-  // The switch borrows the set's two SKY icons: the artwork has no sun or moon,
-  // and the generated one-off glyphs that used to fill that gap were deleted.
-  // `weather` is the brighter of the two, so it marks day; `cloud` marks night.
-  weather: "Weather",
-  cloud: "Cloud",
-  contacts: "Contacts",
-  email: "Email",
-  internet: "Internet",
-  // Directional glyphs. The names stay "arrow-*" because that is what the
-  // components ask for; the artwork is the set's framed Triangle, the original
-  // arrows. The generated `Arrow *` files were deleted.
-  "arrow-left": "Triangle Left",
-  "arrow-right": "Triangle Right",
-  "arrow-up": "Triangle Up",
-  "arrow-down": "Triangle Down",
-
-  // Theme-aware close glyph for overlays: the icon set ships a letter X in each
-  // colour, so this gives the gallery's lightbox the same palette treatment as
-  // the rest of the chrome without introducing a one-off custom asset.
-  close: "Letter X",
-  x: "Letter X",
-} as const;
+export const iconRegistry = {} as const;
 
 type IconName = keyof typeof iconRegistry;
 
@@ -222,18 +168,7 @@ export const iconPath = (
     return trimmed.replace(/^\/+/, "");
   }
 
-  const file = iconRegistry[normalizeIconName(trimmed) as IconName];
-
-  // Not a generic-set name: a brand glyph answers the same ask, so content
-   // and components can name a network by meaning ("github", "discord")
-   // instead of repeating the artwork path. (netIconPath is declared below
-   // but only ever runs here, after the module is initialised.)
-  if (!file) return netIconPath(trimmed);
-
-  const folder = isIconColor(color) ? color : defaultIconColor;
-  const dir = `${ICON_DIRECTORY}/${folder}`;
-
-  return `${dir}/${matchFile(dir, `${file}_${folder}.webp`)}`;
+  return netIconPath(trimmed);
 };
 
 // ── Link icons (PixelNetIcons) ────────────────────────────────────────────
@@ -289,7 +224,9 @@ const netIconPath = (brand?: string): string | undefined => {
 
   if (!file) return undefined;
 
-  return `${NET_ICON_DIRECTORY}/${matchFile(NET_ICON_DIRECTORY, `${file}.webp`)}`;
+  const matched = matchFile(NET_ICON_DIRECTORY, `${file}.webp`);
+  if (matched === `${file}.webp`) return undefined;
+  return `${NET_ICON_DIRECTORY}/${matched}`;
 };
 
 /** Host fragments → brand key, longest-first so sub-domains still match. */

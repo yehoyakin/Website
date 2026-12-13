@@ -1,5 +1,7 @@
 ---
 import MyLayout from "../../layouts/MyLayout.astro";
+import fs from "node:fs";
+import path from "node:path";
 import MediaGallery from "../../components/shared/MediaGallery.astro";
 import { getCollection } from "astro:content";
 import { asset } from "../../utils/asset";
@@ -54,6 +56,13 @@ const projectScenes = (project.data.scenes ?? []).map((scene) => ({
 const scenes = projectScenes.map((s) => s.image);
 const videos = project.data.videos ?? [];
 const projectLinks = project.data.links ?? [];
+const resolveLinkIcon = (icon?: string) => {
+  if (!icon) return undefined;
+  const candidate = (icon.includes("/") ? icon.replace(/^\/+/, "") : iconPath(icon)) ?? "";
+  return candidate && fs.existsSync(path.join(process.cwd(), "public", candidate))
+    ? asset(candidate)
+    : undefined;
+};
 
  // Clean up a caption string: strip quotes (straight or curly), HTML entities, trim.
 function cleanCaption(raw: string): string {
@@ -250,7 +259,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
             <h2 class="project-header-link-panel__title">Links</h2>
             <nav class="project-links">
             {projectLinks.map((link) => (
-              <a href={link.href} target="_blank" rel="noreferrer">{link.icon && <img class="link-service-icon" src={asset(link.icon.includes("/") ? link.icon : iconPath(link.icon) ?? "")} alt="" aria-hidden="true" />}{link.text}{!link.icon && <span aria-hidden="true"> ↗</span>}</a>
+              <a href={link.href} target="_blank" rel="noreferrer">{resolveLinkIcon(link.icon) && <img class="link-service-icon" src={resolveLinkIcon(link.icon)} alt="" aria-hidden="true" />}{link.text}{!resolveLinkIcon(link.icon) && <span aria-hidden="true"> ↗</span>}</a>
             ))}
             </nav>
           </aside>
