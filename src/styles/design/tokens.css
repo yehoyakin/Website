@@ -21,7 +21,7 @@
   --accent-soft: #e7dacf;
   --blue: #8bc9f1;
   --blue-soft: #203e55;
-  --shadow: rgba(0, 0, 0, .42);
+  --shadow: rgb(189 189 189 / 0.42);
 
   --font-display: "Bold Pixels";
   --font-pixel: "Bold Pixels";
@@ -49,12 +49,12 @@
   --page: #e8edf2;
   --surface: rgba(248, 250, 252, .88);
   --surface-raised: rgba(232, 238, 245, .94);
-  --ink: #202a38;
-  --muted: #475668;
+  --ink: #000000;
+  --muted: #222528;
   --line: rgba(32, 42, 56, .24);
   --accent: #e4a82e;
   --accent-soft: #000000;
   --blue: #246d9e;
   --blue-soft: #d5e8f5;
-  --shadow: rgba(20, 32, 48, .2);
+  --shadow: rgb(255 255 255);
 }

@@ -26,36 +26,41 @@
   .text-link,
   .site-footer__links a
 ) {
-  --project-tag-color-darker: color-mix(in srgb, var(--project-tag-color-dark) 33%, black);
+  --project-tag-color-darker: color-mix(in srgb, var(--project-tag-color) 33%, black);
+  --project-tag-color-clearer: color-mix(in srgb, var(--project-tag-color) 33%, white);
+  --project-tag-color-clear: color-mix(in srgb, var(--project-tag-color) 15%, white);
+  
   --gradient-day-panel: linear-gradient(
-    180deg,
-    var(--project-tag-color) 5%,
-    var(--project-tag-color-dark) 25%,
-    var(--project-tag-color-darker) 75%,
-    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+          180deg,
+          var(--project-tag-color) 0%,
+          color-mix(in srgb, var(--project-tag-color) 65%, var(--project-tag-color-clear)) 1%,
+          color-mix(in srgb, var(--project-tag-color-clear) 70%, var(--project-tag-color-clearer)) 25%,
+          color-mix(in srgb, var(--project-tag-color-clearer) 75%, white) 30%,
+          color-mix(in srgb, var(--project-tag-color-clearer) 33%, white) 100%
   );
+
   --gradient-day-screen: linear-gradient(
-    180deg,
-    var(--project-tag-color) 5%,
-    var(--project-tag-color-dark) 25%,
-    var(--project-tag-color-darker) 75%,
-    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+          180deg,
+          var(--project-tag-color) 1%,
+          color-mix(in srgb, var(--project-tag-color-clear) 65%, var(--project-tag-color-clearer)) 10%,
+          color-mix(in srgb, var(--project-tag-color-clearer) 80%, white) 30%,
+          color-mix(in srgb, var(--project-tag-color-clearer) 33%, white) 100%
   );
+  
   --gradient-night-panel: linear-gradient(
-    180deg,
-    var(--project-tag-color) 0%,
-    var(--project-tag-color-dark) 5%,
-    var(--project-tag-color-darker) 25%,
-    var(--project-tag-color-darker) 55%,
-    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+         180deg,
+          var(--project-tag-color) 0%,
+          color-mix(in srgb, var(--project-tag-color) 65%, var(--project-tag-color-dark)) 1%,
+          color-mix(in srgb, var(--project-tag-color-dark) 70%, var(--project-tag-color-darker)) 25%,
+          color-mix(in srgb, var(--project-tag-color-darker) 75%, black) 30%,
+          color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
   );
   --gradient-night-screen: linear-gradient(
-    180deg,
-    var(--project-tag-color) 0%,
-    var(--project-tag-color-dark) 5%,
-    var(--project-tag-color-darker) 25%,
-    var(--project-tag-color-darker) 55%,
-    color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
+          180deg,
+          var(--project-tag-color) 1%,
+          color-mix(in srgb, var(--project-tag-color-dark) 65%, var(--project-tag-color-darker)) 10%,
+          color-mix(in srgb, var(--project-tag-color-darker) 80%, black) 30%,
+          color-mix(in srgb, var(--project-tag-color-darker) 33%, black) 100%
   );
   --surface-gradient-panel: var(--gradient-day-panel);
   --surface-gradient-screen: var(--gradient-day-screen);
