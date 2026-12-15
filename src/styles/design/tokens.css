@@ -84,13 +84,13 @@
 
   --ink: color-mix(
           in srgb,
-          var(--project-tag-color-dark) 15%,
+          var(--project-tag-color-darker) 12%,
           #202938
   );
 
   --muted: color-mix(
           in srgb,
-          var(--project-tag-color-dark) 28%,
+          var(--project-tag-color-darker) 200%,
           #586477
   );
 
@@ -113,7 +113,7 @@
 
   --shadow: rgb(35 48 65 / .16);
 
-  --text-shadow-opposite: #fff8ee;
+  --text-shadow-opposite: rgb(255 255 255 / 0.6);
   --text-shadow-panel: #fff8ee;
 }
 
@@ -126,13 +126,13 @@
 
   --ink: color-mix(
           in srgb,
-          var(--project-tag-color-clearer) 10%,
+          var(--project-tag-color-clearer) 12%,
           #f5f1e8
   );
 
   --muted: color-mix(
           in srgb,
-          var(--project-tag-color-clear) 18%,
+          var(--project-tag-color-clearer) 80%,
           #c3cbd8
   );
 

@@ -29,13 +29,17 @@ body {
 
 .page-kicker,
 .card-meta,
-.article-header__meta,
 .article-back,
 .project-card__index,
 .article-sidebar h2,
 .article-sidebar__group h3,
 .project-roles span {
   font-size: 11px;
+}
+
+.article-header__meta,
+.article-header__meta time {
+  font-size: 16px;
 }
 
 .project-card__arrow { font-size: 20px; }
@@ -870,7 +874,8 @@ i {
 :root[data-mode="day"] b,
 :root[data-mode="day"] em,
 :root[data-mode="day"] i {
-  color: var(--project-tag-color-dark, var(--accent-soft));
+  color: var(--project-tag-color-clear, var(--project-tag-color));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
 }
 
 /* Project roles: tag-style labels (not buttons/panels). */

@@ -179,9 +179,10 @@
 
   --gradient-day-panel: linear-gradient(
           180deg,
-          color-mix(in srgb, var(--project-tag-color) 34%, white) 0%,
-          color-mix(in srgb, var(--project-tag-color) 22%, white) 45%,
-          color-mix(in srgb, var(--project-tag-color) 14%, white) 100%
+          var(--project-tag-color-darker) 25%,
+          color-mix(in srgb, var(--project-tag-color-darker) 10%,  var(--project-tag-color)) 60%,
+          color-mix(in srgb, var(--project-tag-color) 50%, white) 90%,
+          color-mix(in srgb, var(--project-tag-color) 25%, white) 100%
   );
 
   --gradient-day-screen: linear-gradient(

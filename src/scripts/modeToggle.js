@@ -21,5 +21,13 @@ document.addEventListener("click", (event) => {
   applyMode(next);
   try { localStorage.setItem(key, next); } catch {}
 });
+// Follow the navigator/OS theme live when the user hasn't manually chosen.
+const mq = matchMedia("(prefers-color-scheme: dark)");
+const onSchemeChange = (e) => {
+  try { if (localStorage.getItem(key)) return; } catch {}
+  applyMode(e.matches ? "night" : "day");
+};
+if (mq.addEventListener) mq.addEventListener("change", onSchemeChange);
+else if (mq.addListener) mq.addListener(onSchemeChange);
 document.addEventListener("astro:after-swap", () => applyMode(readMode()));
 applyMode(readMode());

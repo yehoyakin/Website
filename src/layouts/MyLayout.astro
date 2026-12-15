@@ -49,6 +49,14 @@ const pageKind = pathname.includes("/blog")
       } catch {
         document.documentElement.dataset.mode = "day";
       }
+      try {
+        const vp = localStorage.getItem("viewport-mode");
+        if (vp === "desktop") {
+          const m = document.querySelector('meta[name="viewport"]');
+          if (m) m.setAttribute("content", "width=1280");
+          document.documentElement.dataset.viewport = "desktop";
+        }
+      } catch {}
     </script>
     <ClientRouter />
   </head>
@@ -89,11 +97,13 @@ const pageKind = pathname.includes("/blog")
         <a class="action-link site-footer__credit-button" href="https://www.deviantart.com/kirokaze/gallery" target="_blank" rel="noreferrer"><img class="link-service-icon" src={asset("images/PixelNetIcons/round square/deviantart112.webp")} alt="" aria-hidden="true" />Pixel art by Kirokaze</a>
         <a class="action-link site-footer__credit-button" href="https://yukipixels.itch.io/" target="_blank" rel="noreferrer"><img class="link-service-icon" src={asset("images/PixelNetIcons/round square/itch112.webp")} alt="" aria-hidden="true" />Font by Yukipixels</a>
         <a class="action-link site-footer__credit-button" href="https://kenney-assets.itch.io/" target="_blank" rel="noreferrer"><img class="link-service-icon" src={asset("images/PixelNetIcons/round square/itch112.webp")} alt="" aria-hidden="true" />Patterns by Kenney</a>
+        <button class="action-link site-footer__credit-button site-footer__viewport-toggle" id="viewport-toggle" type="button" aria-pressed="false" title="Switch to desktop site view">Desktop site</button>
       </nav>
     </footer>
 
     <script>
       import "../scripts/modeToggle.js";
+      import "../scripts/viewportMode.js";
       import "../scripts/gallery.js";
       import "../scripts/articleEffects.js";
       import "../scripts/contactPanel.js";
