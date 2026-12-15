@@ -124,6 +124,7 @@ body {
 :root[data-mode="day"] .article-sidebar__group a,
 :root[data-mode="day"] .project-links a {
   color: #20232a !important;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
   border: 1px solid var(--project-tag-color-dark, var(--accent-soft));
   background-color: var(--project-tag-color, var(--accent));
   background-image: linear-gradient(
@@ -138,6 +139,7 @@ body {
 :root[data-mode="night"] .article-sidebar__group a,
 :root[data-mode="night"] .project-links a {
   color: #f5f1e8 !important;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
   border: 1px solid var(--project-tag-color-dark, var(--accent-soft));
   background-color: var(--project-tag-color, var(--accent));
   background-image: linear-gradient(
@@ -187,6 +189,8 @@ body {
 :root[data-mode="day"] .site-footer__credits .site-footer__credit-button {
   background-color: #865b19 !important;
   background-image: linear-gradient(180deg, #ffcf4d 0%, #a98232 34%, #865b19 100%) !important;
+  color: #11151d;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 /* Themed surfaces share four gradients: day/night, each panel-sized or
@@ -455,7 +459,7 @@ body {
   font-size: 12px;
   line-height: 1.4;
   letter-spacing: .04em;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, .55);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 :root[data-mode="night"] .article-back {
@@ -512,6 +516,187 @@ body {
   .home-destination__description { font-size: 14px; }
 }
 
+/* Fonts that swap tint between day/night get a hard 1px pixel shadow
+   (no blur) in the opposite mode's tint for legibility. */
+:root[data-mode] :is(
+  .site-home-link,
+  .site-contact__link,
+  .action-link,
+  .action-link--large,
+  .retro-link.pixel-frame,
+  .home-destination__button,
+  .article-back,
+  .article-sidebar__group a,
+  .project-links a,
+  .text-link,
+  .site-footer__links a,
+  .site-footer__credit-button,
+  .article-content a
+) {
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
+}
+
+/* "Popup" gradient background: simple smooth gradient from color to darker version.
+   Soft = lower vibrancy, Strong = full vibrancy. */
+:root[data-mode] :is(
+  .project-card,
+  .article-card,
+  .latest-article
+),
+:root[data-mode] .project-contributions-panel .project-contribution,
+:root[data-mode] .article-content .project-contribution,
+:root[data-mode] .article-list,
+:root[data-mode][data-theme^="--theme-"] .project-contributions-panel .project-contribution,
+:root[data-mode][data-theme^="--theme-"] .article-content .project-contribution,
+:root[data-mode][data-theme^="--theme-"] .article-list,
+:root[data-mode] .media-gallery__item,
+:root[data-mode][data-theme^="--theme-"] .media-gallery__item,
+:root[data-mode="day"] :is(
+  .project-card,
+  .article-card,
+  .latest-article
+),
+:root[data-mode="day"] .project-contributions-panel .project-contribution,
+:root[data-mode="day"] .article-list,
+:root[data-mode="day"] .media-gallery__item,
+:root[data-mode="day"][data-theme^="--theme-"] .project-contributions-panel .project-contribution,
+:root[data-mode="day"][data-theme^="--theme-"] .article-content .project-contribution,
+:root[data-mode="day"][data-theme^="--theme-"] .article-list,
+:root[data-mode="day"][data-theme^="--theme-"] .media-gallery__item,
+:root[data-mode="night"] :is(
+  .project-card,
+  .article-card,
+  .latest-article
+),
+:root[data-mode="night"] .project-contributions-panel .project-contribution,
+:root[data-mode="night"] .article-list,
+:root[data-mode="night"] .media-gallery__item,
+:root[data-mode="night"][data-theme^="--theme-"] .project-contributions-panel .project-contribution,
+:root[data-mode="night"][data-theme^="--theme-"] .article-content .project-contribution,
+:root[data-mode="night"][data-theme^="--theme-"] .article-list,
+:root[data-mode="night"][data-theme^="--theme-"] .media-gallery__item {
+  --surface-gradient-panel: var(--gradient-popup-strong);
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+  background-image: var(--gradient-popup-strong) !important;
+}
+
+/* Themed surfaces paint the gradient on ::after (above the element bg). Override it. */
+:root[data-mode] :is(
+  .project-card,
+  .article-card,
+  .latest-article
+)::after,
+:root[data-mode] .project-contributions-panel .project-contribution::after,
+:root[data-mode] .article-content .project-contribution::after,
+:root[data-mode] .article-list::after,
+:root[data-mode] .media-gallery__item::after,
+:root[data-mode][data-theme^="--theme-"] .project-contributions-panel .project-contribution::after,
+:root[data-mode][data-theme^="--theme-"] .article-content .project-contribution::after,
+:root[data-mode][data-theme^="--theme-"] .article-list::after,
+:root[data-mode][data-theme^="--theme-"] .media-gallery__item::after,
+:root[data-mode="day"] :is(
+  .project-card,
+  .article-card,
+  .latest-article
+)::after,
+:root[data-mode="day"] .project-contributions-panel .project-contribution::after,
+:root[data-mode="day"] .article-content .project-contribution::after,
+:root[data-mode="day"] .article-list::after,
+:root[data-mode="day"] .media-gallery__item::after,
+:root[data-mode="day"][data-theme^="--theme-"] .project-contributions-panel .project-contribution::after,
+:root[data-mode="day"][data-theme^="--theme-"] .article-content .project-contribution::after,
+:root[data-mode="day"][data-theme^="--theme-"] .article-list::after,
+:root[data-mode="day"][data-theme^="--theme-"] .media-gallery__item::after,
+:root[data-mode="night"] :is(
+  .project-card,
+  .article-card,
+  .latest-article
+)::after,
+:root[data-mode="night"] .project-contributions-panel .project-contribution::after,
+:root[data-mode="night"] .article-content .project-contribution::after,
+:root[data-mode="night"] .article-list::after,
+:root[data-mode="night"] .media-gallery__item::after,
+:root[data-mode="night"][data-theme^="--theme-"] .project-contributions-panel .project-contribution::after,
+:root[data-mode="night"][data-theme^="--theme-"] .article-content .project-contribution::after,
+:root[data-mode="night"][data-theme^="--theme-"] .article-list::after,
+:root[data-mode="night"][data-theme^="--theme-"] .media-gallery__item::after {
+  background: var(--gradient-popup-strong) !important;
+  background-image: var(--gradient-popup-strong) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+  opacity: 1;
+}
+
+:root[data-mode] :is(
+  .site-contact__link,
+  .article-sidebar__group a,
+  .project-links a
+),
+:root[data-mode][data-theme^="--theme-"] :is(
+  .article-sidebar__group a,
+  .project-links a
+),
+:root[data-mode="day"] :is(
+  .site-contact__link,
+  .article-sidebar__group a,
+  .project-links a
+),
+:root[data-mode="night"] :is(
+  .site-contact__link,
+  .article-sidebar__group a,
+  .project-links a
+),
+:root[data-mode="day"][data-theme^="--theme-"] :is(
+  .article-sidebar__group a,
+  .project-links a
+),
+:root[data-mode="night"][data-theme^="--theme-"] :is(
+  .article-sidebar__group a,
+  .project-links a
+) {
+  --surface-gradient-panel: var(--gradient-popup-soft);
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+  background-image: var(--gradient-popup-soft) !important;
+}
+
+/* Panels that hold link buttons (containers). */
+:root[data-mode] .project-links,
+:root[data-mode] .site-contact__panel,
+:root[data-mode] .project-header-link-panel,
+:root[data-mode] .article-sidebar,
+:root[data-mode][data-theme^="--theme-"] .project-links,
+:root[data-mode][data-theme^="--theme-"] .project-header-link-panel,
+:root[data-mode][data-theme^="--theme-"] .article-sidebar,
+:root[data-mode="day"] .site-contact__panel,
+:root[data-mode="night"] .site-contact__panel {
+  --surface-gradient-panel: var(--gradient-popup-soft);
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+  background-image: var(--gradient-popup-soft) !important;
+}
+:root[data-mode] .site-contact__panel::after,
+:root[data-mode="day"] .site-contact__panel::after,
+:root[data-mode="night"] .site-contact__panel::after,
+:root[data-mode] .project-header-link-panel::after,
+:root[data-mode] .article-sidebar::after {
+  background: var(--gradient-popup-soft) !important;
+  background-image: var(--gradient-popup-soft) !important;
+  filter: none !important;
+}
+
+/* Enumerated/list panels in body text (markdown ul/ol). */
+:root[data-mode] .article-content ul:not(.project-contribution ul):not(.article-list),
+:root[data-mode] .article-content ol:not(.project-contribution ol):not(.article-list),
+:root[data-mode][data-theme^="--theme-"] .article-content ul:not(.project-contribution ul):not(.article-list),
+:root[data-mode][data-theme^="--theme-"] .article-content ol:not(.project-contribution ol):not(.article-list) {
+  margin: 1.5em 0;
+  padding: 22px 26px 22px 46px;
+  border-left: 3px solid var(--project-tag-color, var(--accent));
+  background: var(--gradient-popup-soft) !important;
+  background-image: var(--gradient-popup-soft) !important;
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+}
+
 /* Use the sharp, compact back-link shape consistently across all buttons. */
 :root[data-mode] :is(
   .site-chrome__button,
@@ -560,4 +745,107 @@ body {
   min-height: 32px;
   padding-block: 4px;
   padding-inline: 8px;
+}
+
+/* Final override: ensure popup gradients win over screen/panel gradients. */
+:root[data-mode] :is(.project-card, .article-card, .latest-article),
+:root[data-mode] .project-contributions-panel .project-contribution,
+:root[data-mode] .article-content .project-contribution,
+:root[data-mode] .media-gallery__item,
+:root[data-mode][data-theme^="--theme-"] .project-contributions-panel .project-contribution,
+:root[data-mode][data-theme^="--theme-"] .article-content .project-contribution,
+:root[data-mode][data-theme^="--theme-"] .media-gallery__item {
+  background-image: var(--gradient-popup-strong) !important;
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+}
+:root[data-mode] :is(.project-card, .article-card, .latest-article)::after,
+:root[data-mode] .project-contributions-panel .project-contribution::after,
+:root[data-mode] .article-content .project-contribution::after,
+:root[data-mode] .media-gallery__item::after,
+:root[data-mode][data-theme^="--theme-"] .project-contributions-panel .project-contribution::after,
+:root[data-mode][data-theme^="--theme-"] .article-content .project-contribution::after,
+:root[data-mode][data-theme^="--theme-"] .media-gallery__item::after,
+:root[data-mode="day"] :is(.project-card, .article-card, .latest-article)::after,
+:root[data-mode="day"] .project-contributions-panel .project-contribution::after,
+:root[data-mode="day"] .article-content .project-contribution::after,
+:root[data-mode="day"] .media-gallery__item::after {
+  background: var(--gradient-popup-strong) !important;
+  background-image: var(--gradient-popup-strong) !important;
+  filter: none !important;
+}
+:root[data-mode] .site-contact__link,
+:root[data-mode] .article-sidebar__group a,
+:root[data-mode] .project-links a,
+:root[data-mode][data-theme^="--theme-"] .article-sidebar__group a,
+:root[data-mode][data-theme^="--theme-"] .project-links a,
+:root[data-mode="day"] .site-contact__link,
+:root[data-mode="day"] .article-sidebar__group a,
+:root[data-mode="day"] .project-links a,
+:root[data-mode="night"] .site-contact__link,
+:root[data-mode="night"] .article-sidebar__group a,
+:root[data-mode="night"] .project-links a {
+  background-image: var(--gradient-popup-soft) !important;
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+}
+
+/* Moving pattern on popup-gradient panels.
+   80% transparent = opacity 0.2 (almost invisible) but still moving. */
+:root[data-mode] :is(
+  .site-contact__panel,
+  .project-header-link-panel,
+  .project-links,
+  .article-sidebar,
+  .article-list,
+  .project-card,
+  .article-card,
+  .latest-article,
+  .project-contribution,
+  .media-gallery__item
+),
+:root[data-mode] .article-content ul:not(.project-contribution ul):not(.article-list),
+:root[data-mode] .article-content ol:not(.project-contribution ol):not(.article-list) {
+  isolation: isolate;
+}
+:root[data-mode] :is(
+  .project-header-link-panel,
+  .project-links,
+  .article-list,
+  .project-card,
+  .article-card,
+  .latest-article,
+  .project-contribution,
+  .media-gallery__item
+),
+:root[data-mode] .article-content ul:not(.project-contribution ul):not(.article-list),
+:root[data-mode] .article-content ol:not(.project-contribution ol):not(.article-list) {
+  position: relative;
+}
+/* .site-contact__panel is absolute and .article-sidebar is sticky - keep their positioning. */
+
+:root[data-mode] :is(
+  .site-contact__panel,
+  .project-header-link-panel,
+  .project-links,
+  .article-sidebar,
+  .article-list,
+  .project-card,
+  .article-card,
+  .latest-article,
+  .project-contribution,
+  .media-gallery__item
+)::before,
+:root[data-mode] .article-content ul:not(.project-contribution ul):not(.article-list)::before,
+:root[data-mode] .article-content ol:not(.project-contribution ol):not(.article-list)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  content: "";
+  background-image: var(--theme-pattern, none);
+  background-repeat: repeat;
+  background-size: 256px;
+  mix-blend-mode: screen;
+  opacity: 0.2 !important;
+  pointer-events: none;
+  animation: surface-pattern-drift 36s linear infinite !important;
 }

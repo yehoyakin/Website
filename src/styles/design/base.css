@@ -20,11 +20,13 @@ b {
   font-weight: 700;
   -webkit-text-stroke: .35px currentColor;
   text-shadow: .5px 0 currentColor, -.35px 0 currentColor;
+  color: var(--project-tag-color, var(--accent));
 }
 
 em,
 i {
   font-style: oblique 12deg;
+  color: var(--project-tag-color, var(--accent));
 }
 
 body {

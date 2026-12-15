@@ -22,6 +22,10 @@
   --blue: #8bc9f1;
   --blue-soft: #203e55;
   --shadow: rgb(189 189 189 / 0.42);
+  /* Opposite-mode tint used for hard pixel text shadows on day/night-swapped fonts. */
+  --text-shadow-opposite: #000000;
+  /* Size-relative hard pixel drop shadow (downward-right, adjacent). */
+  --pixel-shadow: 0.08em;
 
   --font-display: "Bold Pixels";
   --font-pixel: "Bold Pixels";
@@ -57,4 +61,8 @@
   --blue: #246d9e;
   --blue-soft: #d5e8f5;
   --shadow: rgb(255 255 255);
+  /* Opposite-mode tint used for hard pixel text shadows on day/night-swapped fonts. */
+  --text-shadow-opposite: #f5f1e8;
+  /* Size-relative hard pixel drop shadow (downward-right, adjacent). */
+  --pixel-shadow: 0.08em;
 }

@@ -152,6 +152,7 @@
   padding: .08em .12em 0 0;
   color: var(--accent);
   font: 900 3.4em/.8 var(--font-display);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-dark, var(--accent-soft));
 }
 
 .article-list {

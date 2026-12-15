@@ -78,8 +78,9 @@
   position: absolute;
   z-index: 1;
   bottom: 14px;
-  color: white;
+  color: #f5f1e8;
   font: 800 11px var(--font-display);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 #000000;
 }
 
 .project-card__index {
@@ -197,7 +198,7 @@
 .article-card .card-meta,
 .article-card time,
 .latest-article time {
-  color: color-mix(in srgb, white 55%, var(--project-tag-color));
+  color: color-mix(in srgb, var(--ink) 70%, var(--project-tag-color));
 }
 
 .project-card .card-meta,
@@ -221,10 +222,12 @@
 .article-card h2,
 .latest-article h3 {
   color: var(--project-tag-color);
-  text-shadow: 2px 2px 0 #080b10, 3px 3px 7px rgba(0, 0, 0, .82);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
-/* Keep text legible whenever it sits directly over page artwork. */
+/* Keep text legible whenever it sits directly over page artwork.
+   Hard pixel shadow (no blur) uses the opposite day/night tint.
+   Size-relative (em) so small labels don't get an oversized offset. */
 .home-hero__copy,
 .home-hero__copy h1,
 .home-hero__description,
@@ -238,7 +241,8 @@
 .article-back,
 .article-end-note,
 .project-media .page-kicker {
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, .9), 0 3px 10px rgba(0, 0, 0, .85);
+  --pixel-shadow: 0.08em;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 .article-header h1,
@@ -252,13 +256,14 @@
 .article-sidebar__group h3,
 .about-panel__copy h2,
 .latest-article__copy h3 {
-  text-shadow: 2px 2px 0 #080b10, 3px 3px 8px rgba(0, 0, 0, .88);
+  text-shadow: 2px 2px 0 var(--text-shadow-opposite);
 }
 
 .project-card > p:not(.card-meta),
 .article-card > p:not(.card-meta),
 .latest-article__copy p {
-  color: color-mix(in srgb, white 82%, var(--project-tag-color) 18%);
+  color: color-mix(in srgb, var(--ink) 86%, var(--project-tag-color) 14%);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 .project-card:hover .project-card__image,
@@ -331,7 +336,8 @@
 :root[data-mode="night"] .text-link,
 :root[data-mode="night"] .site-footer__links a {
   color: #f5f1e8 !important;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, .9);
+  --pixel-shadow: 0.08em;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
   background-color: var(--project-tag-color, var(--accent));
   background-image: linear-gradient(180deg,
     color-mix(in srgb, color-mix(in srgb, var(--project-tag-color, var(--accent)) 28%, white) 67%, black) 0%,
@@ -343,6 +349,8 @@
 :root[data-mode="night"] .site-footer__credits .site-footer__credit-button {
   background-color: #865b19;
   background-image: linear-gradient(180deg, #aa913f 0%, #a98232 34%, #865b19 100%);
+  color: #f5f1e8;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 :root[data-theme^="--theme-"] .article-sidebar,
@@ -506,14 +514,14 @@
 :root[data-theme^="--theme-"] .article-content b,
 :root[data-theme^="--theme-"] .article-content em,
 :root[data-theme^="--theme-"] .article-content i {
-  color: color-mix(in srgb, var(--project-tag-color) 86%, white 14%);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, .85);
+  color: var(--project-tag-color, var(--accent));
+  text-shadow: none;
 }
 
 :root[data-theme^="--theme-"] .project-detail .article-header__meta,
 :root[data-theme^="--theme-"] .project-detail .project-roles span {
   color: #fff;
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, .72), 0 2px 6px rgba(0, 0, 0, .8);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 .article-header__meta,

@@ -36,7 +36,7 @@
   color: var(--ink);
   text-decoration: none;
   font: 800 22px/1 var(--font-display);
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 .site-chrome__button:hover,
@@ -121,8 +121,7 @@
   overscroll-behavior: contain;
   padding: 18px;
   border: 2px solid var(--accent);
-  background:
-    linear-gradient(180deg, rgba(39, 48, 62, .97), rgba(11, 16, 25, .98));
+  background: var(--gradient-popup-soft);
   box-shadow: 7px 7px 0 rgba(0, 0, 0, .34);
   opacity: 0;
   visibility: hidden;
@@ -142,7 +141,7 @@
 }
 
 :root[data-mode="day"] .site-contact__panel {
-  background: linear-gradient(180deg, rgba(250, 251, 252, .98), rgba(220, 230, 240, .98));
+  background: var(--gradient-popup-soft);
 }
 
 .site-contact:hover .site-contact__panel,
