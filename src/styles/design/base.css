@@ -19,14 +19,22 @@ strong,
 b {
   font-weight: 700;
   -webkit-text-stroke: .35px currentColor;
-  text-shadow: .5px 0 currentColor, -.35px 0 currentColor;
   color: var(--project-tag-color, var(--accent));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
 }
 
 em,
 i {
   font-style: oblique 12deg;
   color: var(--project-tag-color, var(--accent));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
+}
+
+:root[data-mode="day"] strong,
+:root[data-mode="day"] b,
+:root[data-mode="day"] em,
+:root[data-mode="day"] i {
+  color: var(--project-tag-color-dark, var(--accent-soft));
 }
 
 body {

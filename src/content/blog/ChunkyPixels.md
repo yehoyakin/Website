@@ -284,7 +284,17 @@ scenes:
   - image: "images/blog/ChunkyPixels/starven.webp"
   - image: "images/blog/ChunkyPixels/automatonheart.webp"
 
+videos:
+  - src: "https://www.youtube.com/watch?v=PkNRlRoxH10"
+    title: "Dawn of Souls - longplay; Check it to see that beautiful pixel art!"
+  - src: "https://youtu.be/Vke_g3-jgWU?t=404"
+    title: "Symphony of the Night on the PS5; Gaze upon the detailed pixel art and the killer soundtrack."
+  - src: "https://www.youtube.com/watch?v=vH-D6GdkyCw"
+    title: "Video on Super Mario's limitations"
 
+
+ 
+ 
 ---
 
 [background[0]]
@@ -315,7 +325,8 @@ moustache, his cap, his clothes, were all part of limitations, *how do you repre
 [gallery
 {image[3], "I can't think of more optimal way to distribute pixels and make mario."},
 {image[5], "You can see the bush and the cloud are the same."},
-{image[4], "The design stuck, but with more pixels!"}]
+{image[4], "The design stuck, but with more pixels!"},
+{video[2]}]
 
 ## Dawn of Souls...
 [background[3]]
@@ -326,9 +337,10 @@ In final fantasy, receiving fire damage in the volcano blinks the screen red, wa
 [gallery
 {image[6], "Imagination doing some heavy lifting here. great contrast between level and npcs"},
 {image[7], "The overworld and level style differences help with the sense of scale."},
-{image[3], "Combat in the GBA remaster."},
+{image[8], "Combat in the GBA remaster."},
 {image[10], "Outside volcano dungeon."},
 {image[9], "Inside volcano dungeon HOT HOT!. Walking over the lava deals fire damage to the whole party."},
+{video[0]}]
 
 The Super Nintendo allowed for cooler tricks, **A link to the past** has some of my favorites
 [gallery
@@ -346,7 +358,8 @@ The Super Nintendo allowed for cooler tricks, **A link to the past** has some of
 {image[17], "Man I wish this fight went as hard as the room design."},
 {image[18], "More knights in the Clocktower zone!"},
 {image[19], "Castle entrance is a straight corridor with animated windows and lots of flashy effects."},
-{image[20], "New cooler bosses with mechanics that don't get seen much cause Alucard melts them all."}]
+{image[20], "New cooler bosses with mechanics that don't get seen much cause Alucard melts them all."},
+{video[1]}]
 
 # 3D world
 [background[5]]

@@ -312,7 +312,6 @@ body {
   .action-link--large,
   .retro-link.pixel-frame,
   .home-destination__button,
-  .article-back,
   .article-content a,
   .article-sidebar__group a,
   .site-contact__link,
@@ -322,6 +321,12 @@ body {
 ) {
   position: relative;
   isolation: isolate;
+  background-color: var(--project-tag-color, var(--accent)) !important;
+  background-image: none !important;
+}
+
+/* Keep .article-back fixed (visible while scrolling) with same button bg. */
+:root[data-mode] .article-back {
   background-color: var(--project-tag-color, var(--accent)) !important;
   background-image: none !important;
 }
@@ -444,27 +449,22 @@ body {
   );
 }
 
-/* Back navigation uses the same compact button treatment as footer credits. */
+/* Back navigation: always visible on screen while scrolling. */
 :root[data-mode] .article-back {
+  position: fixed !important;
+  z-index: 120;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
   display: inline-flex;
+  width: fit-content;
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  margin: 0;
   padding: 9px 15px;
-  border: 2px solid #fff;
-  color: #11151d;
-  background-color: var(--project-tag-color, var(--accent));
-  background-image: none;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, .25);
   font-size: 12px;
   line-height: 1.4;
   letter-spacing: .04em;
-  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
-}
-
-:root[data-mode="night"] .article-back {
-  color: #f5f1e8;
-  background-color: var(--project-tag-color-dark, var(--accent-soft));
 }
 
 :root[data-mode="night"] :is(
@@ -487,6 +487,8 @@ body {
   .site-footer__credit-button
 ) {
   background-color: var(--project-tag-color-dark, var(--accent-soft));
+  color: var(--ink);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
 :root[data-mode] :is(
@@ -516,11 +518,12 @@ body {
   .home-destination__description { font-size: 14px; }
 }
 
-/* Fonts that swap tint between day/night get a hard 1px pixel shadow
-   (no blur) in the opposite mode's tint for legibility. */
+/* Button font tint/shadow follows the day/night mode (shared with the single button style). */
 :root[data-mode] :is(
+  .site-chrome__button,
   .site-home-link,
-  .site-contact__link,
+  .mode-toggle,
+  .icon-button,
   .action-link,
   .action-link--large,
   .retro-link.pixel-frame,
@@ -531,8 +534,10 @@ body {
   .text-link,
   .site-footer__links a,
   .site-footer__credit-button,
-  .article-content a
+  .article-content a,
+  .site-contact__link
 ) {
+  color: var(--ink);
   text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
 }
 
@@ -697,7 +702,7 @@ body {
   background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
 }
 
-/* Use the sharp, compact back-link shape consistently across all buttons. */
+/* Single button style applied consistently across all buttons. */
 :root[data-mode] :is(
   .site-chrome__button,
   .site-home-link,
@@ -721,6 +726,8 @@ body {
   clip-path: none;
   border-color: rgba(255, 255, 255, .5);
   outline: none;
+  color: var(--ink);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
   box-shadow: 5px 5px 0 color-mix(
     in srgb,
     var(--project-tag-color-dark, var(--accent-soft)) 65%,
@@ -848,4 +855,84 @@ body {
   opacity: 0.2 !important;
   pointer-events: none;
   animation: surface-pattern-drift 36s linear infinite !important;
+}
+
+/* Definitive: bold/italic always use theme color + theme-darker hard pixel shadow. */
+strong,
+b,
+em,
+i {
+  color: var(--project-tag-color, var(--accent));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
+}
+
+:root[data-mode="day"] strong,
+:root[data-mode="day"] b,
+:root[data-mode="day"] em,
+:root[data-mode="day"] i {
+  color: var(--project-tag-color-dark, var(--accent-soft));
+}
+
+/* Project roles: tag-style labels (not buttons/panels). */
+:root[data-mode] .project-roles span,
+:root[data-mode="day"] .project-roles span,
+:root[data-mode="night"] .project-roles span,
+:root[data-mode][data-theme^="--theme-"] .project-roles span,
+:root[data-mode="day"][data-theme^="--theme-"] .project-roles span,
+:root[data-mode="night"][data-theme^="--theme-"] .project-roles span {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--project-tag-color, var(--accent)) 55%, transparent) !important;
+  border-radius: 0 !important;
+  padding: 4px 2px !important;
+  min-height: 0 !important;
+  color: var(--project-tag-color, var(--accent)) !important;
+  font-weight: 900 !important;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000) !important;
+}
+:root[data-mode] .project-roles span::after {
+  display: none !important;
+}
+:root[data-mode="day"] .project-roles span,
+:root[data-mode="day"][data-theme^="--theme-"] .project-roles span {
+  color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+}
+
+/* Colored "Links" title uses theme-darker shadow; dark color on day for contrast. */
+:root[data-mode] .project-header-link-panel__title {
+  color: var(--project-tag-color, var(--accent));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
+}
+:root[data-mode="day"] .project-header-link-panel__title {
+  color: var(--project-tag-color-dark, var(--accent-soft));
+}
+
+/* Cards use popup-strong gradient (explicit). */
+:root[data-mode] .project-card,
+:root[data-mode] .article-card,
+:root[data-mode] .latest-article,
+:root[data-mode="day"] .project-card,
+:root[data-mode="day"] .article-card,
+:root[data-mode="day"] .latest-article,
+:root[data-mode="night"] .project-card,
+:root[data-mode="night"] .article-card,
+:root[data-mode="night"] .latest-article {
+  background-color: var(--project-tag-color-dark, var(--accent-soft)) !important;
+  background-image: var(--gradient-popup-strong) !important;
+}
+:root[data-mode] .project-card::after,
+:root[data-mode] .article-card::after,
+:root[data-mode] .latest-article::after,
+:root[data-mode="day"] .project-card::after,
+:root[data-mode="day"] .article-card::after,
+:root[data-mode="day"] .latest-article::after,
+:root[data-mode="night"] .project-card::after,
+:root[data-mode="night"] .article-card::after,
+:root[data-mode="night"] .latest-article::after {
+  background: var(--gradient-popup-strong) !important;
+  background-image: var(--gradient-popup-strong) !important;
+  filter: none !important;
+  opacity: 1 !important;
 }

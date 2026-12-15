@@ -127,14 +127,14 @@
 
 :root[data-theme^="--theme-"] .media-gallery__caption {
   color: color-mix(in srgb, white 88%, var(--project-tag-color));
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, .85);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
 }
 
 .media-gallery__caption strong,
 .media-gallery__caption em {
   color: var(--project-tag-color, var(--accent));
   font-weight: 900;
-  text-shadow: 0 0 8px color-mix(in srgb, var(--project-tag-color, var(--accent)) 55%, transparent), 1px 2px 3px rgba(0, 0, 0, .9);
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
 }
 
 .media-gallery__caption em {

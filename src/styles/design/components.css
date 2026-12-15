@@ -198,7 +198,8 @@
 .article-card .card-meta,
 .article-card time,
 .latest-article time {
-  color: color-mix(in srgb, var(--ink) 70%, var(--project-tag-color));
+  color: color-mix(in srgb, #fff7ea 78%, var(--project-tag-color));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-panel);
 }
 
 .project-card .card-meta,
@@ -221,8 +222,8 @@
 .project-card h2,
 .article-card h2,
 .latest-article h3 {
-  color: var(--project-tag-color);
-  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
+  color: color-mix(in srgb, #ffffff 78%, var(--project-tag-color));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
 }
 
 /* Keep text legible whenever it sits directly over page artwork.
@@ -238,7 +239,6 @@
 .page-heading,
 .page-heading h1,
 .page-kicker,
-.article-back,
 .article-end-note,
 .project-media .page-kicker {
   --pixel-shadow: 0.08em;
@@ -515,13 +515,20 @@
 :root[data-theme^="--theme-"] .article-content em,
 :root[data-theme^="--theme-"] .article-content i {
   color: var(--project-tag-color, var(--accent));
-  text-shadow: none;
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
 }
 
-:root[data-theme^="--theme-"] .project-detail .article-header__meta,
-:root[data-theme^="--theme-"] .project-detail .project-roles span {
+:root[data-theme^="--theme-"] .project-detail .article-header__meta {
   color: #fff;
   text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--text-shadow-opposite);
+}
+
+:root[data-theme^="--theme-"] .project-detail .project-roles span {
+  color: var(--project-tag-color, var(--accent));
+  text-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--project-tag-color-darker, #000);
+}
+:root[data-mode="day"][data-theme^="--theme-"] .project-detail .project-roles span {
+  color: var(--project-tag-color-dark, var(--accent-soft));
 }
 
 .article-header__meta,
